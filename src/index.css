@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Lexend", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-maja-green: #7AD626;
+  --color-maja-lime: #8ED242;
+  --color-maja-green-deep: #59B012;
+  --color-maja-green-soft: #E3F4D0;
+  --color-maja-charcoal: #4D4D4D;
+  --color-maja-obsidian: #050608;
+  --color-maja-eco: #060B08;
+  --color-maja-ink: #0D0F12;
+  --color-maja-muted: #686E77;
+  --color-maja-mist: #F4F5F7;
+  --color-maja-cobalt: #003A96;
+}
+
+/* CRITICAL: Never use overflow: hidden or overflow-x: hidden on html, body, #root, or main
+   so position: sticky sections work flawlessly across the entire document. */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+main {
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Multi-layered Apple optical frosted glass surfaces */
+.maja-glass-light {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(13, 15, 18, 0.07);
+  box-shadow:
+    0 1px 2px rgba(13, 15, 18, 0.03),
+    0 18px 42px -10px rgba(13, 15, 18, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.maja-glass-dark {
+  background: rgba(14, 17, 22, 0.72);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 24px 60px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Specular Apple studio card on light surfaces */
+.maja-studio-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8F9FB 100%);
+  border: 1px solid rgba(13, 15, 18, 0.07);
+  box-shadow:
+    0 1px 2px rgba(13, 15, 18, 0.03),
+    0 24px 64px -16px rgba(13, 15, 18, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Smooth fade mask for top market & FX ticker */
+.maja-ticker-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+}
+
+@keyframes maja-ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.maja-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: maja-ticker-scroll 46s linear infinite;
+}
+
+.maja-ticker-wrapper:hover .maja-ticker-track {
+  animation-play-state: paused;
+}
+
+/* Subtle architectural precision grid */
+.maja-precision-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(13, 15, 18, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 15, 18, 0.03) 1px, transparent 1px);
+}
+
+.maja-precision-grid-dark {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Subtle radial dot matrix for cartography */
+.maja-dot-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .maja-ticker-track {
+    animation: none;
+  }
+}

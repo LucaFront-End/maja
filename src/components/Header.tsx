@@ -1,0 +1,706 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ArrowLeftRight,
+  ArrowUpRight,
+  Calculator,
+  Check,
+  Copy,
+  Mail,
+  Send,
+  TrendingDown,
+  TrendingUp,
+} from 'lucide-react';
+import {
+  BLOG_ARTICLES,
+  INDUSTRIES,
+  MAJA_COMPANY,
+  MARKET_INSTRUMENTS,
+  POLYMER_CATEGORIES,
+  UI_COPY,
+} from '../data/majaData';
+import { useSite } from '../context/SiteContext';
+import { MajaLogo } from './MajaLogo';
+
+type RibbonFilter = 'all' | 'fx' | 'polymers';
+
+interface RibbonTickerItem {
+  key: string;
+  kind: 'fx' | 'polymer';
+  badge: string;
+  code: string;
+  fullName: string;
+  valueFormatted: string;
+  subLabel: string;
+  delta: number;
+  series: number[];
+  instrumentId: string | null;
+}
+
+function buildSparklinePaths(values: number[], w = 44, h = 16) {
+  if (values.length < 2) return { line: '', area: '', lastX: w, lastY: h / 2 };
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = Math.max(0.0001, max - min);
+  const padY = 2.5;
+  const plotH = h - padY * 2;
+
+  const pts = values.map((v, i) => {
+    const x = (i / (values.length - 1)) * (w - 3) + 1.5;
+    const y = padY + (1 - (v - min) / span) * plotH;
+    return { x, y };
+  });
+
+  const line = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const area = `${line} L${pts[pts.length - 1].x.toFixed(1)},${h} L${pts[0].x.toFixed(1)},${h} Z`;
+  const last = pts[pts.length - 1];
+  return { line, area, lastX: last.x, lastY: last.y };
+}
+
+export const Header: React.FC = () => {
+  const {
+    lang,
+    setLang,
+    liveFX,
+    activeProductSlug,
+    navigateToProduct,
+    navigateHome,
+    setSelectedMarketId,
+    triggerQuoteWithPrefill,
+    setActiveBlogArticle,
+    setIsBlogDrawerOpen,
+    setIsSalesModalOpen,
+  } = useSite();
+
+  const [ribbonFilter, setRibbonFilter] = useState<RibbonFilter>('all');
+  const [converterOpen, setConverterOpen] = useState(false);
+  const [usdInput, setUsdInput] = useState('1000');
+  const [lbPriceInput, setLbPriceInput] = useState('0.55');
+
+  const [openMenu, setOpenMenu] = useState<'products' | 'industries' | null>(null);
+  const [mailOpen, setMailOpen] = useState(false);
+  const [copiedMail, setCopiedMail] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    setOpenMenu(null);
+    setMailOpen(false);
+    setConverterOpen(false);
+    if (activeProductSlug && id === 'contact-form') {
+      const productForm = document.getElementById('product-dispatch');
+      if (productForm) {
+        productForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    navigateHome(id);
+  };
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(MAJA_COMPANY.emailPrimary);
+    setCopiedMail(true);
+    setTimeout(() => setCopiedMail(false), 2000);
+  };
+
+  // Unified real-time FX + Polymer Futures items with full historical curves for sparklines & quick-peek HUD
+  const allTickerItems = useMemo<RibbonTickerItem[]>(() => {
+    const fxList: RibbonTickerItem[] = [
+      {
+        key: 'USD/MXN',
+        kind: 'fx',
+        badge: 'FX',
+        code: 'USD/MXN',
+        fullName: lang === 'en' ? 'US Dollar / Mexican Peso Spot' : 'Dólar EE. UU. / Peso Mexicano',
+        valueFormatted: `$${liveFX.USDMXN.toFixed(4)}`,
+        subLabel: 'FX:USDMXN · Live Sync',
+        delta: 0.24,
+        series: [19.12, 19.2, 19.18, 19.28, 19.35, 19.41, 19.48, 19.55, 19.6, liveFX.USDMXN],
+        instrumentId: 'usdmxn',
+      },
+      {
+        key: 'EUR/USD',
+        kind: 'fx',
+        badge: 'FX',
+        code: 'EUR/USD',
+        fullName: lang === 'en' ? 'Euro / US Dollar Spot' : 'Euro / Dólar Estadounidense',
+        valueFormatted: `$${liveFX.EURUSD.toFixed(4)}`,
+        subLabel: 'FX:EURUSD · Interbank',
+        delta: -0.14,
+        series: [1.104, 1.102, 1.103, 1.101, 1.099, 1.1, 1.098, 1.097, liveFX.EURUSD],
+        instrumentId: null,
+      },
+      {
+        key: 'USD/CAD',
+        kind: 'fx',
+        badge: 'FX',
+        code: 'USD/CAD',
+        fullName: lang === 'en' ? 'US Dollar / Canadian Dollar' : 'Dólar EE. UU. / Dólar Canadiense',
+        valueFormatted: `$${liveFX.USDCAD.toFixed(4)}`,
+        subLabel: 'FX:USDCAD · North America',
+        delta: 0.11,
+        series: [1.412, 1.414, 1.413, 1.416, 1.418, 1.419, 1.421, liveFX.USDCAD],
+        instrumentId: null,
+      },
+      {
+        key: 'USD/CNY',
+        kind: 'fx',
+        badge: 'FX',
+        code: 'USD/CNY',
+        fullName: lang === 'en' ? 'US Dollar / Chinese Yuan' : 'Dólar EE. UU. / Yuan Chino',
+        valueFormatted: `¥${liveFX.USDCNY.toFixed(4)}`,
+        subLabel: 'FX:USDCNY · Global Resin FX',
+        delta: 0.08,
+        series: [6.65, 6.655, 6.66, 6.658, 6.665, 6.672, 6.678, liveFX.USDCNY],
+        instrumentId: null,
+      },
+    ];
+
+    const polyList: RibbonTickerItem[] = MARKET_INSTRUMENTS.filter((m) => m.id !== 'usdmxn').map(
+      (m) => ({
+        key: m.id,
+        kind: 'polymer',
+        badge: m.symbol.split(':')[0],
+        code: m.symbol.split(':')[1] ?? m.symbol,
+        fullName: m.name[lang],
+        valueFormatted: `${m.quotePrefix}${m.basePrice.toLocaleString('en-US', {
+          minimumFractionDigits: m.decimals,
+          maximumFractionDigits: m.decimals,
+        })}${m.quoteUnit}`,
+        subLabel: `${m.symbol} · ${m.mtEquivalentLabel ?? m.exchange}`,
+        delta: m.changePct,
+        series: m.history['1M'],
+        instrumentId: m.id,
+      })
+    );
+
+    if (ribbonFilter === 'fx') return fxList;
+    if (ribbonFilter === 'polymers') return polyList;
+    // Interleave FX & Polymers for balanced visual rhythm
+    return [
+      fxList[0],
+      polyList[0],
+      polyList[1],
+      fxList[1],
+      polyList[2],
+      polyList[3],
+      fxList[2],
+      polyList[4],
+      fxList[3],
+    ].filter(Boolean);
+  }, [liveFX, lang, ribbonFilter]);
+
+  return (
+    <header className="fixed top-0 inset-x-0 z-50">
+      {/* =====================================================================
+          TIER 1: WOW LIVE FX & POLYMER COMMAND RIBBON (42px Obsidian Glass)
+          ===================================================================== */}
+      <div className="relative h-[42px] bg-[#05070B]/96 backdrop-blur-2xl text-white border-b border-white/[0.09] flex items-center">
+        {/* Top subtle emerald-silver specular hairline */}
+        <div
+          className="pointer-events-none absolute top-0 inset-x-0 h-[1px]"
+          style={{
+            background:
+              'linear-gradient(90deg, transparent 0%, rgba(122,214,38,0.45) 28%, rgba(255,255,255,0.22) 55%, transparent 100%)',
+          }}
+        />
+
+        {/* LEFT DOCK: Live Status + Interactive Filter Pills (ALL | FX | RESINS) */}
+        <div className="hidden md:flex items-center gap-2.5 pl-4 pr-3 h-full bg-[#080B11] border-r border-white/[0.08] shrink-0 z-20">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7AD626] opacity-80" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7AD626]" />
+          </span>
+
+          <div className="inline-flex items-center p-0.5 rounded-full bg-white/[0.05] border border-white/[0.07]">
+            {(
+              [
+                { id: 'all', en: 'ALL', es: 'TODO' },
+                { id: 'fx', en: 'FX', es: 'DIVISAS' },
+                { id: 'polymers', en: 'RESINS', es: 'POLÍMEROS' },
+              ] as const
+            ).map((tab) => {
+              const active = ribbonFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setRibbonFilter(tab.id)}
+                  className={`relative px-2 py-0.5 rounded-full font-mono-tech text-[9.5px] tracking-wider transition-colors cursor-pointer ${active ? 'text-[#05070B] font-bold' : 'text-white/55 hover:text-white'
+                    }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="ribbonFilterActivePill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-[#7AD626]"
+                    />
+                  )}
+                  <span className="relative z-10">{lang === 'en' ? tab.en : tab.es}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* CENTER: Edge-Masked Marquee of Glass Capsules with Real Area Sparklines */}
+        <div className="maja-ticker-wrapper maja-ticker-mask flex-1 overflow-hidden h-full flex items-center">
+          <div className="maja-ticker-track items-center gap-2.5 px-3">
+            {[...allTickerItems, ...allTickerItems].map((item, idx) => {
+              const up = item.delta >= 0;
+              const spark = buildSparklinePaths(item.series, 42, 15);
+              const gradId = `rib-spark-${item.key.replace(/[^a-zA-Z0-9]/g, '')}-${idx}`;
+
+              return (
+                <button
+                  key={`${item.key}-${idx}`}
+                  type="button"
+                  onClick={() => {
+                    if (item.instrumentId) setSelectedMarketId(item.instrumentId);
+                    scrollToSection('market-desk');
+                  }}
+                  className="group inline-flex items-center gap-2.5 pl-2.5 pr-2 py-1 rounded-full bg-white/[0.035] hover:bg-white/[0.09] border border-white/[0.07] hover:border-[#7AD626]/50 transition-all cursor-pointer shrink-0"
+                >
+                  {/* Exchange / FX Tag */}
+                  <span
+                    className={`font-mono-tech text-[9px] px-1.5 py-0.2 rounded uppercase tracking-wider ${item.kind === 'polymer'
+                        ? 'bg-[#7AD626]/15 text-[#7AD626]'
+                        : 'bg-white/10 text-white/70'
+                      }`}
+                  >
+                    {item.badge}
+                  </span>
+
+                  {/* Symbol & Live Value */}
+                  <span className="font-mono-tech text-[11px] font-medium text-white/85 group-hover:text-white">
+                    {item.code}
+                  </span>
+                  <span className="font-mono-tech text-[11px] font-semibold text-white">
+                    {item.valueFormatted}
+                  </span>
+
+                  {/* Mini Luminous Area Sparkline */}
+                  <svg width="42" height="15" viewBox="0 0 42 15" className="overflow-visible">
+                    <defs>
+                      <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                        <stop
+                          offset="0%"
+                          stopColor={up ? '#7AD626' : '#fbbf24'}
+                          stopOpacity="0.42"
+                        />
+                        <stop
+                          offset="100%"
+                          stopColor={up ? '#7AD626' : '#fbbf24'}
+                          stopOpacity="0"
+                        />
+                      </linearGradient>
+                    </defs>
+                    <path d={spark.area} fill={`url(#${gradId})`} />
+                    <path
+                      d={spark.line}
+                      fill="none"
+                      stroke={up ? '#7AD626' : '#fbbf24'}
+                      strokeWidth="1.35"
+                      strokeLinecap="round"
+                    />
+                    <circle
+                      cx={spark.lastX}
+                      cy={spark.lastY}
+                      r="1.8"
+                      fill={up ? '#7AD626' : '#fbbf24'}
+                    />
+                  </svg>
+
+                  {/* Delta Badge */}
+                  <span
+                    className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full font-mono-tech text-[9.5px] font-medium ${up
+                        ? 'bg-[#7AD626]/14 text-[#7AD626]'
+                        : 'bg-amber-400/15 text-amber-300'
+                      }`}
+                  >
+                    {up ? (
+                      <TrendingUp className="w-2.5 h-2.5" />
+                    ) : (
+                      <TrendingDown className="w-2.5 h-2.5" />
+                    )}
+                    {up ? '+' : ''}
+                    {item.delta.toFixed(2)}%
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* RIGHT DOCK: Instant FX & Polymer Unit Converter Trigger */}
+        <div className="hidden lg:flex items-center px-3.5 h-full bg-[#080B11] border-l border-white/[0.08] shrink-0 z-20 relative">
+          <button
+            type="button"
+            onClick={() => setConverterOpen((v) => !v)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 font-mono-tech text-[10px] text-white/90 transition-colors cursor-pointer"
+          >
+            <Calculator className="w-3 h-3 text-[#7AD626]" />
+            <span>1 USD = {liveFX.USDMXN.toFixed(2)} MXN</span>
+          </button>
+        </div>
+      </div>
+
+      {/* =====================================================================
+          TIER 2: FROSTED APPLE NAVIGATION BAR WITH REAL OFFICIAL MAJA LOGO
+          ===================================================================== */}
+      <div
+        className={`transition-all duration-300 border-b ${scrolled
+            ? 'bg-white/88 backdrop-blur-2xl border-black/[0.07] shadow-[0_8px_30px_rgba(13,15,18,0.05)]'
+            : 'bg-white/78 backdrop-blur-xl border-black/[0.04]'
+          }`}
+        onMouseLeave={() => setOpenMenu(null)}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              setOpenMenu(null);
+              navigateHome();
+            }}
+            className="flex items-center shrink-0"
+          >
+            <MajaLogo variant="dark" layout="horizontal" size="md" />
+          </a>
+
+          <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+            <button
+              type="button"
+              onClick={() => scrollToSection('circular-process')}
+              className="text-xs font-medium text-[#0D0F12]/70 hover:text-[#0D0F12] transition-colors cursor-pointer"
+            >
+              {UI_COPY.nav.about[lang]}
+            </button>
+
+            <button
+              type="button"
+              onMouseEnter={() => setOpenMenu('products')}
+              onClick={() => setOpenMenu((prev) => (prev === 'products' ? null : 'products'))}
+              className={`text-xs font-medium transition-colors cursor-pointer ${
+                activeProductSlug || openMenu === 'products'
+                  ? 'text-[#0D0F12] font-semibold'
+                  : 'text-[#0D0F12]/70 hover:text-[#0D0F12]'
+              }`}
+            >
+              {UI_COPY.nav.products[lang]}
+            </button>
+
+            <button
+              type="button"
+              onMouseEnter={() => setOpenMenu('industries')}
+              onClick={() => scrollToSection('industries')}
+              className="text-xs font-medium text-[#0D0F12]/70 hover:text-[#0D0F12] transition-colors cursor-pointer"
+            >
+              {UI_COPY.nav.industries[lang]}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveBlogArticle(BLOG_ARTICLES[0]);
+                setIsBlogDrawerOpen(true);
+              }}
+              className="text-xs font-medium text-[#0D0F12]/70 hover:text-[#0D0F12] transition-colors cursor-pointer"
+            >
+              {UI_COPY.nav.blog[lang]}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection('contact-form')}
+              className="text-xs font-medium text-[#0D0F12]/70 hover:text-[#0D0F12] transition-colors cursor-pointer"
+            >
+              {UI_COPY.nav.contact[lang]}
+            </button>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <div className="inline-flex items-center p-0.5 rounded-full bg-black/[0.05]">
+              {(['en', 'es'] as const).map((code) => {
+                const active = lang === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setLang(code)}
+                    className={`relative px-2 py-0.5 rounded-full text-[10px] font-mono-tech font-medium uppercase cursor-pointer ${active ? 'text-[#0D0F12]' : 'text-[#686E77]'
+                      }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="navCleanLangPill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                        className="absolute inset-0 rounded-full bg-white shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{code}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setMailOpen((v) => !v)}
+                aria-label={UI_COPY.nav.mailTooltip[lang]}
+                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/[0.05] text-[#0D0F12] transition-colors cursor-pointer"
+              >
+                <Mail className="w-4 h-4" />
+              </button>
+
+              <AnimatePresence>
+                {mailOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute right-0 mt-2 w-68 rounded-2xl maja-studio-card p-4 z-50"
+                  >
+                    <p className="text-xs font-medium text-[#0D0F12] mb-3 font-mono-tech">
+                      {MAJA_COMPANY.emailPrimary}
+                    </p>
+                    <div className="flex flex-col gap-2">
+                      <a
+                        href={`mailto:${MAJA_COMPANY.emailPrimary}`}
+                        className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#0D0F12] text-white text-xs font-medium"
+                      >
+                        <Send className="w-3.5 h-3.5 text-[#7AD626]" />
+                        {lang === 'en' ? 'Send Email' : 'Enviar Correo'}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#F4F5F7] text-[#0D0F12] text-xs font-medium cursor-pointer"
+                      >
+                        {copiedMail ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-[#4C990E]" />
+                            {lang === 'en' ? 'Copied' : 'Copiado'}
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5 text-[#686E77]" />
+                            {lang === 'en' ? 'Copy Address' : 'Copiar Correo'}
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection('contact-form')}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0D0F12] hover:bg-[#1E2229] text-white text-xs font-medium transition-colors cursor-pointer"
+            >
+              <span>{UI_COPY.nav.cta[lang]}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#7AD626]" />
+            </button>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {openMenu && (
+            <motion.div
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18 }}
+              className="hidden lg:block border-t border-black/[0.05] bg-white/96 backdrop-blur-3xl shadow-xl"
+            >
+              <div className="max-w-7xl mx-auto px-8 py-6">
+                {openMenu === 'products' ? (
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#686E77]">
+                        {lang === 'en'
+                          ? 'INDIVIDUAL POLYMER ARCHITECTURES'
+                          : 'PÁGINAS INDIVIDUALES DE POLÍMEROS'}
+                      </span>
+                      <div className="flex items-center gap-5">
+                        <button
+                          type="button"
+                          onClick={() => scrollToSection('polymer-anatomy')}
+                          className="text-xs font-medium text-[#686E77] hover:text-[#0D0F12] cursor-pointer"
+                        >
+                          {lang === 'en' ? '3D Overview' : 'Vista 3D General'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setOpenMenu(null);
+                            setIsSalesModalOpen(true);
+                          }}
+                          className="text-xs font-medium text-[#4C990E] hover:underline cursor-pointer"
+                        >
+                          {lang === 'en' ? 'Polymer Sales Express →' : 'Venta Directa Polímeros →'}
+                        </button>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-5 gap-4">
+                      {POLYMER_CATEGORIES.map((cat) => {
+                        const isCurrent = activeProductSlug === cat.slug;
+                        return (
+                          <button
+                            key={cat.id}
+                            type="button"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              navigateToProduct(cat.slug);
+                            }}
+                            className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                              isCurrent
+                                ? 'bg-[#0D0F12] text-white border-[#0D0F12]'
+                                : 'bg-[#F8F9FB] hover:bg-[#F0F2F5] text-[#0D0F12] border-black/[0.05]'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between">
+                              <span
+                                className={`font-mono-tech text-[10px] ${
+                                  isCurrent ? 'text-[#7AD626]' : 'text-[#4C990E]'
+                                }`}
+                              >
+                                {cat.code}
+                              </span>
+                              <ArrowUpRight
+                                className={`w-3.5 h-3.5 ${
+                                  isCurrent ? 'text-[#7AD626]' : 'text-[#686E77]'
+                                }`}
+                              />
+                            </div>
+                            <div className="text-xs font-semibold mt-1.5">{cat.shortName}</div>
+                            <div
+                              className={`text-[11px] mt-1 ${
+                                isCurrent ? 'text-white/65' : 'text-[#686E77]'
+                              }`}
+                            >
+                              {lang === 'en' ? 'Open Spec Page' : 'Ver Ficha 3D'}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-5 gap-4">
+                    {INDUSTRIES.map((ind) => (
+                      <button
+                        key={ind.id}
+                        type="button"
+                        onClick={() => {
+                          setOpenMenu(null);
+                          triggerQuoteWithPrefill({
+                            industry: ind.name[lang],
+                            sourceLabel: ind.name[lang],
+                          });
+                        }}
+                        className="group text-left rounded-2xl overflow-hidden bg-[#0D0F12] text-white relative h-32 p-3.5 flex flex-col justify-end cursor-pointer"
+                      >
+                        <img
+                          src={ind.image}
+                          alt={ind.name[lang]}
+                          className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                        <div className="relative z-10 text-xs font-semibold text-white">
+                          {ind.name[lang]}
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* INLINE FX & $/LB <-> $/MT QUICK CONVERTER POPOVER (Rendered outside Tier 2 so it never clips) */}
+      <AnimatePresence>
+        {converterOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -6, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.97 }}
+            transition={{ duration: 0.18 }}
+            className="hidden lg:block absolute top-[104px] right-6 w-80 rounded-[24px] maja-glass-dark p-4 z-50 text-white space-y-4"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#7AD626] flex items-center gap-1.5">
+                <ArrowLeftRight className="w-3 h-3" />
+                {lang === 'en' ? 'FX & RESIN UNIT CALCULATOR' : 'CALCULADORA FX Y RESINAS'}
+              </span>
+              <button
+                type="button"
+                onClick={() => setConverterOpen(false)}
+                className="text-xs text-white/50 hover:text-white cursor-pointer"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block font-mono-tech text-[9.5px] text-white/55 uppercase">
+                USD → MXN
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="number"
+                  value={usdInput}
+                  onChange={(e) => setUsdInput(e.target.value)}
+                  className="w-28 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 font-mono-tech text-xs text-white focus:outline-none focus:border-[#7AD626]"
+                />
+                <div className="font-mono-tech text-xs text-[#7AD626] font-semibold">
+                  = $
+                  {(Number(usdInput || 0) * liveFX.USDMXN).toLocaleString('en-US', {
+                    maximumFractionDigits: 2,
+                  })}{' '}
+                  MXN
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-1.5 pt-2 border-t border-white/10">
+              <label className="block font-mono-tech text-[9.5px] text-white/55 uppercase">
+                {lang === 'en'
+                  ? 'NYMEX $/LB → METRIC TON ($/MT)'
+                  : 'CONVERSIÓN $/LB → TONELADA MÉTRICA'}
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="number"
+                  step="0.01"
+                  value={lbPriceInput}
+                  onChange={(e) => setLbPriceInput(e.target.value)}
+                  className="w-28 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 font-mono-tech text-xs text-white focus:outline-none focus:border-[#7AD626]"
+                />
+                <div className="font-mono-tech text-xs text-white font-semibold">
+                  = $
+                  {(Number(lbPriceInput || 0) * 2204.62).toLocaleString('en-US', {
+                    maximumFractionDigits: 0,
+                  })}{' '}
+                  <span className="text-white/55">/ MT</span>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+};
