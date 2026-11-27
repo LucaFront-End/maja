@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDownRight, CheckCircle2, FileCheck2 } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, CheckCircle2, FileCheck2 } from 'lucide-react';
 import type { PolymerProductDetail, ProductGradeSKU } from '../../data/productPagesData';
+import {
+  buildWhatsAppQuoteUrl,
+  getCatalogProductsByCategory,
+} from '../../data/catalogProductsData';
 import { useSite } from '../../context/SiteContext';
+import { WhatsAppIcon } from '../catalog/WhatsAppIcon';
 
 interface ProductGradeExplorerSectionProps {
   detail: PolymerProductDetail;
@@ -24,8 +29,9 @@ export const ProductGradeExplorerSection: React.FC<ProductGradeExplorerSectionPr
   selectedSku,
   onSelectSku,
 }) => {
-  const { lang } = useSite();
+  const { lang, navigateToCatalogItem } = useSite();
   const [coaOpen, setCoaOpen] = useState(false);
+  const categorySubProducts = getCatalogProductsByCategory(detail.id);
 
   // Bespoke interactive controls per polymer
   const [peWallFactor, setPeWallFactor] = useState(55); // 15..100 (Thin Film -> SDR11 Pipe)
@@ -756,6 +762,75 @@ export const ProductGradeExplorerSection: React.FC<ProductGradeExplorerSectionPr
                 </span>
               </button>
             </div>
+          </div>
+        </div>
+
+        {/* =====================================================================
+            CATEGORY SUB-PRODUCTS CATALOG CARDS -> OPEN TIER 3 PRODUCT SHEET PAGES
+           ===================================================================== */}
+        <div className="pt-8 space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <div className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#4C990E]">
+                {lang === 'en'
+                  ? 'AVAILABLE SUB-PRODUCTS IN THIS CATEGORY'
+                  : 'SUBPRODUCTOS DISPONIBLES EN ESTA CATEGORÍA'}
+              </div>
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] mt-1">
+                {lang === 'en'
+                  ? 'Open full product datasheet & quote.'
+                  : 'Abre la ficha informativa de cada producto.'}
+              </h3>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {categorySubProducts.map((sub) => (
+              <div
+                key={sub.id}
+                className="rounded-[26px] bg-white border border-black/[0.07] hover:border-[#7AD626]/70 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 shadow-[0_14px_35px_-16px_rgba(13,15,18,0.08)]"
+              >
+                <div className="space-y-3">
+                  <span className="inline-block px-2.5 py-1 rounded-full bg-[#E3F4D0] text-[#254D06] font-mono-tech text-[10px] font-bold">
+                    {sub.acronym}
+                  </span>
+                  <h4
+                    onClick={() => navigateToCatalogItem(sub.slug)}
+                    className="font-display text-base font-semibold text-[#0D0F12] hover:text-[#4C990E] cursor-pointer leading-snug"
+                  >
+                    {sub.name[lang]}
+                  </h4>
+                  <p className="text-xs text-[#686E77] leading-relaxed line-clamp-3">
+                    {sub.shortSummary[lang]}
+                  </p>
+                </div>
+
+                <div className="pt-4 mt-5 border-t border-black/[0.06] flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => navigateToCatalogItem(sub.slug)}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0D0F12] hover:bg-[#1E2229] text-white text-xs font-semibold cursor-pointer"
+                  >
+                    <span>{lang === 'en' ? 'Details' : 'Detalles'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#7AD626]" />
+                  </button>
+
+                  <a
+                    href={buildWhatsAppQuoteUrl({
+                      lang,
+                      productName: sub.name[lang],
+                      acronym: sub.acronym,
+                    })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={lang === 'en' ? 'Quote on WhatsApp' : 'Cotizar por WhatsApp'}
+                    className="w-9 h-9 rounded-full bg-[#1DB954] hover:bg-[#19a34a] text-white flex items-center justify-center shrink-0 transition-colors"
+                  >
+                    <WhatsAppIcon className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

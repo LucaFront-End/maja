@@ -31,7 +31,7 @@ const HERO_MODES: Record<
 };
 
 export const HeroSection: React.FC = () => {
-  const { lang, setIsSalesModalOpen } = useSite();
+  const { lang, navigateToCatalog } = useSite();
   const [mode, setMode] = useState<HeroPolymerMode>('virgin');
 
   const active = HERO_MODES[mode];
@@ -145,10 +145,10 @@ export const HeroSection: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => setIsSalesModalOpen(true)}
-            className="px-4 py-3 rounded-full text-xs font-medium text-[#686E77] hover:text-[#0D0F12] transition-colors cursor-pointer"
+            onClick={navigateToCatalog}
+            className="px-4 py-3 rounded-full text-xs font-semibold text-[#0D0F12] bg-[#F4F5F7] hover:bg-[#EAECEF] transition-colors cursor-pointer"
           >
-            {lang === 'en' ? 'Express Stock →' : 'Stock Inmediato →'}
+            {lang === 'en' ? 'Polymer Catalog →' : 'Ver Catálogo →'}
           </button>
         </div>
 

@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { BlogArticle, Lang } from '../data/majaData';
 import { getProductBySlugOrId } from '../data/productPagesData';
+import { getCatalogProductBySlug } from '../data/catalogProductsData';
 
 export interface QuotePrefill {
   polymerCategory?: string;
@@ -19,14 +20,47 @@ export interface LiveFXMap {
   USDCNY: number;
 }
 
+type ActiveRouteState =
+  | { view: 'home' }
+  | { view: 'catalog' }
+  | { view: 'category'; slug: string }
+  | { view: 'polymer'; slug: string };
+
+function parseRouteFromLocation(): ActiveRouteState {
+  if (typeof window === 'undefined') return { view: 'home' };
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+
+  if (path === '/catalog' || path === '/products') {
+    return { view: 'catalog' };
+  }
+
+  const catMatch = path.match(/^\/products\/([^/]+)$/i);
+  if (catMatch) {
+    const found = getProductBySlugOrId(catMatch[1]);
+    if (found) return { view: 'category', slug: found.slug };
+  }
+
+  const polyMatch = path.match(/^\/polymers\/([^/]+)$/i);
+  if (polyMatch) {
+    const item = getCatalogProductBySlug(polyMatch[1]);
+    if (item) return { view: 'polymer', slug: item.slug };
+  }
+
+  return { view: 'home' };
+}
+
 interface SiteContextValue {
   lang: Lang;
   setLang: (lang: Lang) => void;
   toggleLang: () => void;
   liveFX: LiveFXMap;
+  isCatalogOpen: boolean;
   activeProductSlug: string | null;
-  navigateToProduct: (slugOrId: string) => void;
+  activeCatalogItemSlug: string | null;
   navigateHome: (targetSectionId?: string) => void;
+  navigateToCatalog: () => void;
+  navigateToProduct: (slugOrId: string) => void;
+  navigateToCatalogItem: (itemSlug: string) => void;
   selectedMarketId: string;
   setSelectedMarketId: (id: string) => void;
   selectedCityId: string;
@@ -52,21 +86,12 @@ const DEFAULT_FX: LiveFXMap = {
   USDCNY: 6.6832,
 };
 
-function readProductSlugFromLocation(): string | null {
-  if (typeof window === 'undefined') return null;
-  const match = window.location.pathname.match(/^\/products\/([^/]+)\/?$/i);
-  if (!match) return null;
-  return getProductBySlugOrId(match[1])?.slug ?? null;
-}
-
 const SiteContext = createContext<SiteContextValue | null>(null);
 
 export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLang] = useState<Lang>('en');
   const [liveFX, setLiveFX] = useState<LiveFXMap>(DEFAULT_FX);
-  const [activeProductSlug, setActiveProductSlug] = useState<string | null>(() =>
-    readProductSlugFromLocation()
-  );
+  const [route, setRoute] = useState<ActiveRouteState>(() => parseRouteFromLocation());
   const [selectedMarketId, setSelectedMarketId] = useState<string>('pp');
   const [selectedCityId, setSelectedCityId] = useState<string>('the-woodlands');
   const [prefillVersion, setPrefillVersion] = useState<number>(0);
@@ -80,16 +105,14 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isSalesModalOpen, setIsSalesModalOpen] = useState<boolean>(false);
   const [isChatOpen, setIsChatOpen] = useState<boolean>(false);
 
-  // Sync browser Back/Forward buttons cleanly
   useEffect(() => {
     const onPopState = () => {
-      setActiveProductSlug(readProductSlugFromLocation());
+      setRoute(parseRouteFromLocation());
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // Single unified FX source so Header ribbon, Native Chart, and TradingView stay 100% synced
   useEffect(() => {
     let active = true;
     fetch('https://open.er-api.com/v6/latest/USD')
@@ -112,6 +135,14 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const toggleLang = () => setLang((prev) => (prev === 'en' ? 'es' : 'en'));
 
+  const navigateToCatalog = useCallback(() => {
+    if (window.location.pathname !== '/catalog') {
+      window.history.pushState({}, '', '/catalog');
+    }
+    setRoute({ view: 'catalog' });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
   const navigateToProduct = useCallback((slugOrId: string) => {
     const found = getProductBySlugOrId(slugOrId);
     if (!found) return;
@@ -119,19 +150,30 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (window.location.pathname !== nextUrl) {
       window.history.pushState({}, '', nextUrl);
     }
-    setActiveProductSlug(found.slug);
+    setRoute({ view: 'category', slug: found.slug });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const navigateToCatalogItem = useCallback((itemSlug: string) => {
+    const item = getCatalogProductBySlug(itemSlug);
+    if (!item) return;
+    const nextUrl = `/polymers/${item.slug}`;
+    if (window.location.pathname !== nextUrl) {
+      window.history.pushState({}, '', nextUrl);
+    }
+    setRoute({ view: 'polymer', slug: item.slug });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
   const navigateHome = useCallback((targetSectionId?: string) => {
-    const wasProductPage = readProductSlugFromLocation() !== null;
+    const wasAway = parseRouteFromLocation().view !== 'home';
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', '/');
     }
-    setActiveProductSlug(null);
+    setRoute({ view: 'home' });
 
     if (targetSectionId) {
-      if (!wasProductPage) {
+      if (!wasAway) {
         const el = document.getElementById(targetSectionId);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -163,6 +205,10 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setQuotePrefill((prev) => ({ ...prev, sourceLabel: undefined }));
   };
 
+  const isCatalogOpen = route.view === 'catalog';
+  const activeProductSlug = route.view === 'category' ? route.slug : null;
+  const activeCatalogItemSlug = route.view === 'polymer' ? route.slug : null;
+
   return (
     <SiteContext.Provider
       value={{
@@ -170,9 +216,13 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setLang,
         toggleLang,
         liveFX,
+        isCatalogOpen,
         activeProductSlug,
-        navigateToProduct,
+        activeCatalogItemSlug,
         navigateHome,
+        navigateToCatalog,
+        navigateToProduct,
+        navigateToCatalogItem,
         selectedMarketId,
         setSelectedMarketId,
         selectedCityId,

@@ -7,7 +7,9 @@ import {
   PRODUCT_DETAILS_BY_ID,
   type PolymerProductDetail,
 } from '../../data/productPagesData';
+import { buildWhatsAppQuoteUrl } from '../../data/catalogProductsData';
 import { useSite } from '../../context/SiteContext';
+import { WhatsAppIcon } from '../catalog/WhatsAppIcon';
 import {
   ProductPelletStudioScene,
   type OpticInspectionMode,
@@ -49,7 +51,7 @@ export const ProductHeroSection: React.FC<ProductHeroSectionProps> = ({
   onSelectProduct,
   onBackHome,
 }) => {
-  const { lang } = useSite();
+  const { lang, navigateToCatalog } = useSite();
   const [opticMode, setOpticMode] = useState<OpticInspectionMode>('natural');
 
   const scrollToDispatch = () => {
@@ -69,18 +71,26 @@ export const ProductHeroSection: React.FC<ProductHeroSectionProps> = ({
 
       {/* TOP BAR: Back to Home + CAS Whisper + 5-Polymer Architecture Switcher */}
       <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EAECEF] text-xs font-medium text-[#0D0F12] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EAECEF] text-xs font-medium text-[#0D0F12] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{lang === 'en' ? 'Overview' : 'Inicio'}</span>
+            <span>{lang === 'en' ? 'Home' : 'Inicio'}</span>
           </button>
 
-          <span className="hidden sm:inline font-mono-tech text-[11px] tracking-wider text-[#686E77]">
-            {category.code} · {category.formula} · {detail.casNumber}
+          <button
+            type="button"
+            onClick={navigateToCatalog}
+            className="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EAECEF] text-xs font-medium text-[#4C990E] transition-colors cursor-pointer"
+          >
+            {lang === 'en' ? 'Catalog' : 'Catálogo'}
+          </button>
+
+          <span className="hidden md:inline font-mono-tech text-[11px] tracking-wider text-[#686E77] ml-1">
+            {category.code} · {category.formula}
           </span>
         </div>
 
@@ -175,12 +185,26 @@ export const ProductHeroSection: React.FC<ProductHeroSectionProps> = ({
             </span>
           </div>
 
+          <a
+            href={buildWhatsAppQuoteUrl({
+              lang,
+              productName: category.name[lang],
+              acronym: category.code,
+            })}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#1DB954] hover:bg-[#19a34a] text-white text-xs font-semibold transition-all shadow-[0_12px_28px_rgba(29,185,84,0.3)]"
+          >
+            <WhatsAppIcon className="w-3.5 h-3.5" />
+            <span>WhatsApp</span>
+          </a>
+
           <button
             type="button"
             onClick={scrollToDispatch}
             className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0D0F12] hover:bg-[#1E2229] text-white text-xs font-medium transition-all shadow-[0_12px_30px_rgba(13,15,18,0.16)] cursor-pointer"
           >
-            <span>{lang === 'en' ? '25kg Sample & Lot Lock' : 'Muestra 25kg y Lote'}</span>
+            <span>{lang === 'en' ? 'Quote Category' : 'Cotizar'}</span>
             <ArrowDownRight className="w-3.5 h-3.5 text-[#7AD626]" />
           </button>
         </div>

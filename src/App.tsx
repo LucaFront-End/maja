@@ -1,6 +1,7 @@
 import React from 'react';
 import { SiteProvider, useSite } from './context/SiteContext';
 import { getProductBySlugOrId } from './data/productPagesData';
+import { getCatalogProductBySlug } from './data/catalogProductsData';
 import { Header } from './components/Header';
 import { HeroSection } from './components/sections/HeroSection';
 import { StickyPolymerAnatomy } from './components/sections/StickyPolymerAnatomy';
@@ -11,41 +12,53 @@ import { StickyCircularProcess } from './components/sections/StickyCircularProce
 import { ReviewsCarouselSection } from './components/sections/ReviewsCarouselSection';
 import { ContactAllocationSection } from './components/sections/ContactAllocationSection';
 import { ProductPageView } from './components/product/ProductPageView';
+import { CatalogHubPage } from './components/catalog/CatalogHubPage';
+import { CatalogProductDetailPage } from './components/catalog/CatalogProductDetailPage';
 import { ChatWidget } from './components/ChatWidget';
 import { Overlays } from './components/Overlays';
 import { Footer } from './components/Footer';
 
 const AppShell: React.FC = () => {
-  const { activeProductSlug, navigateToProduct, navigateHome } = useSite();
-  const activeProduct = activeProductSlug ? getProductBySlugOrId(activeProductSlug) : null;
+  const {
+    isCatalogOpen,
+    activeProductSlug,
+    activeCatalogItemSlug,
+    navigateToProduct,
+    navigateHome,
+  } = useSite();
+
+  const activeCatalogItem = activeCatalogItemSlug
+    ? getCatalogProductBySlug(activeCatalogItemSlug)
+    : null;
+  const activeCategory = activeProductSlug ? getProductBySlugOrId(activeProductSlug) : null;
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#111315]">
       <Header />
       <main className="flex-1">
-        {activeProduct ? (
+        {activeCatalogItem ? (
+          /* TIER 3: Informative Individual Product Sheet + Form & WhatsApp (/polymers/:slug) */
+          <CatalogProductDetailPage item={activeCatalogItem} />
+        ) : activeCategory ? (
+          /* TIER 2: 5-Section Interactive 3D Polymer Category Page (/products/:slug) */
           <ProductPageView
-            detail={activeProduct}
+            detail={activeCategory}
             onSelectProduct={navigateToProduct}
             onBackHome={() => navigateHome()}
           />
+        ) : isCatalogOpen ? (
+          /* TIER 1: Master Polymer Categories & Sub-Products Catalog (/catalog) */
+          <CatalogHubPage />
         ) : (
+          /* HOME */
           <>
-            {/* 1. Hero: Minimalist Isometric Polymer Architecture */}
             <HeroSection />
-            {/* 2. [Sticky Scroll #1] Molecular Polymer Anatomy */}
             <StickyPolymerAnatomy />
-            {/* 3. Real-Time Polymer TradingView & Procurement Terminal */}
             <PolymerMarketDesk />
-            {/* 4. [Sticky Scroll #2] U.S. Nationwide Map, Zones & Dynamic Cities */}
             <StickyUSMapSection />
-            {/* 5. Industrial Applications Architectural Shutter Stage */}
             <IndustriesShowcase />
-            {/* 6. [Sticky Scroll #3] Circular Polymer Purification & Maja Heritage */}
             <StickyCircularProcess />
-            {/* 7. Verified U.S. Partner Reviews 3D Coverflow Carousel */}
             <ReviewsCarouselSection />
-            {/* 8. Direct U.S. Polymer Allocation Console & Quote Form */}
             <ContactAllocationSection />
           </>
         )}

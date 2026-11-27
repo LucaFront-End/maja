@@ -5,8 +5,14 @@ import { useSite } from '../context/SiteContext';
 import { MajaLogo } from './MajaLogo';
 
 export const Footer: React.FC = () => {
-  const { lang, navigateHome, navigateToProduct, setActiveBlogArticle, setIsBlogDrawerOpen } =
-    useSite();
+  const {
+    lang,
+    navigateHome,
+    navigateToCatalog,
+    navigateToProduct,
+    setActiveBlogArticle,
+    setIsBlogDrawerOpen,
+  } = useSite();
   const [subEmail, setSubEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -77,10 +83,10 @@ export const Footer: React.FC = () => {
               <li>
                 <button
                   type="button"
-                  onClick={() => navigateHome('polymer-anatomy')}
+                  onClick={navigateToCatalog}
                   className="hover:text-[#7AD626] transition-colors cursor-pointer"
                 >
-                  {lang === 'en' ? 'Products' : 'Productos'}
+                  {lang === 'en' ? 'Products Catalog' : 'Catálogo de Productos'}
                 </button>
               </li>
               <li>
