@@ -101,11 +101,31 @@ export const Header: React.FC = () => {
 
   // Subtle specular spotlight coordinates inside the navbar island
   const navBarRef = useRef<HTMLDivElement>(null);
+  const closeMenuTimerRef = useRef<number | null>(null);
   const [glowPos, setGlowPos] = useState<{ x: number; y: number; active: boolean }>({
     x: 50,
     y: 50,
     active: false,
   });
+
+  const cancelCloseMenu = () => {
+    if (closeMenuTimerRef.current !== null) {
+      window.clearTimeout(closeMenuTimerRef.current);
+      closeMenuTimerRef.current = null;
+    }
+  };
+
+  const scheduleCloseMenu = () => {
+    cancelCloseMenu();
+    closeMenuTimerRef.current = window.setTimeout(() => {
+      setOpenMenu(null);
+      setHoveredNav(null);
+    }, 220);
+  };
+
+  useEffect(() => {
+    return () => cancelCloseMenu();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -276,9 +296,8 @@ export const Header: React.FC = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setRibbonFilter(tab.id)}
-                  className={`relative px-2 py-0.5 rounded-full font-mono-tech text-[9.5px] tracking-wider transition-colors cursor-pointer ${
-                    active ? 'text-[#05070B] font-bold' : 'text-white/55 hover:text-white'
-                  }`}
+                  className={`relative px-2 py-0.5 rounded-full font-mono-tech text-[9.5px] tracking-wider transition-colors cursor-pointer ${active ? 'text-[#05070B] font-bold' : 'text-white/55 hover:text-white'
+                    }`}
                 >
                   {active && (
                     <motion.span
@@ -313,11 +332,10 @@ export const Header: React.FC = () => {
                   className="group inline-flex items-center gap-2.5 pl-2.5 pr-2 py-1 rounded-full bg-white/[0.035] hover:bg-white/[0.09] border border-white/[0.07] hover:border-[#7AD626]/50 transition-all cursor-pointer shrink-0"
                 >
                   <span
-                    className={`font-mono-tech text-[9px] px-1.5 py-0.2 rounded uppercase tracking-wider ${
-                      item.kind === 'polymer'
+                    className={`font-mono-tech text-[9px] px-1.5 py-0.2 rounded uppercase tracking-wider ${item.kind === 'polymer'
                         ? 'bg-[#7AD626]/15 text-[#7AD626]'
                         : 'bg-white/10 text-white/70'
-                    }`}
+                      }`}
                   >
                     {item.badge}
                   </span>
@@ -361,11 +379,10 @@ export const Header: React.FC = () => {
                   </svg>
 
                   <span
-                    className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full font-mono-tech text-[9.5px] font-medium ${
-                      up
+                    className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full font-mono-tech text-[9.5px] font-medium ${up
                         ? 'bg-[#7AD626]/14 text-[#7AD626]'
                         : 'bg-amber-400/15 text-amber-300'
-                    }`}
+                      }`}
                   >
                     {up ? (
                       <TrendingUp className="w-2.5 h-2.5" />
@@ -398,23 +415,21 @@ export const Header: React.FC = () => {
           TIER 2: MORPHING LIQUID-GLASS NAVBAR ISLAND WITH MAGNETIC HOVER PILLS
           ===================================================================== */}
       <div
-        className={`pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          scrolled ? 'px-3 sm:px-6 pt-2.5' : 'px-0 pt-0'
-        }`}
-        onMouseLeave={() => {
-          setOpenMenu(null);
-          setHoveredNav(null);
-        }}
+        className={`pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${scrolled ? 'px-3 sm:px-6 pt-2.5' : 'px-0 pt-0'
+          }`}
       >
         <div
           ref={navBarRef}
+          onMouseEnter={cancelCloseMenu}
           onMouseMove={handleNavMouseMove}
-          onMouseLeave={() => setGlowPos((p) => ({ ...p, active: false }))}
-          className={`pointer-events-auto relative mx-auto transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            scrolled
+          onMouseLeave={() => {
+            setGlowPos((p) => ({ ...p, active: false }));
+            scheduleCloseMenu();
+          }}
+          className={`pointer-events-auto relative mx-auto transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${scrolled
               ? 'max-w-6xl rounded-full bg-white/82 backdrop-blur-2xl saturate-180 border border-black/[0.08] shadow-[0_18px_50px_-12px_rgba(13,15,18,0.14),inset_0_1px_0_rgba(255,255,255,0.95)]'
               : 'max-w-full bg-white/80 backdrop-blur-xl saturate-150 border-b border-black/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
-          }`}
+            }`}
         >
           {/* Cursor-following subtle optical glass spotlight */}
           <div
@@ -437,9 +452,8 @@ export const Header: React.FC = () => {
           )}
 
           <div
-            className={`relative z-10 mx-auto flex items-center justify-between gap-4 transition-all duration-500 ${
-              scrolled ? 'px-5 sm:px-6 h-[54px]' : 'max-w-7xl px-4 sm:px-6 lg:px-8 h-[60px]'
-            }`}
+            className={`relative z-10 mx-auto flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? 'px-5 sm:px-6 h-[54px]' : 'max-w-7xl px-4 sm:px-6 lg:px-8 h-[60px]'
+              }`}
           >
             {/* OFFICIAL LOGO WITH SUBTLE SPRING HOVER */}
             <motion.a
@@ -488,18 +502,19 @@ export const Header: React.FC = () => {
               <button
                 type="button"
                 onMouseEnter={() => {
+                  cancelCloseMenu();
                   setHoveredNav('products');
                   setOpenMenu('products');
                 }}
                 onClick={() => {
+                  cancelCloseMenu();
                   setOpenMenu(null);
                   navigateToCatalog();
                 }}
-                className={`relative inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                  isCatalogOpen || activeProductSlug || activeCatalogItemSlug || openMenu === 'products'
+                className={`relative inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${isCatalogOpen || activeProductSlug || activeCatalogItemSlug || openMenu === 'products'
                     ? 'text-[#0D0F12] font-semibold'
                     : 'text-[#0D0F12]/75 hover:text-[#0D0F12]'
-                }`}
+                  }`}
               >
                 {activePillTarget === 'products' && (
                   <motion.span
@@ -513,9 +528,8 @@ export const Header: React.FC = () => {
                 )}
                 <span className="relative z-10">{UI_COPY.nav.products[lang]}</span>
                 <ChevronDown
-                  className={`relative z-10 w-3 h-3 text-[#686E77] transition-transform duration-300 ${
-                    openMenu === 'products' ? 'rotate-180 text-[#4C990E]' : ''
-                  }`}
+                  className={`relative z-10 w-3 h-3 text-[#686E77] transition-transform duration-300 ${openMenu === 'products' ? 'rotate-180 text-[#4C990E]' : ''
+                    }`}
                 />
               </button>
 
@@ -523,15 +537,15 @@ export const Header: React.FC = () => {
               <button
                 type="button"
                 onMouseEnter={() => {
+                  cancelCloseMenu();
                   setHoveredNav('industries');
                   setOpenMenu('industries');
                 }}
                 onClick={() => scrollToSection('industries')}
-                className={`relative inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                  openMenu === 'industries'
+                className={`relative inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${openMenu === 'industries'
                     ? 'text-[#0D0F12] font-semibold'
                     : 'text-[#0D0F12]/75 hover:text-[#0D0F12]'
-                }`}
+                  }`}
               >
                 {activePillTarget === 'industries' && (
                   <motion.span
@@ -542,9 +556,8 @@ export const Header: React.FC = () => {
                 )}
                 <span className="relative z-10">{UI_COPY.nav.industries[lang]}</span>
                 <ChevronDown
-                  className={`relative z-10 w-3 h-3 text-[#686E77] transition-transform duration-300 ${
-                    openMenu === 'industries' ? 'rotate-180 text-[#4C990E]' : ''
-                  }`}
+                  className={`relative z-10 w-3 h-3 text-[#686E77] transition-transform duration-300 ${openMenu === 'industries' ? 'rotate-180 text-[#4C990E]' : ''
+                    }`}
                 />
               </button>
 
@@ -603,9 +616,8 @@ export const Header: React.FC = () => {
                       key={code}
                       type="button"
                       onClick={() => setLang(code)}
-                      className={`relative px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-semibold uppercase transition-colors cursor-pointer ${
-                        active ? 'text-[#0D0F12]' : 'text-[#686E77] hover:text-[#0D0F12]'
-                      }`}
+                      className={`relative px-2.5 py-1 rounded-full text-[10px] font-mono-tech font-semibold uppercase transition-colors cursor-pointer ${active ? 'text-[#0D0F12]' : 'text-[#686E77] hover:text-[#0D0F12]'
+                        }`}
                     >
                       {active && (
                         <motion.span
@@ -628,11 +640,10 @@ export const Header: React.FC = () => {
                   whileTap={{ scale: 0.94 }}
                   onClick={() => setMailOpen((v) => !v)}
                   aria-label={UI_COPY.nav.mailTooltip[lang]}
-                  className={`w-8.5 h-8.5 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
-                    mailOpen
+                  className={`w-8.5 h-8.5 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${mailOpen
                       ? 'bg-[#0D0F12] text-[#7AD626] border-[#0D0F12]'
                       : 'bg-white/70 hover:bg-white text-[#0D0F12] border-black/[0.07]'
-                  }`}
+                    }`}
                 >
                   <Mail className="w-3.5 h-3.5" />
                 </motion.button>
@@ -708,9 +719,8 @@ export const Header: React.FC = () => {
 
           {/* LIVE SCROLL PROGRESS HAIRLINE BEAM */}
           <div
-            className={`pointer-events-none absolute bottom-0 overflow-hidden h-[1.5px] ${
-              scrolled ? 'inset-x-8 rounded-full' : 'inset-x-0'
-            }`}
+            className={`pointer-events-none absolute bottom-0 overflow-hidden h-[1.5px] ${scrolled ? 'inset-x-8 rounded-full' : 'inset-x-0'
+              }`}
           >
             <div
               className="h-full origin-left transition-transform duration-100 ease-out"
@@ -723,17 +733,22 @@ export const Header: React.FC = () => {
         </div>
 
         {/* =====================================================================
-            FLOATING VISION-OS GLASS MEGA-MENU (Products & Industries)
+            FLOATING VISION-OS GLASS MEGA-MENU (Zero dead-zone bridge + grace timer)
            ===================================================================== */}
         <AnimatePresence>
           {openMenu && (
-            <motion.div
-              initial={{ opacity: 0, y: -8, scale: 0.985, filter: 'blur(6px)' }}
-              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -6, scale: 0.985, filter: 'blur(4px)' }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-auto hidden lg:block max-w-6xl mx-auto mt-2 rounded-[28px] bg-white/92 backdrop-blur-3xl saturate-180 border border-black/[0.08] shadow-[0_30px_80px_-20px_rgba(13,15,18,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden"
+            <div
+              onMouseEnter={cancelCloseMenu}
+              onMouseLeave={scheduleCloseMenu}
+              className="pointer-events-auto hidden lg:block max-w-6xl mx-auto pt-2.5"
             >
+              <motion.div
+                initial={{ opacity: 0, y: -6, scale: 0.985, filter: 'blur(6px)' }}
+                animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, y: -6, scale: 0.985, filter: 'blur(4px)' }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-[28px] bg-white/95 backdrop-blur-3xl saturate-180 border border-black/[0.08] shadow-[0_30px_80px_-20px_rgba(13,15,18,0.20),inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden"
+              >
               <div className="p-6">
                 {openMenu === 'products' ? (
                   <div className="space-y-4">
@@ -779,11 +794,10 @@ export const Header: React.FC = () => {
                         return (
                           <div
                             key={cat.id}
-                            className={`p-4 rounded-2xl border flex flex-col justify-between transition-all duration-300 ${
-                              isCurrent
+                            className={`p-4 rounded-2xl border flex flex-col justify-between transition-all duration-300 ${isCurrent
                                 ? 'bg-[#0D0F12] text-white border-[#0D0F12] shadow-lg'
                                 : 'bg-[#F6F7F9]/90 hover:bg-white text-[#0D0F12] border-black/[0.05] hover:border-[#7AD626]/60'
-                            }`}
+                              }`}
                           >
                             <div>
                               <button
@@ -796,16 +810,14 @@ export const Header: React.FC = () => {
                               >
                                 <div className="flex items-center justify-between">
                                   <span
-                                    className={`font-mono-tech text-[10px] font-semibold ${
-                                      isCurrent ? 'text-[#7AD626]' : 'text-[#4C990E]'
-                                    }`}
+                                    className={`font-mono-tech text-[10px] font-semibold ${isCurrent ? 'text-[#7AD626]' : 'text-[#4C990E]'
+                                      }`}
                                   >
                                     {cat.code}
                                   </span>
                                   <ArrowUpRight
-                                    className={`w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                                      isCurrent ? 'text-[#7AD626]' : 'text-[#686E77]'
-                                    }`}
+                                    className={`w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isCurrent ? 'text-[#7AD626]' : 'text-[#686E77]'
+                                      }`}
                                   />
                                 </div>
                                 <div className="font-display text-sm font-semibold mt-1.5 group-hover:text-[#4C990E] transition-colors">
@@ -823,13 +835,12 @@ export const Header: React.FC = () => {
                                       setOpenMenu(null);
                                       navigateToCatalogItem(sp.slug);
                                     }}
-                                    className={`block w-full text-left text-[11px] py-0.5 truncate transition-colors cursor-pointer ${
-                                      activeCatalogItemSlug === sp.slug
+                                    className={`block w-full text-left text-[11px] py-0.5 truncate transition-colors cursor-pointer ${activeCatalogItemSlug === sp.slug
                                         ? 'text-[#7AD626] font-semibold'
                                         : isCurrent
-                                        ? 'text-white/70 hover:text-white'
-                                        : 'text-[#686E77] hover:text-[#0D0F12]'
-                                    }`}
+                                          ? 'text-white/70 hover:text-white'
+                                          : 'text-[#686E77] hover:text-[#0D0F12]'
+                                      }`}
                                   >
                                     · {sp.acronym}
                                   </button>
@@ -874,7 +885,8 @@ export const Header: React.FC = () => {
                   </div>
                 )}
               </div>
-            </motion.div>
+              </motion.div>
+            </div>
           )}
         </AnimatePresence>
 
@@ -918,11 +930,10 @@ export const Header: React.FC = () => {
                         setMobileOpen(false);
                         navigateToProduct(cat.slug);
                       }}
-                      className={`text-left px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer ${
-                        activeProductSlug === cat.slug
+                      className={`text-left px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer ${activeProductSlug === cat.slug
                           ? 'bg-[#0D0F12] text-white'
                           : 'bg-[#F4F5F7] text-[#0D0F12]'
-                      }`}
+                        }`}
                     >
                       <span className="block font-mono-tech text-[9.5px] text-[#4C990E]">
                         {cat.code}
