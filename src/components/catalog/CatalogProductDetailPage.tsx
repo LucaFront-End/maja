@@ -119,53 +119,48 @@ export const CatalogProductDetailPage: React.FC<CatalogProductDetailPageProps> =
   return (
     <div className="bg-white text-[#0D0F12]">
       {/* =====================================================================
-          SECTION 1 (Non-Sticky · Full-Viewport Infinite Obsidian #04060A):
-          3D Liquid-Resin Melt Core & 110 Magnetic Granules Stage
+          SECTION 1 (Non-Sticky · Clean Apple Gallery Split Hero):
+          Left Editorial Typography & CTAs  |  Right Minimalist 3D Specimen Sculpture
          ===================================================================== */}
-      <section className="relative min-h-screen bg-[#04060A] text-white flex flex-col justify-between pt-28 sm:pt-32 pb-8 overflow-hidden select-none">
-        {/* Subtle polymer radial aura */}
+      <section className="relative min-h-[92vh] bg-white text-[#0D0F12] flex flex-col justify-between pt-28 sm:pt-32 pb-12 border-b border-black/[0.06] overflow-hidden">
+        {/* Whisper-soft radial studio wash on the right */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
-            background: `radial-gradient(circle at 50% 54%, ${accentHex}22 0%, rgba(4,6,10,0) 64%)`,
+            background: `radial-gradient(circle at 74% 52%, ${accentHex}14 0%, rgba(255,255,255,0) 56%)`,
           }}
         />
 
-        {/* FULL-BLEED 60FPS 3D LIQUID-RESIN & MAGNETIC GRANULES SCENE */}
-        <div className="absolute inset-0 w-full h-full">
-          <PolymerGradeHeroScene item={item} />
-        </div>
-
         {/* TOP BAR: Breadcrumb + Sibling Grade Switcher Pills */}
-        <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 font-mono-tech text-xs text-white/60">
+        <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 font-mono-tech text-xs text-[#686E77]">
             <button
               type="button"
               onClick={() => navigateHome()}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#0D0F12] transition-colors cursor-pointer"
             >
               {lang === 'en' ? 'Home' : 'Inicio'}
             </button>
-            <span className="text-white/25">/</span>
+            <span className="text-black/20">/</span>
             <button
               type="button"
               onClick={navigateToCatalog}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#0D0F12] transition-colors cursor-pointer"
             >
               {lang === 'en' ? 'Catalog' : 'Catálogo'}
             </button>
-            <span className="text-white/25">/</span>
+            <span className="text-black/20">/</span>
             <button
               type="button"
               onClick={() => navigateToProduct(parentCategory.slug)}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#0D0F12] transition-colors cursor-pointer"
             >
               {parentCategory.shortName}
             </button>
           </div>
 
           {/* Instant Sibling Grades Switcher within same Polymer Family */}
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full maja-glass-dark">
+          <div className="inline-flex flex-wrap items-center gap-0.5 p-1 rounded-full bg-[#F4F5F7] border border-black/[0.05]">
             {siblingGrades.map((sib) => {
               const current = sib.id === item.id;
               return (
@@ -174,15 +169,14 @@ export const CatalogProductDetailPage: React.FC<CatalogProductDetailPageProps> =
                   type="button"
                   onClick={() => navigateToCatalogItem(sib.slug)}
                   className={`relative px-3 py-1 rounded-full font-mono-tech text-[10.5px] transition-colors cursor-pointer ${
-                    current ? 'text-[#04060A] font-bold' : 'text-white/65 hover:text-white'
+                    current ? 'text-white font-semibold' : 'text-[#686E77] hover:text-[#0D0F12]'
                   }`}
                 >
                   {current && (
                     <motion.span
                       layoutId="polymerSiblingPill"
                       transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                      className="absolute inset-0 rounded-full"
-                      style={{ backgroundColor: accentHex }}
+                      className="absolute inset-0 rounded-full bg-[#0D0F12]"
                     />
                   )}
                   <span className="relative z-10">{sib.acronym.split('·')[0].trim()}</span>
@@ -192,76 +186,84 @@ export const CatalogProductDetailPage: React.FC<CatalogProductDetailPageProps> =
           </div>
         </div>
 
-        {/* CENTER-TOP MINIMALIST MONUMENTAL TYPOGRAPHY */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, y: -10, filter: 'blur(6px)' }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-3 pointer-events-none my-auto pt-6 pb-36 sm:pb-44"
-          >
-            <div
-              className="font-mono-tech text-[11px] uppercase tracking-[0.24em]"
-              style={{ color: accentHex }}
+        {/* MAIN SPLIT: LEFT TEXT & CTAS  |  RIGHT ULTRA-MINIMALIST 3D SCULPTURE */}
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 my-auto py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* LEFT 6 COLS: Pure Minimalist Editorial Copy & Conversion */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -10, filter: 'blur(6px)' }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 space-y-6"
             >
-              {item.acronym} · {item.highlightBadge[lang]}
-            </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F5F7] font-mono-tech text-[10.5px] uppercase tracking-[0.18em] text-[#4C990E] font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accentHex }} />
+                <span>
+                  {item.acronym} · {item.highlightBadge[lang]}
+                </span>
+              </div>
 
-            <h1 className="font-display text-3xl sm:text-6xl lg:text-[64px] font-semibold tracking-[-0.045em] leading-[1.03] text-white drop-shadow-[0_8px_30px_rgba(0,0,0,0.65)]">
-              {item.name[lang]}
-            </h1>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.045em] leading-[1.04] text-[#0D0F12]">
+                {item.name[lang]}
+              </h1>
 
-            <p className="text-xs sm:text-base text-white/70 max-w-xl mx-auto leading-relaxed">
-              {item.shortSummary[lang]}
-            </p>
-          </motion.div>
-        </AnimatePresence>
+              <p className="text-sm sm:text-[16.5px] text-[#686E77] max-w-xl leading-relaxed">
+                {item.shortSummary[lang]}
+              </p>
 
-        {/* BOTTOM FLOATING GLASS CONVERSION & TELEMETRY DOCK */}
-        <div className="relative z-20 max-w-4xl w-full mx-auto px-4 flex flex-col items-center gap-4">
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#1DB954] hover:bg-[#19a34a] text-white text-xs font-semibold shadow-[0_12px_32px_rgba(29,185,84,0.38)] transition-all"
-            >
-              <WhatsAppIcon className="w-4 h-4" />
-              <span>{lang === 'en' ? 'Quote via WhatsApp' : 'Cotizar por WhatsApp'}</span>
-            </a>
+              {/* 3 Clean Primary Action Pills */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5.5 py-3.5 rounded-full bg-[#1DB954] hover:bg-[#19a34a] text-white text-xs sm:text-sm font-semibold shadow-[0_12px_28px_-6px_rgba(29,185,84,0.42)] transition-all"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>{lang === 'en' ? 'Quote via WhatsApp' : 'Cotizar por WhatsApp'}</span>
+                </a>
 
-            <button
-              type="button"
-              onClick={scrollToConversion}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-white/90 text-[#04060A] text-xs font-semibold transition-all cursor-pointer"
-            >
-              <span>{lang === 'en' ? 'Configure Quote' : 'Cotizar en Formulario'}</span>
-              <ArrowDownRight className="w-3.5 h-3.5" />
-            </button>
+                <button
+                  type="button"
+                  onClick={scrollToConversion}
+                  className="inline-flex items-center gap-2 px-5.5 py-3.5 rounded-full bg-[#0D0F12] hover:bg-[#1E2229] text-white text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                >
+                  <span>{lang === 'en' ? 'Configure Quote' : 'Cotizar'}</span>
+                  <ArrowDownRight className="w-4 h-4 text-[#7AD626]" />
+                </button>
 
-            <button
-              type="button"
-              onClick={() => openPrintableDatasheet(item, lang)}
-              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full maja-glass-dark text-white/85 hover:text-white text-xs font-medium transition-colors cursor-pointer"
-            >
-              <FileDown className="w-3.5 h-3.5" style={{ color: accentHex }} />
-              <span>{lang === 'en' ? 'Datasheet PDF' : 'Ficha Técnica'}</span>
-            </button>
-          </div>
+                <button
+                  type="button"
+                  onClick={() => openPrintableDatasheet(item, lang)}
+                  className="inline-flex items-center gap-1.5 px-4.5 py-3.5 rounded-full bg-[#F4F5F7] hover:bg-[#EAECEF] text-[#0D0F12] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                >
+                  <FileDown className="w-4 h-4 text-[#4C990E]" />
+                  <span>{lang === 'en' ? 'Datasheet PDF' : 'Ficha PDF'}</span>
+                </button>
+              </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 font-mono-tech text-[11px] text-white/55">
-            <span>
-              MFI <strong className="text-white">{item.mfi}</strong>
+              {/* Clean Hairline Spec Strip */}
+              <div className="pt-5 border-t border-black/[0.06] flex flex-wrap items-center gap-x-7 gap-y-2 font-mono-tech text-xs text-[#686E77]">
+                <span>
+                  MFI <strong className="text-[#0D0F12]">{item.mfi}</strong>
+                </span>
+                <span>
+                  {lang === 'en' ? 'Density' : 'Densidad'}{' '}
+                  <strong className="text-[#0D0F12]">{item.density}</strong>
+                </span>
+                <span className="text-[#4C990E] font-medium">24–72h U.S. Dispatch</span>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* RIGHT 6 COLS: Unboxed Minimalist 3D Specimen Sculpture */}
+          <div className="lg:col-span-6 relative h-[340px] sm:h-[430px] lg:h-[470px] flex items-center justify-center">
+            <PolymerGradeHeroScene item={item} />
+            <span className="pointer-events-none absolute bottom-2 right-4 font-mono-tech text-[10px] uppercase tracking-widest text-[#686E77]/70">
+              {lang === 'en' ? 'Drag 360°' : 'Arrastra 360°'}
             </span>
-            <span className="text-white/20">·</span>
-            <span>
-              {lang === 'en' ? 'Density' : 'Densidad'}{' '}
-              <strong className="text-white">{item.density}</strong>
-            </span>
-            <span className="hidden sm:inline text-white/20">·</span>
-            <span className="hidden sm:inline">{item.processTitle[lang]}</span>
           </div>
         </div>
       </section>
@@ -558,27 +560,35 @@ export const CatalogProductDetailPage: React.FC<CatalogProductDetailPageProps> =
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {finalSimilars.map((sim) => (
                 <button
                   key={sim.id}
                   type="button"
                   onClick={() => navigateToCatalogItem(sim.slug)}
-                  className="group text-left p-5 rounded-[24px] bg-white hover:bg-[#0D0F12] text-[#0D0F12] hover:text-white border border-black/[0.06] transition-all duration-300 cursor-pointer flex flex-col justify-between gap-4"
+                  className="group text-left rounded-[24px] bg-white hover:bg-[#0D0F12] text-[#0D0F12] hover:text-white border border-black/[0.06] overflow-hidden transition-all duration-300 cursor-pointer flex flex-col justify-between"
                 >
-                  <div className="flex items-center justify-between w-full">
-                    <span className="font-mono-tech text-[10px] font-bold text-[#4C990E] group-hover:text-[#7AD626]">
+                  <div className="relative h-36 w-full bg-[#07090E] overflow-hidden">
+                    <img
+                      src={sim.image}
+                      alt={sim.name[lang]}
+                      className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07090E]/75 via-transparent to-transparent" />
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full maja-glass-dark font-mono-tech text-[10px] font-bold text-[#7AD626]">
                       {sim.acronym}
                     </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#686E77] group-hover:text-[#7AD626] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
-                  <div>
-                    <div className="font-display text-sm font-semibold leading-snug">
-                      {sim.name[lang]}
+                  <div className="p-4 flex items-end justify-between gap-2 w-full">
+                    <div>
+                      <div className="font-display text-sm font-semibold leading-snug">
+                        {sim.name[lang]}
+                      </div>
+                      <div className="font-mono-tech text-[10.5px] text-[#686E77] group-hover:text-white/55 mt-1">
+                        MFI {sim.mfi}
+                      </div>
                     </div>
-                    <div className="font-mono-tech text-[10.5px] text-[#686E77] group-hover:text-white/55 mt-1">
-                      MFI {sim.mfi}
-                    </div>
+                    <ArrowUpRight className="w-4 h-4 shrink-0 text-[#686E77] group-hover:text-[#7AD626] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </button>
               ))}

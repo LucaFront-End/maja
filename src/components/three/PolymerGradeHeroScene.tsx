@@ -7,108 +7,101 @@ interface PolymerGradeHeroSceneProps {
   item: CatalogPolymerItem;
 }
 
-interface MeltVisualPreset {
-  coreColor: number;
-  rimColor: number;
+interface SculptureStyle {
+  shellHex: number;
+  accentHex: number;
+  ringHex: number;
   transmission: number;
   roughness: number;
   metalness: number;
   ior: number;
-  waveAmp: number;
-  waveFreq: number;
-  speed: number;
+  variant: 'optical' | 'satin' | 'crystalline' | 'elastomer' | 'circular';
 }
 
-function getPresetForItem(item: CatalogPolymerItem): MeltVisualPreset {
-  const slug = item.slug;
-  // Optical / Clear grades (GPPS, PET, Clarified PP)
-  if (slug.includes('gpps') || slug.includes('pet') || slug.includes('clarified')) {
+function getStyleForPolymer(item: CatalogPolymerItem): SculptureStyle {
+  const s = item.slug;
+  if (s.includes('gpps') || s.includes('pet') || s.includes('clarified')) {
     return {
-      coreColor: 0xeaf6ff,
-      rimColor: 0x60a5fa,
-      transmission: 0.95,
-      roughness: 0.03,
-      metalness: 0.02,
+      shellHex: 0xf8fbff,
+      accentHex: 0x60a5fa,
+      ringHex: 0x1e242d,
+      transmission: 0.96,
+      roughness: 0.02,
+      metalness: 0.0,
       ior: 1.59,
-      waveAmp: 0.09,
-      waveFreq: 2.6,
-      speed: 1.35,
+      variant: 'optical',
     };
   }
-  // HIPS & ABS (Satin / Mirror High-Impact Toughened)
-  if (slug.includes('hips') || slug.includes('abs')) {
+  if (s.includes('hips') || s.includes('abs')) {
+    const isAbs = s.includes('abs');
     return {
-      coreColor: slug.includes('abs') ? 0x1d2430 : 0xdbe4ef,
-      rimColor: 0x60a5fa,
-      transmission: slug.includes('abs') ? 0.12 : 0.42,
-      roughness: 0.07,
-      metalness: slug.includes('abs') ? 0.65 : 0.25,
+      shellHex: isAbs ? 0x161a22 : 0xf3f5f8,
+      accentHex: isAbs ? 0xa3e635 : 0x60a5fa,
+      ringHex: 0x2c3340,
+      transmission: 0.0,
+      roughness: isAbs ? 0.06 : 0.18,
+      metalness: isAbs ? 0.35 : 0.06,
       ior: 1.54,
-      waveAmp: 0.14,
-      waveFreq: 3.1,
-      speed: 1.15,
+      variant: 'satin',
     };
   }
-  // TPEE Elastomer (High-Amplitude Elastic Pulse)
-  if (slug.includes('tpee')) {
+  if (s.includes('tpee')) {
     return {
-      coreColor: 0x222934,
-      rimColor: 0xa3e635,
-      transmission: 0.28,
-      roughness: 0.11,
-      metalness: 0.52,
+      shellHex: 0x1e242d,
+      accentHex: 0xa3e635,
+      ringHex: 0x7ad626,
+      transmission: 0.0,
+      roughness: 0.22,
+      metalness: 0.28,
       ior: 1.52,
-      waveAmp: 0.21,
-      waveFreq: 3.8,
-      speed: 1.85,
+      variant: 'elastomer',
     };
   }
-  // Certified Recycled PCR/PIR (Luminous Emerald Bio-Melt)
   if (item.categoryId === 'recycled') {
     return {
-      coreColor: 0x65c91c,
-      rimColor: 0x34d399,
-      transmission: 0.76,
+      shellHex: 0x7ad626,
+      accentHex: 0x16a34a,
+      ringHex: 0x1b2028,
+      transmission: 0.78,
       roughness: 0.08,
-      metalness: 0.18,
+      metalness: 0.08,
       ior: 1.53,
-      waveAmp: 0.13,
-      waveFreq: 2.9,
-      speed: 1.25,
+      variant: 'circular',
     };
   }
-  // PP Homopolymer / Copolymer
-  if (item.categoryId === 'pp') {
-    return {
-      coreColor: 0xf1f7ed,
-      rimColor: 0x8ed242,
-      transmission: 0.84,
-      roughness: 0.08,
-      metalness: 0.1,
-      ior: 1.49,
-      waveAmp: 0.16,
-      waveFreq: 3.2,
-      speed: 1.55,
-    };
-  }
-  // Default PE (HDPE / LLDPE / LDPE)
   return {
-    coreColor: 0xe6f2ec,
-    rimColor: 0x7ad626,
-    transmission: 0.78,
-    roughness: 0.11,
-    metalness: 0.12,
-    ior: 1.54,
-    waveAmp: 0.12,
-    waveFreq: 2.5,
-    speed: 1.1,
+    shellHex: 0xf4f8fb,
+    accentHex: item.categoryId === 'pp' ? 0x8ed242 : 0x7ad626,
+    ringHex: 0x222831,
+    transmission: 0.84,
+    roughness: 0.09,
+    metalness: 0.04,
+    ior: 1.52,
+    variant: 'crystalline',
   };
 }
 
+function createSoftContactShadow(): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d')!;
+  const grad = ctx.createRadialGradient(256, 256, 16, 256, 256, 230);
+  grad.addColorStop(0, 'rgba(13, 15, 18, 0.15)');
+  grad.addColorStop(0.5, 'rgba(13, 15, 18, 0.04)');
+  grad.addColorStop(1, 'rgba(13, 15, 18, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 512, 512);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.needsUpdate = true;
+  return tex;
+}
+
 /**
- * BRAND-NEW 3D SCENE FOR INDIVIDUAL POLYMER RESIN PAGES (/polymers/:slug):
- * A living, physically-shaded 3D Molten Polymer Droplet (high-subdivision organic metaball)
- * surrounded by 110 magnetic micro-granules that swirl & react to cursor movement in 3D space.
+ * ULTRA-MINIMALIST DIETER-RAMS / APPLE INDUSTRIAL 3D SPECIMEN SCULPTURE:
+ * Zero particle clutter, zero faceted blobs.
+ * Three serene, lathe-smooth concentric material rings & optical/satin specimen torus
+ * levitating above a soft gallery contact shadow. Drag 360° to inspect.
  */
 export const PolymerGradeHeroScene: React.FC<PolymerGradeHeroSceneProps> = ({ item }) => {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -121,19 +114,14 @@ export const PolymerGradeHeroScene: React.FC<PolymerGradeHeroSceneProps> = ({ it
 
     const scene = new THREE.Scene();
 
-    const getCameraZ = (w: number, h: number) => {
-      const aspect = w / Math.max(1, h);
-      return aspect < 1.1 ? 6.9 : 5.4;
-    };
-
     const camera = new THREE.PerspectiveCamera(
-      32,
+      28,
       container.clientWidth / Math.max(1, container.clientHeight),
       0.1,
       100
     );
-    camera.position.set(0, 0.2, getCameraZ(container.clientWidth, container.clientHeight));
-    camera.lookAt(0, 0, 0);
+    camera.position.set(0, 0.9, 5.6);
+    camera.lookAt(0, -0.04, 0);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -143,95 +131,115 @@ export const PolymerGradeHeroScene: React.FC<PolymerGradeHeroSceneProps> = ({ it
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.12;
     container.appendChild(renderer.domElement);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
-    keyLight.position.set(4, 7, 6);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
+    keyLight.position.set(4, 8, 6);
     scene.add(keyLight);
 
-    const rimLightA = new THREE.PointLight(0x7ad626, 6.0, 15);
-    rimLightA.position.set(-3.2, 1.8, 2.5);
-    scene.add(rimLightA);
+    const rimLight = new THREE.PointLight(0x7ad626, 3.2, 14);
+    rimLight.position.set(-3, 2, 3);
+    scene.add(rimLight);
 
-    const rimLightB = new THREE.PointLight(0x60a5fa, 4.5, 15);
-    rimLightB.position.set(3.2, -1.8, 2.2);
-    scene.add(rimLightB);
+    // Soft Gallery Floor Shadow
+    const shadowTex = createSoftContactShadow();
+    const shadowGeo = new THREE.PlaneGeometry(4.0, 4.0);
+    const shadowMat = new THREE.MeshBasicMaterial({
+      map: shadowTex,
+      transparent: true,
+      depthWrite: false,
+    });
+    const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.position.y = -1.18;
+    scene.add(shadowPlane);
 
-    const root = new THREE.Group();
-    scene.add(root);
+    // Minimalist Sculpture Group (Only 4 ultra-smooth precision elements!)
+    const sculpture = new THREE.Group();
+    scene.add(sculpture);
 
-    // 1. Living Liquid-Polymer Melt Core (High-resolution Icosahedron with organic displacement)
-    const blobGeo = new THREE.IcosahedronGeometry(1.06, 5);
-    const posAttr = blobGeo.attributes.position as THREE.BufferAttribute;
-    const baseDirs = new Float32Array(posAttr.count * 3);
-    for (let i = 0; i < posAttr.count; i++) {
-      const v = new THREE.Vector3().fromBufferAttribute(posAttr, i).normalize();
-      baseDirs[i * 3] = v.x;
-      baseDirs[i * 3 + 1] = v.y;
-      baseDirs[i * 3 + 2] = v.z;
-    }
-
-    const blobMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe6f2ec,
-      transmission: 0.78,
+    // 1. Primary Smooth Precision Polymer Torus Shell (128 segments — zero facets)
+    const primaryTorusGeo = new THREE.TorusGeometry(0.86, 0.28, 64, 140);
+    const shellMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf4f8fb,
+      transmission: 0.84,
       opacity: 1,
       transparent: true,
       ior: 1.54,
-      roughness: 0.09,
-      metalness: 0.15,
-      thickness: 2.2,
+      roughness: 0.08,
+      metalness: 0.05,
+      thickness: 1.5,
       clearcoat: 1.0,
       clearcoatRoughness: 0.04,
-      iridescence: 0.42,
-      iridescenceIOR: 1.6,
     });
-    const blobMesh = new THREE.Mesh(blobGeo, blobMat);
-    root.add(blobMesh);
+    const primaryTorus = new THREE.Mesh(primaryTorusGeo, shellMat);
+    primaryTorus.rotation.x = 0.55;
+    sculpture.add(primaryTorus);
 
-    // 2. Precision Calibrated Orbital Ring
-    const haloGeo = new THREE.TorusGeometry(1.68, 0.008, 16, 160);
-    const haloMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0.16,
-    });
-    const haloA = new THREE.Mesh(haloGeo, haloMat);
-    haloA.rotation.x = Math.PI / 2.3;
-    const haloB = new THREE.Mesh(haloGeo, haloMat);
-    haloB.rotation.x = -Math.PI / 2.7;
-    haloB.rotation.y = 0.5;
-    root.add(haloA, haloB);
-
-    // 3. 110 Magnetic Orbiting Micro-Granules reacting to pointer
-    const granGeo = new THREE.CapsuleGeometry(0.036, 0.038, 8, 12);
-    const granMat = new THREE.MeshPhysicalMaterial({
+    // 2. Central Levitating Precision Core Sphere (96x96 smooth)
+    const coreGeo = new THREE.SphereGeometry(0.42, 96, 96);
+    const coreMat = new THREE.MeshPhysicalMaterial({
       color: 0x7ad626,
-      roughness: 0.14,
-      metalness: 0.25,
+      roughness: 0.12,
+      metalness: 0.2,
       clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
     });
-    const GRAN_COUNT = 110;
-    const granInst = new THREE.InstancedMesh(granGeo, granMat, GRAN_COUNT);
-    root.add(granInst);
+    const coreSphere = new THREE.Mesh(coreGeo, coreMat);
+    sculpture.add(coreSphere);
 
-    const granSeeds = Array.from({ length: GRAN_COUNT }, (_, i) => ({
-      theta: (i / GRAN_COUNT) * Math.PI * 2,
-      phi: (((i * 37) % 100) / 100 - 0.5) * 1.15,
-      radius: 1.48 + ((i * 23) % 100) / 100 * 0.65,
-      speed: 0.14 + ((i * 19) % 100) / 500,
-    }));
+    // 3. Whisper-Thin Brushed Anodized Gimbal Ring
+    const gimbalGeo = new THREE.TorusGeometry(1.32, 0.016, 32, 160);
+    const gimbalMat = new THREE.MeshPhysicalMaterial({
+      color: 0x222831,
+      metalness: 0.92,
+      roughness: 0.18,
+      clearcoat: 0.8,
+    });
+    const gimbalRing = new THREE.Mesh(gimbalGeo, gimbalMat);
+    gimbalRing.rotation.x = Math.PI / 2.2;
+    sculpture.add(gimbalRing);
 
-    const pointer = { tx: 0, ty: 0, x: 0, y: 0 };
+    // 4. Secondary Hairline Accent Calibration Ring
+    const innerRingGeo = new THREE.TorusGeometry(1.36, 0.006, 24, 160);
+    const innerRingMat = new THREE.MeshBasicMaterial({
+      color: 0x7ad626,
+      transparent: true,
+      opacity: 0.55,
+    });
+    const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
+    innerRing.rotation.y = Math.PI / 3;
+    sculpture.add(innerRing);
+
+    // Smooth Drag & Subtle Cursor Parallax
+    const orbit = { dragging: false, px: 0, py: 0, ry: 0.35, rx: 0.12, hx: 0, hy: 0 };
+    const onDown = (e: PointerEvent) => {
+      orbit.dragging = true;
+      orbit.px = e.clientX;
+      orbit.py = e.clientY;
+    };
+    const onUp = () => {
+      orbit.dragging = false;
+    };
     const onMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
-      pointer.tx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
-      pointer.ty = -((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+      orbit.hx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+      orbit.hy = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+      if (orbit.dragging) {
+        orbit.ry += (e.clientX - orbit.px) * 0.008;
+        orbit.rx = Math.max(-0.5, Math.min(0.6, orbit.rx + (e.clientY - orbit.py) * 0.006));
+        orbit.px = e.clientX;
+        orbit.py = e.clientY;
+      }
     };
+
+    container.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointerup', onUp);
     window.addEventListener('pointermove', onMove, { passive: true });
 
     let isVisible = true;
@@ -243,13 +251,10 @@ export const PolymerGradeHeroScene: React.FC<PolymerGradeHeroSceneProps> = ({ it
     );
     io.observe(container);
 
-    const tgtCore = new THREE.Color();
-    const tgtRim = new THREE.Color();
-    const dummy = new THREE.Object3D();
+    const tgtShell = new THREE.Color();
+    const tgtAccent = new THREE.Color();
+    const tgtRing = new THREE.Color();
     const clock = new THREE.Clock();
-    let curWaveAmp = 0.12;
-    let curWaveFreq = 2.6;
-    let curSpeed = 1.2;
     let rafId = 0;
 
     const animate = () => {
@@ -257,64 +262,36 @@ export const PolymerGradeHeroScene: React.FC<PolymerGradeHeroSceneProps> = ({ it
       if (!isVisible) return;
 
       const t = clock.getElapsedTime();
-      const preset = getPresetForItem(itemRef.current);
+      const st = getStyleForPolymer(itemRef.current);
 
-      tgtCore.setHex(preset.coreColor);
-      tgtRim.setHex(preset.rimColor);
+      tgtShell.setHex(st.shellHex);
+      tgtAccent.setHex(st.accentHex);
+      tgtRing.setHex(st.ringHex);
 
-      blobMat.color.lerp(tgtCore, 0.07);
-      granMat.color.lerp(tgtRim, 0.07);
-      rimLightA.color.lerp(tgtRim, 0.07);
+      shellMat.color.lerp(tgtShell, 0.08);
+      coreMat.color.lerp(tgtAccent, 0.08);
+      gimbalMat.color.lerp(tgtRing, 0.08);
+      innerRingMat.color.lerp(tgtAccent, 0.08);
+      rimLight.color.lerp(tgtAccent, 0.08);
 
-      blobMat.transmission += (preset.transmission - blobMat.transmission) * 0.07;
-      blobMat.roughness += (preset.roughness - blobMat.roughness) * 0.07;
-      blobMat.metalness += (preset.metalness - blobMat.metalness) * 0.07;
-      blobMat.ior += (preset.ior - blobMat.ior) * 0.07;
+      shellMat.transmission += (st.transmission - shellMat.transmission) * 0.08;
+      shellMat.roughness += (st.roughness - shellMat.roughness) * 0.08;
+      shellMat.metalness += (st.metalness - shellMat.metalness) * 0.08;
+      shellMat.ior += (st.ior - shellMat.ior) * 0.08;
 
-      curWaveAmp += (preset.waveAmp - curWaveAmp) * 0.07;
-      curWaveFreq += (preset.waveFreq - curWaveFreq) * 0.07;
-      curSpeed += (preset.speed - curSpeed) * 0.07;
+      // Calm, architectural gimbal motion
+      const breathe = st.variant === 'elastomer' ? 1 + Math.sin(t * 2.2) * 0.06 : 1;
+      primaryTorus.scale.set(breathe, breathe, 1 / Math.sqrt(breathe));
+      primaryTorus.rotation.x = 0.58 + Math.sin(t * 0.55) * 0.16;
+      primaryTorus.rotation.y = t * 0.22;
 
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
+      gimbalRing.rotation.z = -t * 0.15;
+      innerRing.rotation.x = t * 0.12;
+      coreSphere.position.y = Math.sin(t * 1.4) * 0.05;
 
-      // Smooth 3D harmonic liquid-polymer surface deformation
-      const phase = t * curSpeed;
-      for (let i = 0; i < posAttr.count; i++) {
-        const nx = baseDirs[i * 3];
-        const ny = baseDirs[i * 3 + 1];
-        const nz = baseDirs[i * 3 + 2];
-
-        const d1 = Math.sin(nx * curWaveFreq + phase) * Math.cos(ny * curWaveFreq - phase * 0.8);
-        const d2 = Math.sin((ny + nz) * (curWaveFreq * 1.35) + phase * 1.2) * 0.5;
-        const cursorPull = (nx * pointer.x + ny * pointer.y) * 0.08;
-        const r = 1.02 + (d1 + d2) * curWaveAmp + cursorPull;
-
-        posAttr.setXYZ(i, nx * r, ny * r, nz * r);
-      }
-      posAttr.needsUpdate = true;
-      blobGeo.computeVertexNormals();
-
-      // Update magnetic orbiting granules
-      for (let i = 0; i < GRAN_COUNT; i++) {
-        const s = granSeeds[i];
-        const a = s.theta + t * s.speed;
-        const px = Math.cos(a) * Math.cos(s.phi) * s.radius;
-        const py = Math.sin(s.phi) * s.radius + Math.sin(t * 1.2 + i) * 0.08;
-        const pz = Math.sin(a) * Math.cos(s.phi) * s.radius;
-
-        // Subtle magnetic deflection toward cursor ray
-        dummy.position.set(px + pointer.x * 0.16, py + pointer.y * 0.16, pz);
-        dummy.rotation.set(t * 0.6 + i, -a, s.phi);
-        dummy.updateMatrix();
-        granInst.setMatrixAt(i, dummy.matrix);
-      }
-      granInst.instanceMatrix.needsUpdate = true;
-
-      root.rotation.y = t * 0.14 + pointer.x * 0.25;
-      root.rotation.x = -pointer.y * 0.15;
-      haloA.rotation.z = t * 0.12;
-      haloB.rotation.z = -t * 0.09;
+      sculpture.position.y = Math.sin(t * 1.1) * 0.045;
+      sculpture.rotation.y = orbit.ry + orbit.hx * 0.22;
+      sculpture.rotation.x = orbit.rx + orbit.hy * 0.12;
 
       renderer.render(scene, camera);
     };
@@ -326,7 +303,6 @@ export const PolymerGradeHeroScene: React.FC<PolymerGradeHeroSceneProps> = ({ it
       const w = container.clientWidth;
       const h = Math.max(1, container.clientHeight);
       camera.aspect = w / h;
-      camera.position.z = getCameraZ(w, h);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -335,22 +311,29 @@ export const PolymerGradeHeroScene: React.FC<PolymerGradeHeroSceneProps> = ({ it
     return () => {
       window.cancelAnimationFrame(rafId);
       io.disconnect();
+      container.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('resize', onResize);
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
-      blobGeo.dispose();
-      blobMat.dispose();
-      haloGeo.dispose();
-      haloMat.dispose();
-      granGeo.dispose();
-      granMat.dispose();
+      primaryTorusGeo.dispose();
+      shellMat.dispose();
+      coreGeo.dispose();
+      coreMat.dispose();
+      gimbalGeo.dispose();
+      gimbalMat.dispose();
+      innerRingGeo.dispose();
+      innerRingMat.dispose();
+      shadowGeo.dispose();
+      shadowMat.dispose();
+      shadowTex.dispose();
       envTex.dispose();
       pmrem.dispose();
       renderer.dispose();
     };
   }, []);
 
-  return <div ref={mountRef} className="w-full h-full" />;
+  return <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />;
 };

@@ -392,34 +392,47 @@ export const CatalogHubPage: React.FC = () => {
             })}
           </div>
 
-          {/* 16 Catalog Product Cards */}
+          {/* 16 Catalog Product Cards with Bespoke Studio Photography */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {filteredSubProducts.map((item) => (
               <div
                 key={item.id}
-                className="rounded-[26px] bg-[#F8F9FB] hover:bg-white border border-black/[0.06] hover:border-[#7AD626]/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-15px_rgba(13,15,18,0.1)]"
+                className="group rounded-[26px] bg-white border border-black/[0.07] hover:border-[#7AD626]/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-15px_rgba(13,15,18,0.12)]"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-full bg-[#E3F4D0] text-[#254D06] font-mono-tech text-[10px] font-bold">
+                <div>
+                  <div
+                    onClick={() => navigateToCatalogItem(item.slug)}
+                    className="relative h-42 bg-[#07090E] overflow-hidden cursor-pointer"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.name[lang]}
+                      className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07090E]/75 via-transparent to-transparent" />
+                    <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full maja-glass-dark text-[#7AD626] font-mono-tech text-[10px] font-bold">
                       {item.acronym}
                     </span>
-                    <span className="font-mono-tech text-[10.5px] text-[#686E77]">{item.mfi}</span>
+                    <span className="absolute bottom-3 right-3.5 font-mono-tech text-[10px] text-white/80">
+                      {item.mfi}
+                    </span>
                   </div>
 
-                  <h3
-                    onClick={() => navigateToCatalogItem(item.slug)}
-                    className="font-display text-base sm:text-lg font-semibold text-[#0D0F12] hover:text-[#4C990E] transition-colors cursor-pointer leading-snug"
-                  >
-                    {item.name[lang]}
-                  </h3>
+                  <div className="p-5 space-y-2">
+                    <h3
+                      onClick={() => navigateToCatalogItem(item.slug)}
+                      className="font-display text-base font-semibold text-[#0D0F12] group-hover:text-[#4C990E] transition-colors cursor-pointer leading-snug"
+                    >
+                      {item.name[lang]}
+                    </h3>
 
-                  <p className="text-xs text-[#686E77] leading-relaxed line-clamp-3">
-                    {item.shortSummary[lang]}
-                  </p>
+                    <p className="text-xs text-[#686E77] leading-relaxed line-clamp-2">
+                      {item.shortSummary[lang]}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="pt-5 mt-5 border-t border-black/[0.06] flex items-center justify-between gap-2">
+                <div className="px-5 pb-5 pt-3 border-t border-black/[0.05] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => navigateToCatalogItem(item.slug)}
@@ -441,7 +454,6 @@ export const CatalogHubPage: React.FC = () => {
                     className="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-[#1DB954] hover:bg-[#19a34a] text-white text-xs font-semibold transition-colors shrink-0"
                   >
                     <WhatsAppIcon className="w-3.5 h-3.5" />
-                    <span className="hidden xl:inline">WhatsApp</span>
                   </a>
                 </div>
               </div>

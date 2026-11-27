@@ -788,24 +788,37 @@ export const ProductGradeExplorerSection: React.FC<ProductGradeExplorerSectionPr
             {categorySubProducts.map((sub) => (
               <div
                 key={sub.id}
-                className="rounded-[26px] bg-white border border-black/[0.07] hover:border-[#7AD626]/70 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 shadow-[0_14px_35px_-16px_rgba(13,15,18,0.08)]"
+                className="group rounded-[26px] bg-white border border-black/[0.07] hover:border-[#7AD626]/70 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 shadow-[0_14px_35px_-16px_rgba(13,15,18,0.08)]"
               >
-                <div className="space-y-3">
-                  <span className="inline-block px-2.5 py-1 rounded-full bg-[#E3F4D0] text-[#254D06] font-mono-tech text-[10px] font-bold">
-                    {sub.acronym}
-                  </span>
-                  <h4
+                <div>
+                  <div
                     onClick={() => navigateToCatalogItem(sub.slug)}
-                    className="font-display text-base font-semibold text-[#0D0F12] hover:text-[#4C990E] cursor-pointer leading-snug"
+                    className="relative h-38 bg-[#07090E] overflow-hidden cursor-pointer"
                   >
-                    {sub.name[lang]}
-                  </h4>
-                  <p className="text-xs text-[#686E77] leading-relaxed line-clamp-3">
-                    {sub.shortSummary[lang]}
-                  </p>
+                    <img
+                      src={sub.image}
+                      alt={sub.name[lang]}
+                      className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07090E]/75 via-transparent to-transparent" />
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full maja-glass-dark text-[#7AD626] font-mono-tech text-[10px] font-bold">
+                      {sub.acronym}
+                    </span>
+                  </div>
+                  <div className="p-5 space-y-2">
+                    <h4
+                      onClick={() => navigateToCatalogItem(sub.slug)}
+                      className="font-display text-base font-semibold text-[#0D0F12] group-hover:text-[#4C990E] cursor-pointer leading-snug"
+                    >
+                      {sub.name[lang]}
+                    </h4>
+                    <p className="text-xs text-[#686E77] leading-relaxed line-clamp-2">
+                      {sub.shortSummary[lang]}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="pt-4 mt-5 border-t border-black/[0.06] flex items-center gap-2">
+                <div className="px-5 pb-5 pt-3 border-t border-black/[0.06] flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => navigateToCatalogItem(sub.slug)}

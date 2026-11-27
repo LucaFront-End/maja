@@ -244,7 +244,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'ESCR (10% Igepal, F50)', es: 'Tensofisuración ESCR (F50)' }, method: 'ASTM D1693', value: '>120', unit: 'hrs' },
       { property: { en: 'Vicat Softening Temperature', es: 'Temperatura de Ablandamiento Vicat' }, method: 'ASTM D1525', value: '127', unit: '°C' },
     ],
-    image: '/images/industry-packaging.jpg',
+    image: '/images/polymers/poly-hdpe-blow.jpg',
     similarSlugs: [
       'linear-low-density-polyethylene-lldpe',
       'low-density-polyethylene-ldpe',
@@ -311,7 +311,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Elmendorf Tear Strength', es: 'Resistencia al Rasgado Elmendorf' }, method: 'ASTM D1922', value: '380', unit: 'g' },
       { property: { en: 'Melting Point (DSC)', es: 'Punto de Fusión (DSC)' }, method: 'ASTM D3418', value: '122', unit: '°C' },
     ],
-    image: '/images/product-pe.jpg',
+    image: '/images/polymers/poly-lldpe.jpg',
     similarSlugs: [
       'low-density-polyethylene-ldpe',
       'high-density-polyethylene-blow-molding',
@@ -378,7 +378,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Tensile Strength at Break', es: 'Resistencia a la Ruptura' }, method: 'ASTM D882', value: '24', unit: 'MPa' },
       { property: { en: 'Vicat Softening Point', es: 'Punto Ablandamiento Vicat' }, method: 'ASTM D1525', value: '95', unit: '°C' },
     ],
-    image: '/images/story-01-materials.jpg',
+    image: '/images/polymers/poly-ldpe.jpg',
     similarSlugs: [
       'linear-low-density-polyethylene-lldpe',
       'high-density-polyethylene-blow-molding',
@@ -445,7 +445,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Notched Izod Impact', es: 'Impacto Izod Ranurado' }, method: 'ASTM D256', value: '310', unit: 'J/m' },
       { property: { en: 'Melting Point', es: 'Punto de Fusión' }, method: 'ASTM D3418', value: '131', unit: '°C' },
     ],
-    image: '/images/industry-construction.jpg',
+    image: '/images/polymers/poly-hdpe-pipe.jpg',
     similarSlugs: [
       'high-density-polyethylene-blow-molding',
       'certified-recycled-hdpe-pcr',
@@ -515,7 +515,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Heat Deflection Temp (0.45 MPa)', es: 'Temperatura Deflexión HDT' }, method: 'ASTM D648', value: '104', unit: '°C' },
       { property: { en: 'Melting Peak', es: 'Punto de Fusión' }, method: 'ASTM D3418', value: '165', unit: '°C' },
     ],
-    image: '/images/product-pp.jpg',
+    image: '/images/polymers/poly-ppho-mfi12.jpg',
     similarSlugs: [
       'polypropylene-homopolymer-raffia-spunbond',
       'polypropylene-impact-copolymer',
@@ -582,7 +582,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Water Carry-Over', es: 'Arrastre de Agua (Rafia)' }, method: 'Internal', value: 'Low / Bajo', unit: '—' },
       { property: { en: 'Vicat Softening Point', es: 'Punto Ablandamiento Vicat' }, method: 'ASTM D1525', value: '156', unit: '°C' },
     ],
-    image: '/images/industry-textiles.jpg',
+    image: '/images/polymers/poly-ppho-raffia.jpg',
     similarSlugs: [
       'polypropylene-homopolymer-mfi12-ppho',
       'polypropylene-impact-copolymer',
@@ -648,7 +648,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Flexural Modulus', es: 'Módulo de Flexión' }, method: 'ASTM D790', value: '1,420', unit: 'MPa' },
       { property: { en: 'Vicat Softening Point', es: 'Punto Ablandamiento Vicat' }, method: 'ASTM D1525', value: '150', unit: '°C' },
     ],
-    image: '/images/industry-automotive.jpg',
+    image: '/images/polymers/poly-pp-copo.jpg',
     similarSlugs: [
       'certified-recycled-pp-copolymer',
       'tpee-thermoplastic-polyester-elastomer',
@@ -714,7 +714,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Notched Izod Impact (23°C)', es: 'Impacto Izod Ranurado' }, method: 'ASTM D256', value: '68', unit: 'J/m' },
       { property: { en: 'Vicat Softening Point', es: 'Punto Ablandamiento Vicat' }, method: 'ASTM D1525', value: '138', unit: '°C' },
     ],
-    image: '/images/story-02-lab.jpg',
+    image: '/images/polymers/poly-pp-clarified.jpg',
     similarSlugs: [
       'polypropylene-homopolymer-mfi12-ppho',
       'general-purpose-polystyrene-gpps',
@@ -785,7 +785,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Flexural Modulus', es: 'Módulo de Flexión' }, method: 'ASTM D790', value: '3,150', unit: 'MPa' },
       { property: { en: 'Vicat Softening Temperature', es: 'Temperatura Vicat' }, method: 'ASTM D1525', value: '104', unit: '°C' },
     ],
-    image: '/images/product-ps.jpg',
+    image: '/images/polymers/poly-gpps.jpg',
     similarSlugs: [
       'high-impact-polystyrene-hips',
       'abs-acrylonitrile-butadiene-styrene',
@@ -851,7 +851,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Elongation at Break', es: 'Elongación a la Ruptura' }, method: 'ASTM D638', value: '50', unit: '%' },
       { property: { en: 'Vicat Softening Temperature', es: 'Temperatura Vicat' }, method: 'ASTM D1525', value: '99', unit: '°C' },
     ],
-    image: '/images/industry-electronics.jpg',
+    image: '/images/polymers/poly-hips.jpg',
     similarSlugs: [
       'general-purpose-polystyrene-gpps',
       'abs-acrylonitrile-butadiene-styrene',
@@ -922,7 +922,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Charpy Notched Impact (-40°C)', es: 'Impacto Charpy (-40°C)' }, method: 'ISO 179', value: 'No Break', unit: '—' },
       { property: { en: 'Melting Point (DSC)', es: 'Punto de Fusión (DSC)' }, method: 'ASTM D3418', value: '203', unit: '°C' },
     ],
-    image: '/images/product-tpee.jpg',
+    image: '/images/polymers/poly-tpee.jpg',
     similarSlugs: [
       'abs-acrylonitrile-butadiene-styrene',
       'polypropylene-impact-copolymer',
@@ -988,7 +988,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Flexural Modulus', es: 'Módulo de Flexión' }, method: 'ASTM D790', value: '2,450', unit: 'MPa' },
       { property: { en: 'Vicat Softening Point', es: 'Punto Ablandamiento Vicat' }, method: 'ASTM D1525', value: '103', unit: '°C' },
     ],
-    image: '/images/industry-electronics.jpg',
+    image: '/images/polymers/poly-abs.jpg',
     similarSlugs: [
       'tpee-thermoplastic-polyester-elastomer',
       'high-impact-polystyrene-hips',
@@ -1054,7 +1054,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Color b* Value', es: 'Color b* (Blancura)' }, method: 'HunterLab', value: '-1.5 ± 1.0', unit: '—' },
       { property: { en: 'Moisture Content (Max)', es: 'Humedad de Salida' }, method: 'Karl Fischer', value: '< 0.25', unit: '%' },
     ],
-    image: '/images/industry-packaging.jpg',
+    image: '/images/polymers/poly-pet.jpg',
     similarSlugs: [
       'polypropylene-random-clarified-copolymer',
       'high-density-polyethylene-blow-molding',
@@ -1125,7 +1125,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Oxidative Induction Time (200°C)', es: 'Estabilidad Oxidativa OIT' }, method: 'ASTM D3895', value: '> 25', unit: 'min' },
       { property: { en: 'Verified Carbon Footprint Delta', es: 'Reducción Huella de Carbono' }, method: 'ISO 14040 LCA', value: '-68', unit: '% CO₂e' },
     ],
-    image: '/images/product-recycled.jpg',
+    image: '/images/polymers/poly-rhdpe.jpg',
     similarSlugs: [
       'high-density-polyethylene-blow-molding',
       'certified-recycled-pp-copolymer',
@@ -1191,7 +1191,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Ash Content', es: 'Contenido de Cenizas' }, method: 'ASTM D5630', value: '< 1.2', unit: '%' },
       { property: { en: 'Melt Filtration', es: 'Filtración en Fundido' }, method: 'Laser Screen', value: '110', unit: 'µm' },
     ],
-    image: '/images/circular-macro.jpg',
+    image: '/images/polymers/poly-rpp.jpg',
     similarSlugs: [
       'polypropylene-impact-copolymer',
       'certified-recycled-hdpe-pcr',
@@ -1257,7 +1257,7 @@ export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [
       { property: { en: 'Moisture Content', es: 'Humedad Máxima' }, method: 'ASTM D6980', value: '< 0.08', unit: '%' },
       { property: { en: 'Carbon Footprint Reduction', es: 'Reducción de Carbono' }, method: 'LCA Benchmark', value: '-65', unit: '% CO₂e' },
     ],
-    image: '/images/story-04-logistics.jpg',
+    image: '/images/polymers/poly-rlldpe.jpg',
     similarSlugs: [
       'linear-low-density-polyethylene-lldpe',
       'low-density-polyethylene-ldpe',
