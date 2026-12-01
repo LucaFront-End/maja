@@ -104,7 +104,10 @@ export const DatasheetGateModal: React.FC = () => {
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E3F4D0] text-[#254D06] font-mono-tech text-[10.5px] font-bold">
                 <FileText className="w-3.5 h-3.5 shrink-0 text-[#4C990E]" />
                 <span>
-                  {pendingDatasheetItem.acronym} · MFI {pendingDatasheetItem.mfi}
+                  {pendingDatasheetItem.acronym} ·{' '}
+                  {pendingDatasheetItem.acronym.toUpperCase().includes('MFI')
+                    ? pendingDatasheetItem.mfi
+                    : `MFI ${pendingDatasheetItem.mfi}`}
                 </span>
               </div>
 

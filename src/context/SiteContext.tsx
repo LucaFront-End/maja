@@ -3,7 +3,6 @@ import type { BlogArticle, Lang } from '../data/majaData';
 import { getProductBySlugOrId } from '../data/productPagesData';
 import {
   getCatalogProductBySlug,
-  openPrintableDatasheet,
   type CatalogPolymerItem,
 } from '../data/catalogProductsData';
 import { getIndustryBySlugOrId } from '../data/industriesPageData';
@@ -173,8 +172,10 @@ interface SiteContextValue {
   viewedDatasheets: ViewedDatasheetRecord[];
   lastViewedPolymerSlug: string | null;
   pendingDatasheetItem: CatalogPolymerItem | null;
+  activeDatasheetViewerItem: CatalogPolymerItem | null;
   requestDatasheet: (item: CatalogPolymerItem) => void;
   closeDatasheetModal: () => void;
+  closeDatasheetViewer: () => void;
   completeDatasheetRegistration: (lead: RegisteredLeadProfile, item: CatalogPolymerItem) => void;
   reopenUnlockedDatasheet: (slug: string) => void;
   chatUnlocked: boolean;
@@ -223,6 +224,8 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [pendingDatasheetItem, setPendingDatasheetItem] = useState<CatalogPolymerItem | null>(
     null
   );
+  const [activeDatasheetViewerItem, setActiveDatasheetViewerItem] =
+    useState<CatalogPolymerItem | null>(null);
   const [chatMessages, setChatMessages] = useState<ChatMessageItem[]>(
     initialSession.chatMessages
   );
@@ -378,12 +381,13 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setPendingDatasheetItem(null);
   }, []);
 
+  const closeDatasheetViewer = useCallback(() => {
+    setActiveDatasheetViewerItem(null);
+  }, []);
+
   const completeDatasheetRegistration = useCallback(
     (lead: RegisteredLeadProfile, item: CatalogPolymerItem) => {
-      // 1. Synchronously open printable PDF datasheet inside the click/submit gesture
-      openPrintableDatasheet(item, lang, lead);
-
-      // 2. Save registered lead + viewed ficha record
+      // 1. Save registered lead + viewed ficha record
       const cleanLead: RegisteredLeadProfile = {
         name: lead.name.trim(),
         phone: lead.phone.trim(),
@@ -406,8 +410,10 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
         ...prev.filter((r) => r.slug !== item.slug),
       ]);
 
-      // 3. Close modal & automatically route user + ficha context into live ChatWidget
+      // 2. Close gate modal, open crisp in-app DatasheetViewerModal, and unlock/route ChatWidget
       setPendingDatasheetItem(null);
+      setActiveDatasheetViewerItem(item);
+
       const t = nowClock();
       const userSheetMsg: ChatMessageItem = {
         sender: 'user',
@@ -418,14 +424,17 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
             ? `Technical Data Sheet unlocked: ${item.name.en} (${item.acronym})`
             : `Ficha Técnica abierta: ${item.name.es} (${item.acronym})`,
       };
+      const mfiLabel = item.acronym.toUpperCase().includes('MFI')
+        ? item.mfi
+        : `MFI ${item.mfi}`;
       const conciergeReply: ChatMessageItem = {
         sender: 'maja',
         time: t,
         datasheetSlug: item.slug,
         text:
           lang === 'en'
-            ? `Hi ${cleanLead.name}! We saved your Technical Data Sheet for ${item.name.en} (${item.acronym} · MFI ${item.mfi}) and connected our U.S. Polymer Desk for ${cleanLead.city}. Would you like delivered pricing or a 25 kg trial sample for this grade?`
-            : `¡Hola ${cleanLead.name}! Guardamos la ficha técnica que estabas viendo — ${item.name.es} (${item.acronym} · MFI ${item.mfi}) — y conectamos a un asesor para entrega en ${cleanLead.city}. ¿Deseas cotizar volumen o solicitar muestra de 25 kg?`,
+            ? `Hi ${cleanLead.name}! We saved your Technical Data Sheet for ${item.name.en} (${item.acronym} · ${mfiLabel}) and connected our U.S. Polymer Desk for ${cleanLead.city}. Would you like delivered pricing or a 25 kg trial sample for this grade?`
+            : `¡Hola ${cleanLead.name}! Guardamos la ficha técnica que estabas viendo — ${item.name.es} (${item.acronym} · ${mfiLabel}) — y conectamos a un asesor para entrega en ${cleanLead.city}. ¿Deseas cotizar volumen o solicitar muestra de 25 kg?`,
       };
       setChatMessages((prev) => [...prev, userSheetMsg, conciergeReply]);
       setIsChatOpen(true);
@@ -441,9 +450,9 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setPendingDatasheetItem(item);
         return;
       }
-      openPrintableDatasheet(item, lang, registeredLead);
+      setActiveDatasheetViewerItem(item);
     },
-    [lang, registeredLead]
+    [registeredLead]
   );
 
   const unlockChatDirectly = useCallback(
@@ -589,8 +598,10 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
         viewedDatasheets,
         lastViewedPolymerSlug,
         pendingDatasheetItem,
+        activeDatasheetViewerItem,
         requestDatasheet,
         closeDatasheetModal,
+        closeDatasheetViewer,
         completeDatasheetRegistration,
         reopenUnlockedDatasheet,
         chatUnlocked,

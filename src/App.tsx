@@ -17,6 +17,7 @@ import { CatalogProductDetailPage } from './components/catalog/CatalogProductDet
 import { IndustriesPage } from './components/industries/IndustriesPage';
 import { ChatWidget } from './components/ChatWidget';
 import { DatasheetGateModal } from './components/DatasheetGateModal';
+import { DatasheetViewerModal } from './components/DatasheetViewerModal';
 import { Overlays } from './components/Overlays';
 import { Footer } from './components/Footer';
 
@@ -73,6 +74,7 @@ const AppShell: React.FC = () => {
       <Footer />
       <ChatWidget />
       <DatasheetGateModal />
+      <DatasheetViewerModal />
       <Overlays />
     </div>
   );

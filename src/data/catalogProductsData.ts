@@ -78,16 +78,31 @@ function escapeHtml(raw: string): string {
 }
 
 /**
- * Opens a clean, print/PDF-ready Technical Data Sheet (TDS) window for any catalog polymer.
+ * Triggers native browser Print / Save-as-PDF via a hidden iframe (ZERO ugly about:blank tabs!),
+ * complete with viewport meta, official Maja World Wide logo, and responsive A4 styling.
  */
-export function openPrintableDatasheet(
+export function triggerPrintableDatasheetPdf(
   item: CatalogPolymerItem,
   lang: Lang,
   lead?: { name: string; phone: string; mail: string; city: string } | null
 ): void {
-  const win = window.open('', '_blank', 'width=900,height=980');
-  if (!win) return;
+  if (typeof document === 'undefined') return;
 
+  const existing = document.getElementById('maja-tds-print-frame');
+  if (existing) existing.remove();
+
+  const iframe = document.createElement('iframe');
+  iframe.id = 'maja-tds-print-frame';
+  iframe.style.position = 'fixed';
+  iframe.style.right = '0';
+  iframe.style.bottom = '0';
+  iframe.style.width = '0';
+  iframe.style.height = '0';
+  iframe.style.border = '0';
+  iframe.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(iframe);
+
+  const origin = window.location.origin;
   const rowsHtml = item.technicalSheet
     .map(
       (r) => `
@@ -103,49 +118,55 @@ export function openPrintableDatasheet(
   const appsHtml = item.applications.map((a) => `<li>${a[lang]}</li>`).join('');
   const procsHtml = item.processes.map((p) => `<span class="pill">${p[lang]}</span>`).join(' ');
   const leadBannerHtml = lead
-    ? `<div style="margin:-14px 0 22px;padding:10px 14px;border-radius:12px;background:#F8F9FB;border:1px solid #E5E7EB;font-size:12px;color:#374151;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+    ? `<div class="lead-bar">
         <span><strong>${lang === 'en' ? 'Prepared for:' : 'Emitida para:'}</strong> ${escapeHtml(lead.name)} (${escapeHtml(lead.mail)})</span>
         <span class="mono">${escapeHtml(lead.city)} · ${escapeHtml(lead.phone)}</span>
       </div>`
     : '';
 
-  win.document.write(`<!doctype html>
+  const html = `<!doctype html>
 <html lang="${lang}">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${item.name[lang]} — Technical Data Sheet | ${MAJA_COMPANY.brand}</title>
   <style>
+    @page { size: auto; margin: 14mm; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; padding: 44px; color: #0D0F12; background: #FFFFFF; line-height: 1.5; }
-    .top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0D0F12; padding-bottom: 20px; margin-bottom: 28px; }
-    .brand { font-size: 18px; font-weight: 800; letter-spacing: 0.08em; }
-    .tag { display: inline-block; background: #E3F4D0; color: #254D06; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
-    h1 { font-size: 28px; margin: 6px 0 8px; letter-spacing: -0.02em; }
-    p { color: #4D4D4D; font-size: 13.5px; margin: 0 0 12px; }
-    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #59B012; margin: 26px 0 10px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #E5E7EB; }
-    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #686E77; background: #F8F9FB; }
+    body { margin: 0; padding: 12px 16px; color: #0D0F12; background: #FFFFFF; line-height: 1.5; max-width: 820px; margin-inline: auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0D0F12; padding-bottom: 16px; margin-bottom: 20px; gap: 16px; }
+    .logo-row { display: flex; align-items: center; gap: 10px; }
+    .logo-icon { height: 34px; width: auto; }
+    .logo-word { height: 15px; width: auto; }
+    .meta-right { text-align: right; font-size: 11px; color: #686E77; }
+    .lead-bar { margin: -6px 0 18px; padding: 9px 14px; border-radius: 10px; background: #F6F7F9; border: 1px solid #E5E7EB; font-size: 11.5px; color: #374151; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .tag { display: inline-block; background: #E3F4D0; color: #254D06; font-size: 10.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px; letter-spacing: 0.04em; }
+    h1 { font-size: 25px; margin: 4px 0 10px; letter-spacing: -0.025em; line-height: 1.15; }
+    p { color: #4D4D4D; font-size: 13px; margin: 0 0 10px; }
+    h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #4C990E; margin: 22px 0 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12.5px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #E5E7EB; }
+    th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #686E77; background: #F8F9FB; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .bold { font-weight: 700; }
+    .bold { font-weight: 700; color: #0D0F12; }
     .muted { color: #686E77; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px; }
-    ul { margin: 0; padding-left: 18px; font-size: 13px; color: #374151; }
-    li { margin-bottom: 6px; }
-    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #F3F4F6; font-size: 12px; margin: 0 6px 6px 0; font-weight: 600; }
-    .footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-between; font-size: 11.5px; color: #686E77; }
-    @media print { .no-print { display: none; } body { padding: 24px; } }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 14px; }
+    ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: #374151; }
+    li { margin-bottom: 5px; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #F3F4F6; font-size: 11.5px; margin: 0 5px 5px 0; font-weight: 600; }
+    .footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-between; font-size: 10.5px; color: #686E77; gap: 12px; }
   </style>
 </head>
 <body>
   <div class="top">
-    <div>
-      <div class="brand">${MAJA_COMPANY.brand}</div>
-      <div style="font-size:12px;color:#686E77;margin-top:4px;">${MAJA_COMPANY.address} · ${MAJA_COMPANY.phonePrimary}</div>
+    <div class="logo-row">
+      <img src="${origin}/maja-icon-real.png" alt="Maja" class="logo-icon" />
+      <img src="${origin}/maja-wordmark-real.png" alt="${MAJA_COMPANY.brand}" class="logo-word" />
     </div>
-    <button class="no-print" onclick="window.print()" style="background:#0D0F12;color:#fff;border:none;padding:10px 18px;border-radius:999px;font-weight:600;cursor:pointer;">
-      ${lang === 'en' ? 'Print / Save PDF' : 'Imprimir / Guardar PDF'}
-    </button>
+    <div class="meta-right">
+      <div style="font-weight:700;color:#0D0F12;">TECHNICAL DATA SHEET</div>
+      <div>${MAJA_COMPANY.address} · ${MAJA_COMPANY.phonePrimary}</div>
+    </div>
   </div>
   ${leadBannerHtml}
 
@@ -174,7 +195,7 @@ export function openPrintableDatasheet(
     <div>
       <h2>${lang === 'en' ? 'Conversion Processes & Packaging' : 'Procesos y Presentación'}</h2>
       <div>${procsHtml}</div>
-      <p style="margin-top:12px;"><strong>${lang === 'en' ? 'Packaging:' : 'Presentación:'}</strong> ${item.packaging[lang]}</p>
+      <p style="margin-top:10px;"><strong>${lang === 'en' ? 'Packaging:' : 'Presentación:'}</strong> ${item.packaging[lang]}</p>
       <p><strong>${lang === 'en' ? 'Compliance:' : 'Normativas:'}</strong> ${item.certifications.join(' · ')}</p>
     </div>
   </div>
@@ -184,8 +205,18 @@ export function openPrintableDatasheet(
     <span>${lang === 'en' ? 'Batch ASTM Certificate of Analysis supplied with every shipment.' : 'Certificado de Análisis ASTM por lote incluido en cada embarque.'}</span>
   </div>
 </body>
-</html>`);
-  win.document.close();
+</html>`;
+
+  const doc = iframe.contentWindow?.document;
+  if (!doc) return;
+  doc.open();
+  doc.write(html);
+  doc.close();
+
+  window.setTimeout(() => {
+    iframe.contentWindow?.focus();
+    iframe.contentWindow?.print();
+  }, 280);
 }
 
 export const CATALOG_PRODUCTS: CatalogPolymerItem[] = [

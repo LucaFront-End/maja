@@ -347,7 +347,7 @@ export const ChatWidget: React.FC = () => {
                           >
                             <FileText className="w-3 h-3 text-[#4C990E]" />
                             <span>
-                              {lang === 'en' ? 'Open Technical Sheet PDF' : 'Reabrir Ficha PDF'}
+                              {lang === 'en' ? 'Open Technical Sheet' : 'Ver Ficha Técnica'}
                             </span>
                             <ArrowUpRight className="w-3 h-3 text-[#4C990E]" />
                           </button>
