@@ -60,7 +60,7 @@ export const ProductHeroSection: React.FC<ProductHeroSectionProps> = ({
   };
 
   return (
-    <section className="relative min-h-screen bg-white flex flex-col justify-between pt-28 sm:pt-30 pb-7 select-none">
+    <section className="relative min-h-screen bg-white flex flex-col justify-between max-sm:pt-[104px] pt-28 sm:pt-30 max-sm:pb-[68px] pb-7 select-none">
       {/* Subtle polymer-tinted overhead studio lighting wash */}
       <div
         className="pointer-events-none absolute inset-0 transition-all duration-700"
@@ -130,7 +130,7 @@ export const ProductHeroSection: React.FC<ProductHeroSectionProps> = ({
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           exit={{ opacity: 0, y: -10, filter: 'blur(6px)' }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-2.5 mt-4"
+          className="relative z-10 max-w-4xl mx-auto px-4 text-center max-sm:space-y-2 space-y-2.5 max-sm:mt-2 mt-4"
         >
           <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.22em] text-[#4C990E]">
             {detail.molecularStructureLabel[lang]}
@@ -147,15 +147,15 @@ export const ProductHeroSection: React.FC<ProductHeroSectionProps> = ({
       </AnimatePresence>
 
       {/* PROTAGONIST 3D MACRO SPECIMEN STAGE (Unboxed, Drag-to-Orbit, Zero Clipping) */}
-      <div className="relative w-full h-[43vh] sm:h-[48vh] min-h-[310px] max-h-[500px] my-1">
+      <div className="relative w-full max-sm:h-[27vh] h-[43vh] sm:h-[48vh] max-sm:min-h-[205px] min-h-[310px] max-h-[500px] my-1">
         <ProductPelletStudioScene productId={detail.id} opticMode={opticMode} />
       </div>
 
       {/* BOTTOM: Optical Inspection Mode Dock + Hairline Spec Telemetry */}
-      <div className="relative z-10 max-w-5xl w-full mx-auto px-4 space-y-5">
+      <div className="relative z-10 max-w-5xl w-full mx-auto px-4 max-sm:space-y-3 space-y-5">
         <div className="flex flex-wrap items-center justify-center gap-2.5">
           {/* 3-Mode Optical Shader Switcher */}
-          <div className="inline-flex items-center gap-1 p-1.5 rounded-full maja-glass-light">
+          <div className="inline-flex max-sm:w-full items-center gap-1 p-1.5 rounded-full maja-glass-light">
             {OPTIC_MODES.map((m) => {
               const active = opticMode === m.id;
               return (
@@ -163,7 +163,7 @@ export const ProductHeroSection: React.FC<ProductHeroSectionProps> = ({
                   key={m.id}
                   type="button"
                   onClick={() => setOpticMode(m.id)}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  className={`relative max-sm:flex-1 max-sm:px-2 px-3.5 py-1.5 rounded-full max-sm:text-[11px] text-xs font-medium text-center transition-colors cursor-pointer whitespace-nowrap ${
                     active ? 'text-white' : 'text-[#686E77] hover:text-[#0D0F12]'
                   }`}
                 >
@@ -193,7 +193,7 @@ export const ProductHeroSection: React.FC<ProductHeroSectionProps> = ({
             })}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#1DB954] hover:bg-[#19a34a] text-white text-xs font-semibold transition-all shadow-[0_12px_28px_rgba(29,185,84,0.3)]"
+            className="max-sm:flex-1 max-sm:justify-center inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#1DB954] hover:bg-[#19a34a] text-white text-xs font-semibold transition-all shadow-[0_12px_28px_rgba(29,185,84,0.3)]"
           >
             <WhatsAppIcon className="w-3.5 h-3.5" />
             <span>WhatsApp</span>
@@ -202,7 +202,7 @@ export const ProductHeroSection: React.FC<ProductHeroSectionProps> = ({
           <button
             type="button"
             onClick={scrollToDispatch}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0D0F12] hover:bg-[#1E2229] text-white text-xs font-medium transition-all shadow-[0_12px_30px_rgba(13,15,18,0.16)] cursor-pointer"
+            className="max-sm:flex-1 max-sm:justify-center inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0D0F12] hover:bg-[#1E2229] text-white text-xs font-medium transition-all shadow-[0_12px_30px_rgba(13,15,18,0.16)] cursor-pointer"
           >
             <span>{lang === 'en' ? 'Quote Category' : 'Cotizar'}</span>
             <ArrowDownRight className="w-3.5 h-3.5 text-[#7AD626]" />

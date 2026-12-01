@@ -118,7 +118,7 @@ export const ChatWidget: React.FC = () => {
       : ['Precio Spot HDPE / PP', `Tiempo a ${lead.city || 'mi ciudad'}`, 'Solicitar CoA / Ficha'];
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50">
       <AnimatePresence mode="wait">
         {!isChatOpen ? (
           <motion.button
@@ -129,14 +129,15 @@ export const ChatWidget: React.FC = () => {
             whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.97 }}
             type="button"
+            aria-label={lang === 'en' ? 'Maja U.S. Desk' : 'Chat Maja EE. UU.'}
             onClick={() => setIsChatOpen(true)}
-            className="group inline-flex items-center gap-3 pl-4 pr-5 py-3.5 rounded-full bg-[#080A0E] text-white shadow-[0_22px_50px_rgba(5,6,8,0.42)] border border-white/15 cursor-pointer"
+            className="group relative inline-flex items-center justify-center max-sm:w-12 max-sm:h-12 sm:gap-3 sm:pl-4 sm:pr-5 sm:py-3.5 rounded-full bg-[#080A0E] text-white shadow-[0_22px_50px_rgba(5,6,8,0.42)] border border-white/15 cursor-pointer"
           >
-            <span className="relative flex h-2.5 w-2.5">
+            <span className="max-sm:absolute max-sm:top-2 max-sm:right-2 flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7AD626] opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#7AD626]" />
             </span>
-            <span className="text-xs font-medium tracking-wide">
+            <span className="max-sm:hidden text-xs font-medium tracking-wide">
               {lang === 'en' ? 'Maja U.S. Desk' : 'Chat Maja EE. UU.'}
             </span>
             <MessageSquare className="w-4 h-4 text-[#7AD626]" />
@@ -148,7 +149,7 @@ export const ChatWidget: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-            className="w-[355px] sm:w-[395px] rounded-[28px] bg-white border border-black/[0.1] shadow-[0_32px_90px_rgba(5,6,8,0.32)] overflow-hidden flex flex-col"
+            className="max-sm:fixed max-sm:inset-x-3 max-sm:bottom-3 max-sm:max-h-[82vh] sm:w-[395px] rounded-[28px] bg-white border border-black/[0.1] shadow-[0_32px_90px_rgba(5,6,8,0.32)] overflow-hidden flex flex-col"
           >
             {/* Obsidian Header */}
             <div className="bg-[#06080B] text-white px-5 py-4 flex items-center justify-between">
@@ -289,16 +290,14 @@ export const ChatWidget: React.FC = () => {
                   {messages.map((m, idx) => (
                     <div
                       key={idx}
-                      className={`flex flex-col ${
-                        m.sender === 'user' ? 'items-end' : 'items-start'
-                      }`}
+                      className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'
+                        }`}
                     >
                       <div
-                        className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
-                          m.sender === 'user'
+                        className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${m.sender === 'user'
                             ? 'bg-[#0D0F12] text-white rounded-br-xs'
                             : 'bg-[#F4F5F7] text-[#0D0F12] rounded-bl-xs'
-                        }`}
+                          }`}
                       >
                         {m.text}
                       </div>

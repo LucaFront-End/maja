@@ -58,7 +58,7 @@ export const StickyProcessingTunnelSection: React.FC<StickyProcessingTunnelSecti
 
   return (
     <section ref={containerRef} className="relative h-[340vh] bg-[#04060A] text-white">
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-28 pb-10 px-4 sm:px-8">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between max-sm:pt-[102px] pt-28 max-sm:pb-[68px] pb-10 px-4 sm:px-8">
         {/* Perspective Concentric Depth Rings zooming continuously with scroll */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
           {[0, 1, 2, 3].map((ringIdx) => {

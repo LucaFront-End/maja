@@ -266,7 +266,7 @@ export const Header: React.FC = () => {
       {/* =====================================================================
           TIER 1: WOW LIVE FX & POLYMER COMMAND RIBBON (42px Obsidian Glass)
           ===================================================================== */}
-      <div className="pointer-events-auto relative h-[42px] bg-[#05070B]/96 backdrop-blur-2xl text-white border-b border-white/[0.09] flex items-center">
+      <div className="pointer-events-auto relative max-sm:h-[34px] h-[42px] bg-[#05070B]/96 backdrop-blur-2xl text-white border-b border-white/[0.09] flex items-center">
         <div
           className="pointer-events-none absolute top-0 inset-x-0 h-[1px]"
           style={{
@@ -333,8 +333,8 @@ export const Header: React.FC = () => {
                 >
                   <span
                     className={`font-mono-tech text-[9px] px-1.5 py-0.2 rounded uppercase tracking-wider ${item.kind === 'polymer'
-                        ? 'bg-[#7AD626]/15 text-[#7AD626]'
-                        : 'bg-white/10 text-white/70'
+                      ? 'bg-[#7AD626]/15 text-[#7AD626]'
+                      : 'bg-white/10 text-white/70'
                       }`}
                   >
                     {item.badge}
@@ -380,8 +380,8 @@ export const Header: React.FC = () => {
 
                   <span
                     className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full font-mono-tech text-[9.5px] font-medium ${up
-                        ? 'bg-[#7AD626]/14 text-[#7AD626]'
-                        : 'bg-amber-400/15 text-amber-300'
+                      ? 'bg-[#7AD626]/14 text-[#7AD626]'
+                      : 'bg-amber-400/15 text-amber-300'
                       }`}
                   >
                     {up ? (
@@ -415,7 +415,7 @@ export const Header: React.FC = () => {
           TIER 2: MORPHING LIQUID-GLASS NAVBAR ISLAND WITH MAGNETIC HOVER PILLS
           ===================================================================== */}
       <div
-        className={`pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${scrolled ? 'px-3 sm:px-6 pt-2.5' : 'px-0 pt-0'
+        className={`pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${scrolled ? 'px-2.5 sm:px-6 pt-1.5 sm:pt-2.5' : 'px-0 pt-0'
           }`}
       >
         <div
@@ -427,8 +427,8 @@ export const Header: React.FC = () => {
             scheduleCloseMenu();
           }}
           className={`pointer-events-auto relative mx-auto transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${scrolled
-              ? 'max-w-6xl rounded-full bg-white/82 backdrop-blur-2xl saturate-180 border border-black/[0.08] shadow-[0_18px_50px_-12px_rgba(13,15,18,0.14),inset_0_1px_0_rgba(255,255,255,0.95)]'
-              : 'max-w-full bg-white/80 backdrop-blur-xl saturate-150 border-b border-black/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
+            ? 'max-w-6xl rounded-full bg-white/82 backdrop-blur-2xl saturate-180 border border-black/[0.08] shadow-[0_18px_50px_-12px_rgba(13,15,18,0.14),inset_0_1px_0_rgba(255,255,255,0.95)]'
+            : 'max-w-full bg-white/80 backdrop-blur-xl saturate-150 border-b border-black/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
             }`}
         >
           {/* Cursor-following subtle optical glass spotlight */}
@@ -452,7 +452,7 @@ export const Header: React.FC = () => {
           )}
 
           <div
-            className={`relative z-10 mx-auto flex items-center justify-between gap-4 transition-all duration-500 ${scrolled ? 'px-5 sm:px-6 h-[54px]' : 'max-w-7xl px-4 sm:px-6 lg:px-8 h-[60px]'
+            className={`relative z-10 mx-auto flex items-center justify-between gap-2 sm:gap-4 transition-all duration-500 ${scrolled ? 'px-3.5 sm:px-6 h-[48px] sm:h-[54px]' : 'max-w-7xl px-3.5 sm:px-6 lg:px-8 h-[52px] sm:h-[60px]'
               }`}
           >
             {/* OFFICIAL LOGO WITH SUBTLE SPRING HOVER */}
@@ -512,8 +512,8 @@ export const Header: React.FC = () => {
                   navigateToCatalog();
                 }}
                 className={`relative inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${isCatalogOpen || activeProductSlug || activeCatalogItemSlug || openMenu === 'products'
-                    ? 'text-[#0D0F12] font-semibold'
-                    : 'text-[#0D0F12]/75 hover:text-[#0D0F12]'
+                  ? 'text-[#0D0F12] font-semibold'
+                  : 'text-[#0D0F12]/75 hover:text-[#0D0F12]'
                   }`}
               >
                 {activePillTarget === 'products' && (
@@ -543,8 +543,8 @@ export const Header: React.FC = () => {
                 }}
                 onClick={() => scrollToSection('industries')}
                 className={`relative inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${openMenu === 'industries'
-                    ? 'text-[#0D0F12] font-semibold'
-                    : 'text-[#0D0F12]/75 hover:text-[#0D0F12]'
+                  ? 'text-[#0D0F12] font-semibold'
+                  : 'text-[#0D0F12]/75 hover:text-[#0D0F12]'
                   }`}
               >
                 {activePillTarget === 'industries' && (
@@ -641,8 +641,8 @@ export const Header: React.FC = () => {
                   onClick={() => setMailOpen((v) => !v)}
                   aria-label={UI_COPY.nav.mailTooltip[lang]}
                   className={`w-8.5 h-8.5 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${mailOpen
-                      ? 'bg-[#0D0F12] text-[#7AD626] border-[#0D0F12]'
-                      : 'bg-white/70 hover:bg-white text-[#0D0F12] border-black/[0.07]'
+                    ? 'bg-[#0D0F12] text-[#7AD626] border-[#0D0F12]'
+                    : 'bg-white/70 hover:bg-white text-[#0D0F12] border-black/[0.07]'
                     }`}
                 >
                   <Mail className="w-3.5 h-3.5" />
@@ -691,13 +691,13 @@ export const Header: React.FC = () => {
                 </AnimatePresence>
               </div>
 
-              {/* PRIMARY CTA WITH DIAGONAL SPECULAR SHIMMER SWEEP */}
+              {/* PRIMARY CTA WITH DIAGONAL SPECULAR SHIMMER SWEEP (Desktop/Tablet; on phones lives inside Mobile Drawer) */}
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.025 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => scrollToSection('contact-form')}
-                className="group relative overflow-hidden inline-flex items-center gap-1.5 px-4 sm:px-4.5 py-2 rounded-full bg-[#0D0F12] text-white text-xs font-medium shadow-[0_8px_22px_-6px_rgba(13,15,18,0.35)] hover:shadow-[0_10px_28px_-4px_rgba(122,214,38,0.28)] border border-white/10 cursor-pointer"
+                className="max-sm:hidden group relative overflow-hidden inline-flex items-center gap-1.5 px-4 sm:px-4.5 py-2 rounded-full bg-[#0D0F12] text-white text-xs font-medium shadow-[0_8px_22px_-6px_rgba(13,15,18,0.35)] hover:shadow-[0_10px_28px_-4px_rgba(122,214,38,0.28)] border border-white/10 cursor-pointer"
               >
                 {/* Specular light sweep on hover */}
                 <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/20 to-transparent" />
@@ -749,142 +749,142 @@ export const Header: React.FC = () => {
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                 className="rounded-[28px] bg-white/95 backdrop-blur-3xl saturate-180 border border-black/[0.08] shadow-[0_30px_80px_-20px_rgba(13,15,18,0.20),inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden"
               >
-              <div className="p-6">
-                {openMenu === 'products' ? (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between px-1">
-                      <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#686E77]">
-                        <Sparkles className="w-3 h-3 text-[#7AD626]" />
-                        {lang === 'en'
-                          ? 'POLYMER CATALOG · CATEGORIES & SUB-PRODUCTS'
-                          : 'CATÁLOGO DE POLÍMEROS · CATEGORÍAS Y SUBPRODUCTOS'}
-                      </span>
-                      <div className="flex items-center gap-4">
-                        <a
-                          href={buildWhatsAppQuoteUrl({ lang })}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803d] hover:underline"
-                        >
-                          <WhatsAppIcon className="w-3.5 h-3.5" />
-                          <span>{lang === 'en' ? 'Quote on WhatsApp' : 'Cotizar por WhatsApp'}</span>
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setOpenMenu(null);
-                            navigateToCatalog();
-                          }}
-                          className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#0D0F12] text-white text-xs font-semibold hover:bg-[#1E2229] cursor-pointer"
-                        >
-                          <span>
-                            {lang === 'en' ? 'View Full Catalog (16)' : 'Ver Catálogo Completo (16)'}
-                          </span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-[#7AD626]" />
-                        </button>
+                <div className="p-6">
+                  {openMenu === 'products' ? (
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between px-1">
+                        <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#686E77]">
+                          <Sparkles className="w-3 h-3 text-[#7AD626]" />
+                          {lang === 'en'
+                            ? 'POLYMER CATALOG · CATEGORIES & SUB-PRODUCTS'
+                            : 'CATÁLOGO DE POLÍMEROS · CATEGORÍAS Y SUBPRODUCTOS'}
+                        </span>
+                        <div className="flex items-center gap-4">
+                          <a
+                            href={buildWhatsAppQuoteUrl({ lang })}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803d] hover:underline"
+                          >
+                            <WhatsAppIcon className="w-3.5 h-3.5" />
+                            <span>{lang === 'en' ? 'Quote on WhatsApp' : 'Cotizar por WhatsApp'}</span>
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              navigateToCatalog();
+                            }}
+                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#0D0F12] text-white text-xs font-semibold hover:bg-[#1E2229] cursor-pointer"
+                          >
+                            <span>
+                              {lang === 'en' ? 'View Full Catalog (16)' : 'Ver Catálogo Completo (16)'}
+                            </span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#7AD626]" />
+                          </button>
+                        </div>
                       </div>
-                    </div>
 
-                    <div className="grid grid-cols-5 gap-3.5">
-                      {POLYMER_CATEGORIES.map((cat) => {
-                        const isCurrent = activeProductSlug === cat.slug;
-                        const subProds = getCatalogProductsByCategory(
-                          cat.id as PolymerProductDetail['id']
-                        );
-                        return (
-                          <div
-                            key={cat.id}
-                            className={`p-4 rounded-2xl border flex flex-col justify-between transition-all duration-300 ${isCurrent
+                      <div className="grid grid-cols-5 gap-3.5">
+                        {POLYMER_CATEGORIES.map((cat) => {
+                          const isCurrent = activeProductSlug === cat.slug;
+                          const subProds = getCatalogProductsByCategory(
+                            cat.id as PolymerProductDetail['id']
+                          );
+                          return (
+                            <div
+                              key={cat.id}
+                              className={`p-4 rounded-2xl border flex flex-col justify-between transition-all duration-300 ${isCurrent
                                 ? 'bg-[#0D0F12] text-white border-[#0D0F12] shadow-lg'
                                 : 'bg-[#F6F7F9]/90 hover:bg-white text-[#0D0F12] border-black/[0.05] hover:border-[#7AD626]/60'
-                              }`}
-                          >
-                            <div>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setOpenMenu(null);
-                                  navigateToProduct(cat.slug);
-                                }}
-                                className="w-full text-left group cursor-pointer"
-                              >
-                                <div className="flex items-center justify-between">
-                                  <span
-                                    className={`font-mono-tech text-[10px] font-semibold ${isCurrent ? 'text-[#7AD626]' : 'text-[#4C990E]'
-                                      }`}
-                                  >
-                                    {cat.code}
-                                  </span>
-                                  <ArrowUpRight
-                                    className={`w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isCurrent ? 'text-[#7AD626]' : 'text-[#686E77]'
-                                      }`}
-                                  />
-                                </div>
-                                <div className="font-display text-sm font-semibold mt-1.5 group-hover:text-[#4C990E] transition-colors">
-                                  {cat.shortName}
-                                </div>
-                              </button>
+                                }`}
+                            >
+                              <div>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setOpenMenu(null);
+                                    navigateToProduct(cat.slug);
+                                  }}
+                                  className="w-full text-left group cursor-pointer"
+                                >
+                                  <div className="flex items-center justify-between">
+                                    <span
+                                      className={`font-mono-tech text-[10px] font-semibold ${isCurrent ? 'text-[#7AD626]' : 'text-[#4C990E]'
+                                        }`}
+                                    >
+                                      {cat.code}
+                                    </span>
+                                    <ArrowUpRight
+                                      className={`w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isCurrent ? 'text-[#7AD626]' : 'text-[#686E77]'
+                                        }`}
+                                    />
+                                  </div>
+                                  <div className="font-display text-sm font-semibold mt-1.5 group-hover:text-[#4C990E] transition-colors">
+                                    {cat.shortName}
+                                  </div>
+                                </button>
 
-                              {/* Direct Sub-Product Links (Tier 3) */}
-                              <div className="mt-3 pt-2.5 border-t border-current/10 space-y-1">
-                                {subProds.map((sp) => (
-                                  <button
-                                    key={sp.id}
-                                    type="button"
-                                    onClick={() => {
-                                      setOpenMenu(null);
-                                      navigateToCatalogItem(sp.slug);
-                                    }}
-                                    className={`block w-full text-left text-[11px] py-0.5 truncate transition-colors cursor-pointer ${activeCatalogItemSlug === sp.slug
+                                {/* Direct Sub-Product Links (Tier 3) */}
+                                <div className="mt-3 pt-2.5 border-t border-current/10 space-y-1">
+                                  {subProds.map((sp) => (
+                                    <button
+                                      key={sp.id}
+                                      type="button"
+                                      onClick={() => {
+                                        setOpenMenu(null);
+                                        navigateToCatalogItem(sp.slug);
+                                      }}
+                                      className={`block w-full text-left text-[11px] py-0.5 truncate transition-colors cursor-pointer ${activeCatalogItemSlug === sp.slug
                                         ? 'text-[#7AD626] font-semibold'
                                         : isCurrent
                                           ? 'text-white/70 hover:text-white'
                                           : 'text-[#686E77] hover:text-[#0D0F12]'
-                                      }`}
-                                  >
-                                    · {sp.acronym}
-                                  </button>
-                                ))}
+                                        }`}
+                                    >
+                                      · {sp.acronym}
+                                    </button>
+                                  ))}
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        );
-                      })}
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-5 gap-3.5">
-                    {INDUSTRIES.map((ind) => (
-                      <button
-                        key={ind.id}
-                        type="button"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          triggerQuoteWithPrefill({
-                            industry: ind.name[lang],
-                            sourceLabel: ind.name[lang],
-                          });
-                        }}
-                        className="group text-left rounded-2xl overflow-hidden bg-[#0D0F12] text-white relative h-34 p-4 flex flex-col justify-between border border-black/10 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
-                      >
-                        <img
-                          src={ind.image}
-                          alt={ind.name[lang]}
-                          className="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-108 transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                        <span className="relative z-10 font-mono-tech text-[10px] text-[#7AD626]">
-                          {ind.metricValue}
-                        </span>
-                        <div className="relative z-10 text-xs font-semibold text-white flex items-center justify-between gap-1">
-                          <span>{ind.name[lang]}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-[#7AD626] opacity-0 group-hover:opacity-100 transition-opacity" />
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
+                  ) : (
+                    <div className="grid grid-cols-5 gap-3.5">
+                      {INDUSTRIES.map((ind) => (
+                        <button
+                          key={ind.id}
+                          type="button"
+                          onClick={() => {
+                            setOpenMenu(null);
+                            triggerQuoteWithPrefill({
+                              industry: ind.name[lang],
+                              sourceLabel: ind.name[lang],
+                            });
+                          }}
+                          className="group text-left rounded-2xl overflow-hidden bg-[#0D0F12] text-white relative h-34 p-4 flex flex-col justify-between border border-black/10 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+                        >
+                          <img
+                            src={ind.image}
+                            alt={ind.name[lang]}
+                            className="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-108 transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                          <span className="relative z-10 font-mono-tech text-[10px] text-[#7AD626]">
+                            {ind.metricValue}
+                          </span>
+                          <div className="relative z-10 text-xs font-semibold text-white flex items-center justify-between gap-1">
+                            <span>{ind.name[lang]}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#7AD626] opacity-0 group-hover:opacity-100 transition-opacity" />
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </motion.div>
             </div>
           )}
@@ -931,8 +931,8 @@ export const Header: React.FC = () => {
                         navigateToProduct(cat.slug);
                       }}
                       className={`text-left px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer ${activeProductSlug === cat.slug
-                          ? 'bg-[#0D0F12] text-white'
-                          : 'bg-[#F4F5F7] text-[#0D0F12]'
+                        ? 'bg-[#0D0F12] text-white'
+                        : 'bg-[#F4F5F7] text-[#0D0F12]'
                         }`}
                     >
                       <span className="block font-mono-tech text-[9.5px] text-[#4C990E]">
@@ -944,39 +944,54 @@ export const Header: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-black/[0.06] flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('circular-process')}
-                  className="px-3.5 py-2 rounded-full bg-[#F4F5F7] text-xs font-medium text-[#0D0F12]"
-                >
-                  {UI_COPY.nav.about[lang]}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('industries')}
-                  className="px-3.5 py-2 rounded-full bg-[#F4F5F7] text-xs font-medium text-[#0D0F12]"
-                >
-                  {UI_COPY.nav.industries[lang]}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    setActiveBlogArticle(BLOG_ARTICLES[0]);
-                    setIsBlogDrawerOpen(true);
-                  }}
-                  className="px-3.5 py-2 rounded-full bg-[#F4F5F7] text-xs font-medium text-[#0D0F12]"
-                >
-                  {UI_COPY.nav.blog[lang]}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('contact-form')}
-                  className="px-3.5 py-2 rounded-full bg-[#0D0F12] text-xs font-medium text-white"
-                >
-                  {UI_COPY.nav.contact[lang]}
-                </button>
+              <div className="pt-3 border-t border-black/[0.06] space-y-2.5">
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('circular-process')}
+                    className="px-3.5 py-2 rounded-full bg-[#F4F5F7] text-xs font-medium text-[#0D0F12]"
+                  >
+                    {UI_COPY.nav.about[lang]}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('industries')}
+                    className="px-3.5 py-2 rounded-full bg-[#F4F5F7] text-xs font-medium text-[#0D0F12]"
+                  >
+                    {UI_COPY.nav.industries[lang]}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      setActiveBlogArticle(BLOG_ARTICLES[0]);
+                      setIsBlogDrawerOpen(true);
+                    }}
+                    className="px-3.5 py-2 rounded-full bg-[#F4F5F7] text-xs font-medium text-[#0D0F12]"
+                  >
+                    {UI_COPY.nav.blog[lang]}
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <a
+                    href={buildWhatsAppQuoteUrl({ lang })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-[#1DB954] text-white text-xs font-semibold"
+                  >
+                    <WhatsAppIcon className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('contact-form')}
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-[#0D0F12] text-white text-xs font-semibold"
+                  >
+                    <span>{UI_COPY.nav.cta[lang]}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#7AD626]" />
+                  </button>
+                </div>
               </div>
             </motion.div>
           )}

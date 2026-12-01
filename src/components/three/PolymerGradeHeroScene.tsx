@@ -114,13 +114,15 @@ export const PolymerGradeHeroScene: React.FC<PolymerGradeHeroSceneProps> = ({ it
 
     const scene = new THREE.Scene();
 
+    const getCameraZ = (w: number) => (w < 440 ? 6.15 : 5.6);
+
     const camera = new THREE.PerspectiveCamera(
       28,
       container.clientWidth / Math.max(1, container.clientHeight),
       0.1,
       100
     );
-    camera.position.set(0, 0.9, 5.6);
+    camera.position.set(0, 0.9, getCameraZ(container.clientWidth));
     camera.lookAt(0, -0.04, 0);
 
     const renderer = new THREE.WebGLRenderer({
@@ -303,6 +305,7 @@ export const PolymerGradeHeroScene: React.FC<PolymerGradeHeroSceneProps> = ({ it
       const w = container.clientWidth;
       const h = Math.max(1, container.clientHeight);
       camera.aspect = w / h;
+      camera.position.z = getCameraZ(w);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };

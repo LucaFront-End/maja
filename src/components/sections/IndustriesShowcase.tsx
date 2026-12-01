@@ -32,7 +32,7 @@ export const IndustriesShowcase: React.FC = () => {
   return (
     <section
       id="industries"
-      className="bg-white py-28 sm:py-36"
+      className="bg-white max-sm:py-20 py-28 sm:py-36 scroll-mt-24"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -48,7 +48,7 @@ export const IndustriesShowcase: React.FC = () => {
             </h2>
           </div>
 
-          <div className="hidden sm:flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={prevSlide}
@@ -84,14 +84,14 @@ export const IndustriesShowcase: React.FC = () => {
                   if (e.key === 'Enter' || e.key === ' ') setActiveIndex(idx);
                 }}
                 style={{
-                  transitionProperty: 'flex-grow, flex-basis, min-height, box-shadow',
+                  transitionProperty: 'flex-grow, flex-basis, height, min-height, box-shadow',
                   transitionDuration: '760ms',
                   transitionTimingFunction: 'cubic-bezier(0.32, 0.72, 0, 1)',
                 }}
-                className={`group relative rounded-[32px] overflow-hidden cursor-pointer bg-[#080A0D] ring-1 ring-inset ring-white/10 ${
+                className={`group relative max-sm:rounded-[26px] rounded-[32px] overflow-hidden cursor-pointer bg-[#080A0D] ring-1 ring-inset ring-white/10 ${
                   isOpen
-                    ? 'lg:flex-[4.6] min-h-[430px] shadow-[0_32px_72px_-20px_rgba(13,15,18,0.34)]'
-                    : 'lg:flex-[0.55] min-h-[68px] shadow-none'
+                    ? 'lg:flex-[4.6] max-lg:h-[400px] max-lg:min-h-[400px] min-h-[430px] shadow-[0_32px_72px_-20px_rgba(13,15,18,0.34)]'
+                    : 'lg:flex-[0.55] max-lg:h-[62px] max-lg:min-h-[62px] min-h-[68px] shadow-none'
                 }`}
               >
                 {/* Studio Macro Photograph with Silky Scale & Brightness Settle */}
@@ -149,10 +149,10 @@ export const IndustriesShowcase: React.FC = () => {
                     transitionDelay: isOpen ? '200ms' : '0ms',
                     transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
                   }}
-                  className={`relative z-10 h-full p-7 sm:p-10 flex flex-col justify-between lg:min-w-[520px] ${
+                  className={`relative z-10 h-full max-sm:p-6 p-7 sm:p-10 flex flex-col justify-between lg:min-w-[520px] ${
                     isOpen
                       ? 'opacity-100 translate-y-0'
-                      : 'opacity-0 translate-y-3 pointer-events-none'
+                      : 'opacity-0 translate-y-3 pointer-events-none max-lg:hidden'
                   }`}
                 >
                   {/* Top Spec Pill */}

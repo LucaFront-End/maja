@@ -120,15 +120,15 @@ export const Overlays: React.FC = () => {
       {isSalesModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="w-full max-w-4xl rounded-[28px] bg-white border border-black/[0.1] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="bg-[#090B0E] text-white px-6 py-5 flex items-center justify-between">
+            <div className="bg-[#090B0E] text-white max-sm:px-4 px-6 max-sm:py-4 py-5 flex items-start sm:items-center justify-between gap-3">
               <div>
-                <div className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[#7AD626]">
-                  <Zap className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-1.5 font-mono-tech max-sm:text-[9px] text-[10px] uppercase tracking-widest text-[#7AD626]">
+                  <Zap className="w-3.5 h-3.5 shrink-0" />
                   {lang === 'en'
                     ? 'EXPRESS POLYMER SALES LANDING • U.S. READY STOCK'
                     : 'LANDING DE VENTA DIRECTA DE POLÍMEROS • STOCK EE. UU.'}
                 </div>
-                <h3 className="font-display text-xl sm:text-2xl font-semibold mt-1">
+                <h3 className="font-display max-sm:text-lg text-xl sm:text-2xl font-semibold mt-1">
                   {lang === 'en'
                     ? 'Direct U.S. Resin Allocation & Spot Inventory'
                     : 'Asignación Directa de Resinas e Inventario Spot en EE. UU.'}
@@ -137,22 +137,22 @@ export const Overlays: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsSalesModalOpen(false)}
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 shrink-0 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto space-y-5">
+            <div className="max-sm:p-4 p-6 overflow-y-auto space-y-5">
               {/* Filter Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex p-1 rounded-full bg-[#F5F6F8]">
+                <div className="inline-flex max-sm:w-full max-sm:justify-between p-1 rounded-full bg-[#F5F6F8]">
                   {(['All', 'Virgin', 'Recycled', 'Specialty'] as const).map((f) => (
                     <button
                       key={f}
                       type="button"
                       onClick={() => setGradeFilter(f)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                      className={`max-sm:px-3 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                         gradeFilter === f
                           ? 'bg-[#111315] text-white'
                           : 'text-[#6E737B] hover:text-[#111315]'

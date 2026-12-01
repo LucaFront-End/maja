@@ -32,7 +32,7 @@ export const StickyPolymerAnatomy: React.FC = () => {
       ref={containerRef}
       className="relative h-[420vh] bg-[#020305] text-white"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-28 pb-9">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between max-sm:pt-[104px] pt-28 max-sm:pb-[68px] pb-9">
         {/* Subtle radial optical aura */}
         <div
           className="pointer-events-none absolute inset-0"
@@ -111,7 +111,7 @@ export const StickyPolymerAnatomy: React.FC = () => {
           </AnimatePresence>
 
           {/* Compact Glass Switcher Dock */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-full maja-glass-dark">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1 p-1.5 max-sm:rounded-[24px] rounded-full maja-glass-dark">
             {POLYMER_CATEGORIES.map((cat, idx) => {
               const isActive = idx === activeStep;
               return (
@@ -119,7 +119,7 @@ export const StickyPolymerAnatomy: React.FC = () => {
                   key={cat.id}
                   type="button"
                   onClick={() => scrollToStickyStep(containerRef, idx, POLYMER_CATEGORIES.length)}
-                  className={`relative px-4 py-1.5 rounded-full font-mono-tech text-xs font-medium transition-colors cursor-pointer ${
+                  className={`relative max-sm:px-3.5 px-4 py-1.5 rounded-full font-mono-tech text-xs font-medium transition-colors cursor-pointer ${
                     isActive ? 'text-[#020305]' : 'text-white/65 hover:text-white'
                   }`}
                 >
@@ -135,7 +135,7 @@ export const StickyPolymerAnatomy: React.FC = () => {
               );
             })}
 
-            <span className="h-4 w-px bg-white/15 mx-1.5" />
+            <span className="max-sm:hidden h-4 w-px bg-white/15 mx-1.5" />
 
             <button
               type="button"

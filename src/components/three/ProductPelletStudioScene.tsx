@@ -52,6 +52,7 @@ export const ProductPelletStudioScene: React.FC<ProductPelletStudioSceneProps> =
 
     const getCameraZ = (w: number, h: number) => {
       const aspect = w / Math.max(1, h);
+      if (aspect < 0.65) return 7.9;
       return aspect < 1.1 ? 7.3 : 5.75;
     };
 

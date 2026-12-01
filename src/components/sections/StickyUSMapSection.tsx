@@ -79,7 +79,7 @@ export const StickyUSMapSection: React.FC = () => {
       ref={containerRef}
       className="relative h-[380vh] bg-[#030508] text-white"
     >
-      <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-between pt-24 pb-7">
+      <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-between max-sm:pt-[100px] pt-24 max-sm:pb-[68px] pb-7">
         {/* Top subtle scroll progress line */}
         <div className="absolute top-[84px] inset-x-0 h-[1px] bg-white/[0.08] z-20">
           <div
@@ -89,7 +89,7 @@ export const StickyUSMapSection: React.FC = () => {
         </div>
 
         {/* TOP: Minimalist Centered Header + 5-Zone Pill Switcher */}
-        <div className="relative z-10 max-w-5xl mx-auto px-4 text-center space-y-4">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 text-center max-sm:space-y-3 space-y-4">
           <div className="space-y-1">
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#7AD626]">
               {lang === 'en'
@@ -104,7 +104,7 @@ export const StickyUSMapSection: React.FC = () => {
           </div>
 
           {/* Sleek 5-Zone Pill Bar */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-1 p-1 rounded-full maja-glass-dark">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1 max-sm:p-1.5 p-1 max-sm:rounded-[22px] rounded-full maja-glass-dark">
             {US_SUPPLY_ZONES.map((zone, idx) => {
               const selected = idx === activeStep;
               return (
@@ -115,7 +115,7 @@ export const StickyUSMapSection: React.FC = () => {
                     setSelectedCityId(zone.cities[0].id);
                     scrollToStickyStep(containerRef, idx, US_SUPPLY_ZONES.length);
                   }}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  className={`relative max-sm:px-2.5 px-3.5 max-sm:py-1 py-1.5 rounded-full max-sm:text-[11px] text-xs font-medium transition-colors cursor-pointer ${
                     selected ? 'text-[#030508]' : 'text-white/60 hover:text-white'
                   }`}
                 >
@@ -274,7 +274,7 @@ export const StickyUSMapSection: React.FC = () => {
 
         {/* BOTTOM: Single Compact Floating City Dock */}
         <div className="relative z-10 max-w-4xl w-full mx-auto px-4 flex flex-col items-center gap-2.5">
-          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-full maja-glass-dark">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 max-sm:rounded-[22px] rounded-full maja-glass-dark">
             {activeZone.cities.map((c) => {
               const selected = c.id === activeCity.id;
               return (

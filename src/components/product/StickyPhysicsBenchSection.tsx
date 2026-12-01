@@ -29,7 +29,7 @@ export const StickyPhysicsBenchSection: React.FC<StickyPhysicsBenchSectionProps>
       ref={containerRef}
       className="relative h-[370vh] bg-[#030407] text-white"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-28 pb-9">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between max-sm:pt-[98px] pt-28 max-sm:pb-[68px] pb-9">
         {/* Subtle radial optical aura */}
         <div
           className="pointer-events-none absolute inset-0"
@@ -48,7 +48,7 @@ export const StickyPhysicsBenchSection: React.FC<StickyPhysicsBenchSectionProps>
         </div>
 
         {/* Hairline Scroll Progress Bar */}
-        <div className="absolute top-[98px] inset-x-0 h-[1px] bg-white/[0.08] z-20">
+        <div className="absolute max-sm:top-[86px] top-[98px] inset-x-0 h-[1px] bg-white/[0.08] z-20">
           <div
             className="h-full transition-[width] duration-75"
             style={{
@@ -59,7 +59,7 @@ export const StickyPhysicsBenchSection: React.FC<StickyPhysicsBenchSectionProps>
         </div>
 
         {/* TOP HUD: Minimalist Left Stage Whisper + Right Monumental Telemetry Readout */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 flex flex-col sm:flex-row sm:items-start justify-between gap-6 pointer-events-none">
+        <div className="relative z-10 max-w-7xl w-full mx-auto max-sm:px-4 px-6 sm:px-10 flex flex-col sm:flex-row sm:items-start justify-between max-sm:gap-2.5 gap-6 pointer-events-none">
           <AnimatePresence mode="wait">
             <motion.div
               key={`${detail.id}-${activeStage.step}-left`}
@@ -67,18 +67,18 @@ export const StickyPhysicsBenchSection: React.FC<StickyPhysicsBenchSectionProps>
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               exit={{ opacity: 0, y: -8, filter: 'blur(6px)' }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-lg space-y-2"
+              className="max-w-lg max-sm:space-y-1 space-y-2"
             >
               <div
-                className="font-mono-tech text-[11px] uppercase tracking-[0.22em]"
+                className="font-mono-tech max-sm:text-[10px] text-[11px] uppercase tracking-[0.22em]"
                 style={{ color: detail.accentHex }}
               >
                 {activeStage.step} / 03 · {activeStage.label[lang]}
               </div>
-              <h2 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.035em] leading-tight text-white">
+              <h2 className="font-display max-sm:text-[21px] text-2xl sm:text-4xl font-semibold tracking-[-0.035em] leading-tight text-white">
                 {activeStage.headline[lang]}
               </h2>
-              <p className="text-xs sm:text-sm text-white/55 leading-relaxed max-w-md">
+              <p className="text-xs sm:text-sm text-white/55 leading-relaxed max-w-md max-sm:line-clamp-2">
                 {activeStage.caption[lang]}
               </p>
             </motion.div>
@@ -91,18 +91,18 @@ export const StickyPhysicsBenchSection: React.FC<StickyPhysicsBenchSectionProps>
               animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
               exit={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="sm:text-right shrink-0"
+              className="max-sm:flex max-sm:items-baseline max-sm:gap-2 sm:text-right shrink-0"
             >
               <div
-                className="font-mono-tech text-4xl sm:text-6xl font-semibold tracking-tight"
+                className="font-mono-tech max-sm:text-2xl text-4xl sm:text-6xl font-semibold tracking-tight"
                 style={{ color: detail.accentHex }}
               >
                 {activeStage.primaryMetric}
               </div>
-              <div className="font-mono-tech text-xs text-white/80 mt-0.5">
+              <div className="font-mono-tech max-sm:text-[11px] text-xs text-white/80 mt-0.5">
                 {activeStage.primaryUnit}
               </div>
-              <div className="font-mono-tech text-[10.5px] text-white/45 mt-1">
+              <div className="max-sm:hidden font-mono-tech text-[10.5px] text-white/45 mt-1">
                 {activeStage.secondaryReadout[lang]}
               </div>
             </motion.div>
@@ -111,7 +111,7 @@ export const StickyPhysicsBenchSection: React.FC<StickyPhysicsBenchSectionProps>
 
         {/* BOTTOM FLOATING GLASS REGIME DIAL */}
         <div className="relative z-10 max-w-2xl w-full mx-auto px-4 flex flex-col items-center gap-2.5">
-          <div className="inline-flex items-center gap-1 p-1.5 rounded-full maja-glass-dark">
+          <div className="inline-flex items-center max-sm:gap-0.5 gap-1 p-1.5 rounded-full maja-glass-dark">
             {stages.map((st, idx) => {
               const active = idx === activeStep;
               return (
@@ -119,7 +119,7 @@ export const StickyPhysicsBenchSection: React.FC<StickyPhysicsBenchSectionProps>
                   key={st.step}
                   type="button"
                   onClick={() => scrollToStickyStep(containerRef, idx, stages.length)}
-                  className={`relative px-4 py-1.5 rounded-full font-mono-tech text-xs font-medium transition-colors cursor-pointer ${
+                  className={`relative max-sm:px-2.5 px-4 py-1.5 rounded-full font-mono-tech max-sm:text-[9.5px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     active ? 'text-[#030407]' : 'text-white/65 hover:text-white'
                   }`}
                 >

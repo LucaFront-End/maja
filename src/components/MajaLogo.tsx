@@ -39,11 +39,13 @@ export const MajaLogo: React.FC<MajaLogoProps> = ({
     ? '/maja-wordmark-real-light.png'
     : '/maja-wordmark-real.png';
 
-  const iconH = size === 'sm' ? 'h-8' : size === 'lg' ? 'h-11' : 'h-9';
-  const wordH = size === 'sm' ? 'h-[13px]' : size === 'lg' ? 'h-[18px]' : 'h-[15px]';
+  const iconH =
+    size === 'sm' ? 'h-8' : size === 'lg' ? 'h-11' : 'max-sm:h-7 h-9';
+  const wordH =
+    size === 'sm' ? 'h-[13px]' : size === 'lg' ? 'h-[18px]' : 'max-sm:h-[10.5px] h-[15px]';
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none group">
+    <span className="inline-flex items-center max-sm:gap-2 gap-2.5 select-none group">
       <img
         src={iconSrc}
         alt="Maja World Wide Emblem"

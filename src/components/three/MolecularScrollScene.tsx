@@ -107,6 +107,7 @@ export const MolecularScrollScene: React.FC<MolecularScrollSceneProps> = ({
 
     const getCameraZ = (w: number, h: number) => {
       const aspect = w / Math.max(1, h);
+      if (aspect < 0.65) return 11.4;
       return aspect < 1.15 ? 9.6 : 7.5;
     };
 

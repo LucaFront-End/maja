@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FileDown } from 'lucide-react';
 import {
@@ -30,6 +30,14 @@ export const StickySpecDialSection: React.FC<StickySpecDialSectionProps> = ({
   const { progress, activeStep } = useScrollProgress(containerRef, count);
 
   const currentSpec = specs[activeStep] ?? specs[0];
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setIsMobile(window.innerWidth < 640);
+    sync();
+    window.addEventListener('resize', sync);
+    return () => window.removeEventListener('resize', sync);
+  }, []);
 
   // Dial geometry
   const R = 172;
@@ -39,7 +47,7 @@ export const StickySpecDialSection: React.FC<StickySpecDialSectionProps> = ({
 
   return (
     <section ref={containerRef} className="relative h-[360vh] bg-[#F7F8FA] text-[#0D0F12]">
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-28 pb-9 px-4 sm:px-8">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between max-sm:pt-[100px] pt-28 max-sm:pb-[68px] pb-9 px-4 sm:px-8">
         {/* Subtle radial studio glow */}
         <div
           className="pointer-events-none absolute inset-0"
@@ -49,14 +57,14 @@ export const StickySpecDialSection: React.FC<StickySpecDialSectionProps> = ({
         />
 
         {/* TOP MINIMALIST HEADER + PDF TRIGGER */}
-        <div className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between gap-4">
-          <div>
-            <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.22em] text-[#4C990E]">
+        <div className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between gap-3 sm:gap-4">
+          <div className="min-w-0">
+            <div className="font-mono-tech max-sm:text-[9.5px] text-[10.5px] uppercase tracking-[0.22em] text-[#4C990E]">
               {lang === 'en'
                 ? '01 · ASTM LABORATORY TELEMETRY'
                 : '01 · TELEMETRÍA DE LABORATORIO ASTM'}
             </div>
-            <h2 className="font-display text-xl sm:text-3xl font-semibold tracking-[-0.03em] mt-0.5">
+            <h2 className="font-display max-sm:text-lg text-xl sm:text-3xl font-semibold tracking-[-0.03em] mt-0.5 leading-snug">
               {lang === 'en' ? 'Scrub certified properties.' : 'Explora sus propiedades certificadas.'}
             </h2>
           </div>
@@ -64,16 +72,16 @@ export const StickySpecDialSection: React.FC<StickySpecDialSectionProps> = ({
           <button
             type="button"
             onClick={() => openPrintableDatasheet(item, lang)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#0D0F12] text-[#0D0F12] hover:text-white border border-black/[0.08] text-xs font-semibold transition-colors shadow-xs cursor-pointer"
+            className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 max-sm:px-3.5 px-4 py-2 rounded-full bg-white hover:bg-[#0D0F12] text-[#0D0F12] hover:text-white border border-black/[0.08] max-sm:text-[11px] text-xs font-semibold transition-colors shadow-xs cursor-pointer"
           >
-            <FileDown className="w-3.5 h-3.5 text-[#4C990E]" />
+            <FileDown className="w-3.5 h-3.5 shrink-0 text-[#4C990E]" />
             <span>{lang === 'en' ? 'Full PDF Sheet' : 'Ficha PDF'}</span>
           </button>
         </div>
 
         {/* CENTER PROTAGONIST: MONUMENTAL HOROLOGICAL ASTM VERNIER DIAL */}
-        <div className="relative z-10 flex-1 flex items-center justify-center my-2">
-          <div className="relative w-[330px] h-[330px] sm:w-[440px] sm:h-[440px] flex items-center justify-center">
+        <div className="relative z-10 flex-1 flex items-center justify-center my-1 min-h-0">
+          <div className="relative max-sm:w-[292px] max-sm:h-[292px] w-[330px] h-[330px] sm:w-[440px] sm:h-[440px] flex items-center justify-center">
             <svg viewBox="0 0 440 440" className="w-full h-full overflow-visible">
               {/* 72 Precision Laser-Etched Vernier Degree Ticks */}
               {Array.from({ length: 72 }).map((_, i) => {
@@ -179,31 +187,43 @@ export const StickySpecDialSection: React.FC<StickySpecDialSectionProps> = ({
             </svg>
 
             {/* CENTER DIGITAL READOUT INSIDE DIAL */}
-            <div className="absolute inset-16 flex flex-col items-center justify-center text-center pointer-events-none px-4">
+            <div className="absolute max-sm:inset-11 inset-16 flex flex-col items-center justify-center text-center pointer-events-none px-3">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`${item.id}-spec-${activeStep}`}
-                  initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, y: -8, filter: 'blur(6px)' }}
-                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                  className="space-y-2"
+                  initial={
+                    isMobile
+                      ? { opacity: 0, y: 6 }
+                      : { opacity: 0, y: 10, filter: 'blur(6px)' }
+                  }
+                  animate={
+                    isMobile
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 1, y: 0, filter: 'blur(0px)' }
+                  }
+                  exit={
+                    isMobile
+                      ? { opacity: 0, y: -5 }
+                      : { opacity: 0, y: -8, filter: 'blur(6px)' }
+                  }
+                  transition={{ duration: isMobile ? 0.16 : 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="max-sm:space-y-1.5 space-y-2"
                 >
-                  <span className="inline-block px-3 py-0.5 rounded-full bg-[#E3F4D0] text-[#254D06] font-mono-tech text-[10.5px] font-bold">
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-[#E3F4D0] text-[#254D06] font-mono-tech max-sm:text-[9.5px] text-[10.5px] font-bold">
                     {currentSpec.method}
                   </span>
 
-                  <div className="font-mono-tech text-4xl sm:text-5xl font-semibold tracking-tight text-[#0D0F12]">
+                  <div className="font-mono-tech max-sm:text-3xl text-4xl sm:text-5xl font-semibold tracking-tight text-[#0D0F12]">
                     {currentSpec.value}
                   </div>
 
                   {currentSpec.unit !== '—' && (
-                    <div className="font-mono-tech text-xs uppercase tracking-widest text-[#4C990E] font-semibold">
+                    <div className="font-mono-tech max-sm:text-[10.5px] text-xs uppercase tracking-widest text-[#4C990E] font-semibold">
                       {currentSpec.unit}
                     </div>
                   )}
 
-                  <div className="font-display text-sm sm:text-base font-medium text-[#4D4D4D] max-w-[220px] mx-auto pt-1">
+                  <div className="font-display max-sm:text-xs text-sm sm:text-base font-medium text-[#4D4D4D] max-w-[200px] sm:max-w-[220px] mx-auto pt-0.5">
                     {currentSpec.property[lang]}
                   </div>
                 </motion.div>
@@ -213,7 +233,7 @@ export const StickySpecDialSection: React.FC<StickySpecDialSectionProps> = ({
         </div>
 
         {/* BOTTOM CLICKABLE PILL STRIP */}
-        <div className="relative z-10 max-w-5xl w-full mx-auto flex flex-wrap items-center justify-center gap-1.5">
+        <div className="relative z-10 max-w-5xl w-full mx-auto flex flex-wrap items-center justify-center max-sm:gap-1 gap-1.5">
           {specs.map((sp, idx) => {
             const active = idx === activeStep;
             return (
@@ -221,10 +241,10 @@ export const StickySpecDialSection: React.FC<StickySpecDialSectionProps> = ({
                 key={idx}
                 type="button"
                 onClick={() => scrollToStickyStep(containerRef, idx, count)}
-                className={`px-3.5 py-1.5 rounded-full font-mono-tech text-[11px] transition-all cursor-pointer ${
+                className={`max-sm:px-3 px-3.5 max-sm:py-1 py-1.5 rounded-full font-mono-tech max-sm:text-[10px] text-[11px] transition-colors duration-150 cursor-pointer ${
                   active
                     ? 'bg-[#0D0F12] text-white font-semibold shadow-sm'
-                    : 'bg-white/80 text-[#686E77] hover:text-[#0D0F12] border border-black/[0.05]'
+                    : 'bg-white text-[#4D4D4D] hover:text-[#0D0F12] border border-black/[0.06]'
                 }`}
               >
                 0{idx + 1} · {sp.property[lang].split('(')[0].trim()}

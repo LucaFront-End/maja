@@ -131,7 +131,7 @@ export const ContactAllocationSection: React.FC = () => {
   return (
     <section
       id="contact-form"
-      className="bg-[#F6F7F9] text-[#0D0F12] py-28 sm:py-36 border-t border-black/[0.06]"
+      className="bg-[#F6F7F9] text-[#0D0F12] max-sm:py-20 py-28 sm:py-36 border-t border-black/[0.06] scroll-mt-24"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Top Centered Header */}
@@ -210,7 +210,7 @@ export const ContactAllocationSection: React.FC = () => {
           ) : (
             <>
               {/* TOP STEPPER BAR + LIVE BUILD SUMMARY */}
-              <div className="bg-[#090B0E] text-white px-6 sm:px-10 py-6 space-y-5">
+              <div className="bg-[#090B0E] text-white max-sm:px-5 px-6 sm:px-10 max-sm:py-5 py-6 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   {/* 4 Step Pills */}
                   <div className="flex items-center gap-2 sm:gap-4">
@@ -256,9 +256,9 @@ export const ContactAllocationSection: React.FC = () => {
                   </div>
 
                   {/* Live Spec Pill */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.07] font-mono-tech text-[10.5px] text-white/80">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#7AD626]" />
-                    <span className="truncate max-w-[260px]">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.07] font-mono-tech text-[10.5px] text-white/80 max-w-full">
+                    <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#7AD626]" />
+                    <span className="truncate max-sm:max-w-[230px] max-w-[260px]">
                       {polymer} · {grade} · {volume.split(' ')[0]} · {city}
                     </span>
                   </div>
@@ -742,7 +742,7 @@ export const ContactAllocationSection: React.FC = () => {
 
                         <button
                           type="submit"
-                          className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#7AD626] hover:bg-[#8ED242] text-[#090B0E] text-sm font-semibold transition-all shadow-[0_14px_34px_rgba(122,214,38,0.28)] cursor-pointer"
+                          className="max-sm:w-full inline-flex items-center justify-center gap-2.5 max-sm:px-6 px-8 py-4 rounded-full bg-[#7AD626] hover:bg-[#8ED242] text-[#090B0E] text-sm font-semibold transition-all shadow-[0_14px_34px_rgba(122,214,38,0.28)] cursor-pointer"
                         >
                           <span>
                             {lang === 'en'

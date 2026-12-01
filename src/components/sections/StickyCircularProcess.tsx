@@ -22,6 +22,14 @@ export const StickyCircularProcess: React.FC = () => {
   const rawMv = useMotionValue(progress);
   const smoothSpring = useSpring(rawMv, { stiffness: 180, damping: 28, mass: 0.5 });
   const [smoothP, setSmoothP] = useState(progress);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setIsMobile(window.innerWidth < 640);
+    sync();
+    window.addEventListener('resize', sync);
+    return () => window.removeEventListener('resize', sync);
+  }, []);
 
   useEffect(() => {
     rawMv.set(progress);
@@ -41,22 +49,27 @@ export const StickyCircularProcess: React.FC = () => {
       ref={containerRef}
       className="relative h-[440vh] bg-[#060709] text-white"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-24 pb-7">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between max-sm:pt-[96px] pt-24 max-sm:pb-[66px] pb-7">
         {/* TOP: Minimalist Section Header + 4-Segment Apple Story Progress Bars */}
-        <div className="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div className="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 max-sm:space-y-2.5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between max-sm:gap-1 gap-3">
             <div>
-              <div className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#7AD626]">
-                {lang === 'en' ? 'WHY MAJA WORLD WIDE' : 'POR QUÉ ELEGIR MAJA'}
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#7AD626]">
+                  {lang === 'en' ? 'WHY MAJA WORLD WIDE' : 'POR QUÉ ELEGIR MAJA'}
+                </div>
+                <div className="sm:hidden font-mono-tech text-[11px] text-white/50">
+                  <span className="text-[#7AD626] font-semibold">0{activeIdx + 1}</span> / 0{total}
+                </div>
               </div>
-              <h2 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.035em] text-white mt-0.5">
+              <h2 className="font-display max-sm:text-[21px] text-2xl sm:text-4xl font-semibold tracking-[-0.035em] text-white mt-0.5 leading-tight">
                 {lang === 'en'
                   ? 'From Pellet to Your Plant. Four Promises.'
                   : 'De la Resina a tu Planta. Cuatro Garantías.'}
               </h2>
             </div>
 
-            <div className="font-mono-tech text-xs text-white/50">
+            <div className="max-sm:hidden font-mono-tech text-xs text-white/50">
               <span className="text-[#7AD626] font-semibold">0{activeIdx + 1}</span> / 0{total}
             </div>
           </div>
@@ -104,11 +117,22 @@ export const StickyCircularProcess: React.FC = () => {
           <div className="relative w-full h-full rounded-[32px]">
             {CIRCULAR_STAGES.map((st, idx) => {
               // How far incoming card `idx` has risen: 0 = waiting below, 1 = fully arrived
-              const incoming = idx === 0 ? 1 : Math.min(1, Math.max(0, stageFloat - (idx - 1)));
+              const rawIncoming = idx === 0 ? 1 : Math.min(1, Math.max(0, stageFloat - (idx - 1)));
+              const incoming =
+                isMobile && idx > 0
+                  ? rawIncoming <= 0.32
+                    ? 0
+                    : (rawIncoming - 0.32) / 0.68
+                  : rawIncoming;
               // How far next card `idx + 1` has covered this card: 0 = on top, 1 = buried by next
-              const covered = Math.min(1, Math.max(0, stageFloat - idx));
+              const rawCovered = Math.min(1, Math.max(0, stageFloat - idx));
+              const covered = isMobile
+                ? rawCovered <= 0.32
+                  ? 0
+                  : (rawCovered - 0.32) / 0.68
+                : rawCovered;
 
-              const translateYPercent = (1 - incoming) * 106;
+              const translateYPercent = (1 - incoming) * (isMobile ? 112 : 106);
               const depthOffsetPx = -covered * 24;
               const scale = 1 - covered * 0.055;
               const dimOpacity = 1 - covered * 0.58;
@@ -151,32 +175,32 @@ export const StickyCircularProcess: React.FC = () => {
                   {/* Card Content */}
                   <div
                     style={{ opacity: dimOpacity }}
-                    className="relative z-10 h-full p-6 sm:p-10 lg:p-12 flex flex-col justify-between"
+                    className="relative z-10 h-full max-sm:p-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between"
                   >
                     {/* Top Row: Pill + Giant Metric */}
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-xl border border-white/15 font-mono-tech text-[10.5px] uppercase tracking-widest text-white/90">
+                    <div className="flex items-start justify-between gap-3 sm:gap-4">
+                      <span className="inline-flex items-center gap-2 max-sm:px-2.5 max-sm:py-1 px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-xl border border-white/15 font-mono-tech max-sm:text-[9.5px] text-[10.5px] uppercase tracking-widest text-white/90">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#7AD626]" />
                         {st.step} · {st.eyebrow[lang]}
                       </span>
 
-                      <div className="text-right px-4 py-2 rounded-2xl bg-black/45 backdrop-blur-xl border border-white/12">
-                        <div className="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#7AD626]">
+                      <div className="text-right max-sm:px-3 max-sm:py-1.5 px-4 py-2 rounded-2xl bg-black/45 backdrop-blur-xl border border-white/12 shrink-0">
+                        <div className="font-display max-sm:text-xl text-2xl sm:text-4xl font-semibold tracking-tight text-[#7AD626]">
                           {st.metric}
                         </div>
-                        <div className="font-mono-tech text-[10px] uppercase tracking-wider text-white/70">
+                        <div className="font-mono-tech max-sm:text-[9px] text-[10px] uppercase tracking-wider text-white/70">
                           {st.metricLabel[lang]}
                         </div>
                       </div>
                     </div>
 
                     {/* Bottom Row: Crystal-Clear Headline, Plain-Human Description & CTA */}
-                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                      <div className="max-w-2xl space-y-2.5">
-                        <h3 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.035em] leading-[1.08] text-white">
+                    <div className="flex flex-col md:flex-row md:items-end justify-between max-sm:gap-4 gap-6">
+                      <div className="max-w-2xl max-sm:space-y-1.5 space-y-2.5">
+                        <h3 className="font-display max-sm:text-[22px] text-2xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.035em] leading-[1.08] text-white">
                           {st.title[lang]}
                         </h3>
-                        <p className="text-xs sm:text-base text-white/80 leading-relaxed font-normal">
+                        <p className="text-xs sm:text-base text-white/80 leading-relaxed font-normal max-sm:line-clamp-3">
                           {st.description[lang]}
                         </p>
                       </div>
@@ -192,7 +216,7 @@ export const StickyCircularProcess: React.FC = () => {
                             sourceLabel: st.eyebrow[lang],
                           })
                         }
-                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#7AD626] text-[#060709] text-xs sm:text-sm font-semibold transition-colors duration-300 shrink-0 self-start md:self-auto cursor-pointer"
+                        className="inline-flex items-center gap-2 max-sm:px-4.5 max-sm:py-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#7AD626] text-[#060709] text-xs sm:text-sm font-semibold transition-colors duration-300 shrink-0 self-start md:self-auto cursor-pointer"
                       >
                         <span>
                           {lang === 'en' ? 'Request Supply' : 'Solicitar Suministro'}
@@ -208,7 +232,7 @@ export const StickyCircularProcess: React.FC = () => {
         </div>
 
         {/* Subtle Scroll Hint Footer */}
-        <div className="relative z-20 text-center font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/35">
+        <div className="max-sm:hidden relative z-20 text-center font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/35">
           {lang === 'en' ? 'SCROLL TO ADVANCE CHAPTERS' : 'DESLIZA PARA AVANZAR CAPÍTULOS'}
         </div>
       </div>

@@ -35,26 +35,26 @@ export const StickyPartGenesisSection: React.FC<StickyPartGenesisSectionProps> =
 
   return (
     <section ref={containerRef} className="relative h-[360vh] bg-[#05070B] text-white">
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-28 pb-9 px-4 sm:px-8">
-        <div className="max-w-7xl w-full mx-auto flex-1 flex flex-col justify-between gap-5">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between max-sm:pt-[100px] pt-28 max-sm:pb-[68px] pb-9 px-4 sm:px-8">
+        <div className="max-w-7xl w-full mx-auto flex-1 flex flex-col justify-between max-sm:gap-3.5 gap-5 min-h-0">
           {/* TOP BAR */}
-          <div className="flex items-center justify-between gap-4">
-            <div className="space-y-0.5">
+          <div className="flex items-center justify-between gap-3 sm:gap-4">
+            <div className="space-y-0.5 min-w-0">
               <div
-                className="font-mono-tech text-[10.5px] uppercase tracking-[0.22em]"
+                className="font-mono-tech max-sm:text-[9.5px] text-[10.5px] uppercase tracking-[0.22em]"
                 style={{ color: detail.accentHex }}
               >
                 {lang === 'en'
                   ? 'FROM GRANULE TO FINISHED PART'
                   : 'DEL GRÁNULO A LA PIEZA TERMINADA'}
               </div>
-              <div className="font-display text-lg sm:text-2xl font-semibold text-white/90">
+              <div className="font-display max-sm:text-base text-lg sm:text-2xl font-semibold text-white/90 max-sm:truncate">
                 {detail.polymerFamilyTitle[lang]}
               </div>
             </div>
 
             {/* Act Stepper Pills */}
-            <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full maja-glass-dark">
+            <div className="inline-flex shrink-0 items-center max-sm:gap-1 gap-1.5 max-sm:p-1 p-1.5 rounded-full maja-glass-dark">
               {acts.map((a, idx) => {
                 const active = idx === activeStep;
                 return (
@@ -62,7 +62,7 @@ export const StickyPartGenesisSection: React.FC<StickyPartGenesisSectionProps> =
                     key={a.act}
                     type="button"
                     onClick={() => scrollToStickyStep(containerRef, idx, acts.length)}
-                    className={`relative px-3.5 py-1 rounded-full font-mono-tech text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`relative max-sm:px-2.5 px-3.5 py-1 rounded-full font-mono-tech max-sm:text-[11px] text-xs font-semibold transition-colors cursor-pointer ${
                       active ? 'text-[#05070B]' : 'text-white/65 hover:text-white'
                     }`}
                   >
@@ -112,7 +112,7 @@ export const StickyPartGenesisSection: React.FC<StickyPartGenesisSectionProps> =
               CHOREOGRAPHY 2 (PP): 3-COLUMN DIFFERENTIAL VERTICAL PARALLAX TRIPTYCH
              ===================================================================== */}
           {detail.id === 'pp' && (
-            <div className="relative flex-1 min-h-[340px] max-h-[560px] grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+            <div className="relative flex-1 max-sm:min-h-[260px] min-h-[340px] max-h-[560px] grid grid-cols-1 md:grid-cols-3 max-sm:gap-2.5 gap-4 items-stretch">
               {acts.map((act, idx) => {
                 const active = idx === activeStep;
                 const yShift = (idx - 1) * (0.5 - progress) * 56;
@@ -122,7 +122,7 @@ export const StickyPartGenesisSection: React.FC<StickyPartGenesisSectionProps> =
                     type="button"
                     onClick={() => scrollToStickyStep(containerRef, idx, acts.length)}
                     style={{ transform: `translateY(${yShift.toFixed(1)}px)` }}
-                    className={`relative rounded-[28px] overflow-hidden border text-left transition-all duration-300 cursor-pointer ${
+                    className={`max-md:!transform-none relative max-sm:rounded-[22px] rounded-[28px] overflow-hidden border text-left transition-all duration-300 cursor-pointer ${
                       active
                         ? 'border-[#8ED242]/70 opacity-100 shadow-[0_24px_60px_rgba(0,0,0,0.75)]'
                         : 'border-white/10 opacity-40 hover:opacity-70'
@@ -191,9 +191,9 @@ export const StickyPartGenesisSection: React.FC<StickyPartGenesisSectionProps> =
               CHOREOGRAPHY 4 (TPEE): HORIZONTAL CNC LINEAR-RAIL SLIDING TRACK
              ===================================================================== */}
           {detail.id === 'tpee' && (
-            <div className="relative flex-1 min-h-[340px] max-h-[560px] overflow-hidden flex items-center">
+            <div className="relative flex-1 max-sm:min-h-[260px] min-h-[340px] max-h-[560px] overflow-hidden flex items-center">
               <div
-                className="flex gap-6 w-[300%] h-full transition-transform duration-150 ease-out"
+                className="flex max-sm:shrink-0 max-sm:gap-0 gap-6 w-[300%] h-full transition-transform duration-150 ease-out"
                 style={{
                   transform: `translate3d(-${(progress * 66.666).toFixed(3)}%, 0, 0)`,
                 }}
@@ -201,16 +201,18 @@ export const StickyPartGenesisSection: React.FC<StickyPartGenesisSectionProps> =
                 {acts.map((act) => (
                   <div
                     key={act.act}
-                    className="relative w-1/3 h-full rounded-[32px] overflow-hidden border border-white/15 shrink-0"
+                    className="relative w-1/3 max-sm:px-1 h-full shrink-0"
                   >
-                    <img
-                      src={act.image}
-                      alt={act.title[lang]}
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#05070B] via-transparent to-transparent" />
-                    <div className="absolute top-5 right-5 px-4 py-1.5 rounded-full maja-glass-dark font-mono-tech text-sm font-semibold text-[#A3E635]">
-                      {act.blueprintMetric}
+                    <div className="relative w-full h-full rounded-[32px] overflow-hidden border border-white/15">
+                      <img
+                        src={act.image}
+                        alt={act.title[lang]}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#05070B] via-transparent to-transparent" />
+                      <div className="absolute top-5 right-5 px-4 py-1.5 rounded-full maja-glass-dark font-mono-tech text-sm font-semibold text-[#A3E635]">
+                        {act.blueprintMetric}
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -250,7 +252,7 @@ export const StickyPartGenesisSection: React.FC<StickyPartGenesisSectionProps> =
           )}
 
           {/* UNIFIED MINIMALIST BOTTOM TELEMETRY CAPTION */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between max-sm:gap-2.5 gap-4 pt-1">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${detail.id}-bottom-${currentAct.act}`}
@@ -266,15 +268,15 @@ export const StickyPartGenesisSection: React.FC<StickyPartGenesisSectionProps> =
                 >
                   {currentAct.act} · {currentAct.eyebrow[lang]}
                 </div>
-                <h3 className="font-display text-xl sm:text-3xl font-semibold text-white">
+                <h3 className="font-display max-sm:text-lg text-xl sm:text-3xl font-semibold text-white leading-snug">
                   {currentAct.title[lang]}
                 </h3>
-                <p className="text-xs sm:text-sm text-white/60">{currentAct.summary[lang]}</p>
+                <p className="text-xs sm:text-sm text-white/60 max-sm:line-clamp-2">{currentAct.summary[lang]}</p>
               </motion.div>
             </AnimatePresence>
 
             <div className="sm:text-right shrink-0 font-mono-tech">
-              <div className="text-2xl sm:text-3xl font-semibold" style={{ color: detail.accentHex }}>
+              <div className="max-sm:text-xl text-2xl sm:text-3xl font-semibold" style={{ color: detail.accentHex }}>
                 {currentAct.blueprintMetric}
               </div>
               <div className="text-[10px] uppercase tracking-wider text-white/50">

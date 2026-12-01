@@ -51,7 +51,7 @@ export const ReviewsCarouselSection: React.FC = () => {
   return (
     <section
       id="reviews"
-      className="relative bg-white py-28 sm:py-36 overflow-hidden border-t border-black/[0.05]"
+      className="relative bg-white max-sm:py-20 py-28 sm:py-36 overflow-hidden border-t border-black/[0.05]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -103,7 +103,7 @@ export const ReviewsCarouselSection: React.FC = () => {
 
         {/* 3D PERSPECTIVE STACK / COVERFLOW STAGE */}
         <div
-          className="relative h-[520px] sm:h-[430px] lg:h-[395px] flex items-center justify-center select-none"
+          className="relative max-sm:h-[530px] h-[520px] sm:h-[430px] lg:h-[395px] flex items-center justify-center select-none"
           style={{ perspective: '1600px' }}
         >
           {PARTNER_REVIEWS.map((rev, idx) => {
@@ -146,13 +146,15 @@ export const ReviewsCarouselSection: React.FC = () => {
                   pointerEvents: isVisible ? 'auto' : 'none',
                   filter: isCenter ? 'blur(0px)' : 'blur(1.5px)',
                 }}
-                className={`absolute w-full max-w-4xl rounded-[34px] maja-studio-card p-3 sm:p-3.5 ${
-                  isCenter ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
+                className={`absolute w-full max-w-4xl max-sm:rounded-[26px] rounded-[34px] maja-studio-card max-sm:p-2.5 p-3 sm:p-3.5 ${
+                  isCenter
+                    ? 'cursor-grab active:cursor-grabbing'
+                    : 'cursor-pointer max-sm:!opacity-0 max-sm:!pointer-events-none'
                 }`}
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch h-full">
+                <div className="grid grid-cols-1 lg:grid-cols-12 max-sm:gap-2.5 gap-3.5 items-stretch h-full">
                   {/* LEFT 8 COLS: Editorial Quote & Verified Attribution */}
-                  <div className="lg:col-span-8 p-5 sm:p-8 flex flex-col justify-between gap-6">
+                  <div className="lg:col-span-8 max-sm:p-4 p-5 sm:p-8 flex flex-col justify-between max-sm:gap-3.5 gap-6">
                     {/* Top Precision Stars & Verified Lot Pill */}
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-1" aria-label="5 out of 5 rating">
@@ -185,7 +187,7 @@ export const ReviewsCarouselSection: React.FC = () => {
                         initial={{ opacity: 0.65, filter: 'blur(4px)' }}
                         animate={{ opacity: 1, filter: 'blur(0px)' }}
                         transition={{ duration: 0.35 }}
-                        className="font-display text-lg sm:text-[22px] font-normal tracking-[-0.02em] leading-[1.45] text-[#0D0F12]"
+                        className="font-display max-sm:text-[15px] text-lg sm:text-[22px] font-normal tracking-[-0.02em] leading-[1.45] text-[#0D0F12]"
                       >
                         “{rev.quote[lang]}”
                       </motion.blockquote>
@@ -215,21 +217,23 @@ export const ReviewsCarouselSection: React.FC = () => {
                   </div>
 
                   {/* RIGHT 4 COLS: Dark Obsidian Verified Production Telemetry Pillar */}
-                  <div className="lg:col-span-4 rounded-[26px] bg-[#080A0E] text-white p-6 sm:p-7 flex flex-col justify-between gap-5">
-                    <div>
-                      <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-white/45">
-                        {lang === 'en' ? 'MEASURED OUTCOME' : 'IMPACTO EN PLANTA'}
+                  <div className="lg:col-span-4 max-sm:rounded-[20px] rounded-[26px] bg-[#080A0E] text-white max-sm:p-4 p-6 sm:p-7 flex flex-col justify-between max-sm:gap-3 gap-5">
+                    <div className="max-sm:flex max-sm:items-baseline max-sm:justify-between max-sm:gap-3">
+                      <div>
+                        <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-white/45">
+                          {lang === 'en' ? 'MEASURED OUTCOME' : 'IMPACTO EN PLANTA'}
+                        </div>
+                        <div className="font-display max-sm:text-3xl text-4xl sm:text-5xl font-semibold tracking-tight text-[#7AD626] max-sm:mt-0.5 mt-2">
+                          {rev.impactValue}
+                        </div>
                       </div>
-                      <div className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#7AD626] mt-2">
-                        {rev.impactValue}
-                      </div>
-                      <div className="text-xs text-white/75 mt-1.5 leading-snug">
+                      <div className="text-xs text-white/75 sm:mt-1.5 leading-snug max-sm:text-right">
                         {rev.impactLabel[lang]}
                       </div>
                     </div>
 
-                    <div className="space-y-3 pt-4 border-t border-white/10">
-                      <div>
+                    <div className="max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 sm:space-y-3 max-sm:pt-3 pt-4 border-t border-white/10">
+                      <div className="max-sm:shrink-0">
                         <div className="font-mono-tech text-[9.5px] uppercase tracking-widest text-white/40">
                           {lang === 'en' ? 'SUPPLIED GRADE' : 'GRADO SUMINISTRADO'}
                         </div>
@@ -250,7 +254,7 @@ export const ReviewsCarouselSection: React.FC = () => {
                             sourceLabel: rev.suppliedSku,
                           });
                         }}
-                        className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-full bg-white/10 hover:bg-[#7AD626] text-white hover:text-[#080A0E] text-xs font-semibold transition-colors cursor-pointer"
+                        className="sm:w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-[#7AD626] text-white hover:text-[#080A0E] text-xs font-semibold transition-colors cursor-pointer"
                       >
                         <span>
                           {lang === 'en' ? 'Configure This Grade' : 'Cotizar Este Grado'}

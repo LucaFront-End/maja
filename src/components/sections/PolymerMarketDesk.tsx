@@ -236,7 +236,7 @@ export const PolymerMarketDesk: React.FC = () => {
       id="market-desk"
       ref={stageRef}
       onMouseMove={handleStageMouseMove}
-      className="relative bg-white py-28 sm:py-36 overflow-hidden"
+      className="relative bg-white max-sm:py-20 py-28 sm:py-36 overflow-hidden"
     >
       {/* Interactive VisionOS Ambient Optical Aura following cursor */}
       <div
@@ -272,11 +272,10 @@ export const PolymerMarketDesk: React.FC = () => {
               <span className="font-mono-tech text-xs text-[#686E77]">{activeUnit}</span>
 
               <span
-                className={`inline-flex items-center px-2.5 py-0.5 rounded-full font-mono-tech text-xs font-semibold ${
-                  isPositive
+                className={`inline-flex items-center px-2.5 py-0.5 rounded-full font-mono-tech text-xs font-semibold ${isPositive
                     ? 'bg-[#E3F4D0]/80 text-[#3B7A09]'
                     : 'bg-amber-50 text-amber-700'
-                }`}
+                  }`}
               >
                 {isPositive ? '+' : ''}
                 {activeScrub.deltaPct.toFixed(2)}%
@@ -318,9 +317,8 @@ export const PolymerMarketDesk: React.FC = () => {
                       key={opt.label}
                       type="button"
                       onClick={() => setShowMetricTon(opt.isMT)}
-                      className={`relative px-3 py-1 rounded-full font-mono-tech text-[11px] cursor-pointer ${
-                        active ? 'text-[#0D0F12] font-semibold' : 'text-[#686E77]'
-                      }`}
+                      className={`relative px-3 py-1 rounded-full font-mono-tech text-[11px] cursor-pointer ${active ? 'text-[#0D0F12] font-semibold' : 'text-[#686E77]'
+                        }`}
                     >
                       {active && (
                         <motion.span
@@ -348,9 +346,8 @@ export const PolymerMarketDesk: React.FC = () => {
                         setTimeframe(tf);
                         setScrubT(null);
                       }}
-                      className={`relative px-3 py-1 rounded-full font-mono-tech text-[11px] cursor-pointer ${
-                        active ? 'text-[#0D0F12] font-semibold' : 'text-[#686E77]'
-                      }`}
+                      className={`relative px-3 py-1 rounded-full font-mono-tech text-[11px] cursor-pointer ${active ? 'text-[#0D0F12] font-semibold' : 'text-[#686E77]'
+                        }`}
                     >
                       {active && (
                         <motion.span
@@ -391,9 +388,8 @@ export const PolymerMarketDesk: React.FC = () => {
                       if (m.id === 'tv') setShowMetricTon(false);
                       setChartMode(m.id);
                     }}
-                    className={`relative px-2.5 py-1 rounded-full text-[11px] font-mono-tech inline-flex items-center justify-center cursor-pointer ${
-                      active ? 'text-white' : 'text-[#686E77]'
-                    }`}
+                    className={`relative px-2.5 py-1 rounded-full text-[11px] font-mono-tech inline-flex items-center justify-center cursor-pointer ${active ? 'text-white' : 'text-[#686E77]'
+                      }`}
                   >
                     {active && (
                       <motion.span
@@ -417,7 +413,7 @@ export const PolymerMarketDesk: React.FC = () => {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="rounded-3xl overflow-hidden border border-black/[0.08] bg-white h-[400px] shadow-[0_20px_50px_-12px_rgba(13,15,18,0.07)]"
+            className="rounded-3xl overflow-hidden border border-black/[0.08] bg-white max-sm:h-[320px] h-[400px] shadow-[0_20px_50px_-12px_rgba(13,15,18,0.07)]"
           >
             <TradingViewWidget symbol={instrument.tradingViewSymbol} lang={lang} />
           </motion.div>
@@ -450,7 +446,7 @@ export const PolymerMarketDesk: React.FC = () => {
 
             <svg
               viewBox={`0 0 ${chartGeometry.width} ${chartGeometry.height}`}
-              className="w-full h-[300px] sm:h-[365px] select-none overflow-visible touch-none cursor-crosshair"
+              className="w-full max-sm:h-[175px] h-[300px] sm:h-[365px] select-none overflow-visible touch-none cursor-crosshair"
               onPointerMove={handleSvgPointerMove}
               onPointerLeave={() => setScrubT(null)}
             >
@@ -686,9 +682,8 @@ export const PolymerMarketDesk: React.FC = () => {
                     setSelectedMarketId(item.id);
                     setScrubT(null);
                   }}
-                  className={`relative px-3.5 py-1.5 rounded-full font-mono-tech text-xs transition-colors cursor-pointer ${
-                    selected ? 'text-white' : 'text-[#686E77] hover:text-[#0D0F12]'
-                  }`}
+                  className={`relative px-3.5 py-1.5 rounded-full font-mono-tech text-xs transition-colors cursor-pointer ${selected ? 'text-white' : 'text-[#686E77] hover:text-[#0D0F12]'
+                    }`}
                 >
                   {selected && (
                     <motion.span

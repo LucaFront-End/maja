@@ -32,9 +32,17 @@ export const PolymerPhysicsScene: React.FC<PolymerPhysicsSceneProps> = ({
 
     const scene = new THREE.Scene();
 
-    const getCameraZ = (w: number, h: number) => {
+    const syncCameraFraming = (cam: THREE.PerspectiveCamera, w: number, h: number) => {
       const aspect = w / Math.max(1, h);
-      return aspect < 1.15 ? 8.8 : 6.8;
+      cam.aspect = aspect;
+      if (aspect < 0.65) {
+        cam.position.set(0, 1.15, 13.8);
+        cam.lookAt(0, 0.62, 0);
+      } else {
+        cam.position.set(0, 0.65, aspect < 1.15 ? 8.8 : 6.8);
+        cam.lookAt(0, 0, 0);
+      }
+      cam.updateProjectionMatrix();
     };
 
     const camera = new THREE.PerspectiveCamera(
@@ -43,8 +51,7 @@ export const PolymerPhysicsScene: React.FC<PolymerPhysicsSceneProps> = ({
       0.1,
       100
     );
-    camera.position.set(0, 0.65, getCameraZ(container.clientWidth, container.clientHeight));
-    camera.lookAt(0, 0, 0);
+    syncCameraFraming(camera, container.clientWidth, container.clientHeight);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -463,9 +470,7 @@ export const PolymerPhysicsScene: React.FC<PolymerPhysicsSceneProps> = ({
       if (!container) return;
       const w = container.clientWidth;
       const h = Math.max(1, container.clientHeight);
-      camera.aspect = w / h;
-      camera.position.z = getCameraZ(w, h);
-      camera.updateProjectionMatrix();
+      syncCameraFraming(camera, w, h);
       renderer.setSize(w, h);
     };
     window.addEventListener('resize', onResize);

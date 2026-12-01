@@ -122,7 +122,7 @@ export const CatalogProductDetailPage: React.FC<CatalogProductDetailPageProps> =
           SECTION 1 (Non-Sticky · Clean Apple Gallery Split Hero):
           Left Editorial Typography & CTAs  |  Right Minimalist 3D Specimen Sculpture
          ===================================================================== */}
-      <section className="relative min-h-[92vh] bg-white text-[#0D0F12] flex flex-col justify-between pt-28 sm:pt-32 pb-12 border-b border-black/[0.06] overflow-hidden">
+      <section className="relative min-h-[92vh] bg-white text-[#0D0F12] flex flex-col justify-between max-sm:pt-[104px] pt-28 sm:pt-32 max-sm:pb-8 pb-12 border-b border-black/[0.06] overflow-hidden">
         {/* Whisper-soft radial studio wash on the right */}
         <div
           className="pointer-events-none absolute inset-0"
@@ -198,8 +198,8 @@ export const CatalogProductDetailPage: React.FC<CatalogProductDetailPageProps> =
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 space-y-6"
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F5F7] font-mono-tech text-[10.5px] uppercase tracking-[0.18em] text-[#4C990E] font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accentHex }} />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 max-sm:rounded-2xl rounded-full bg-[#F4F5F7] font-mono-tech max-sm:text-[9.5px] text-[10.5px] uppercase max-sm:tracking-[0.13em] tracking-[0.18em] text-[#4C990E] font-semibold">
+                <span className="w-1.5 h-1.5 shrink-0 rounded-full" style={{ backgroundColor: accentHex }} />
                 <span>
                   {item.acronym} · {item.highlightBadge[lang]}
                 </span>
@@ -259,7 +259,7 @@ export const CatalogProductDetailPage: React.FC<CatalogProductDetailPageProps> =
           </AnimatePresence>
 
           {/* RIGHT 6 COLS: Unboxed Minimalist 3D Specimen Sculpture */}
-          <div className="lg:col-span-6 relative h-[340px] sm:h-[430px] lg:h-[470px] flex items-center justify-center">
+          <div className="lg:col-span-6 relative max-sm:h-[275px] h-[340px] sm:h-[430px] lg:h-[470px] flex items-center justify-center">
             <PolymerGradeHeroScene item={item} />
             <span className="pointer-events-none absolute bottom-2 right-4 font-mono-tech text-[10px] uppercase tracking-widest text-[#686E77]/70">
               {lang === 'en' ? 'Drag 360°' : 'Arrastra 360°'}
@@ -388,7 +388,7 @@ export const CatalogProductDetailPage: React.FC<CatalogProductDetailPageProps> =
          ===================================================================== */}
       <section
         id="polymer-concierge"
-        className="py-28 sm:py-36 bg-[#F6F7F9] text-[#0D0F12] border-t border-black/[0.05]"
+        className="max-sm:py-20 py-28 sm:py-36 bg-[#F6F7F9] text-[#0D0F12] border-t border-black/[0.05] scroll-mt-24"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
           {/* Minimalist Concierge Surface */}
@@ -522,8 +522,8 @@ export const CatalogProductDetailPage: React.FC<CatalogProductDetailPageProps> =
                       <WhatsAppIcon className="w-4 h-4" />
                       <span>
                         {lang === 'en'
-                          ? `Instant Quote on WhatsApp (${volume.split(' ')[0]})`
-                          : `Cotizar Directo por WhatsApp (${volume.split(' ')[0]})`}
+                          ? `Instant Quote on WhatsApp (${VOLUME_PILLS.find((v) => v.id === volume)?.en ?? volume})`
+                          : `Cotizar Directo por WhatsApp (${VOLUME_PILLS.find((v) => v.id === volume)?.es ?? volume})`}
                       </span>
                     </a>
 

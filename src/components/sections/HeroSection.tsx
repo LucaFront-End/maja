@@ -39,7 +39,7 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen bg-white flex flex-col justify-between pt-24 sm:pt-28 pb-7 select-none"
+      className="relative min-h-screen bg-white flex flex-col justify-between max-sm:pt-[104px] sm:pt-28 max-sm:pb-[68px] pb-7 select-none"
     >
       {/* Subtle overhead Apple studio lighting wash — zero grid lines */}
       <div
@@ -57,8 +57,8 @@ export const HeroSection: React.FC = () => {
         transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-3"
       >
-        <div className="inline-flex items-center gap-2 text-[10px] font-mono-tech uppercase tracking-[0.22em] text-[#686E77]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#7AD626]" />
+        <div className="inline-flex items-center justify-center gap-2 max-sm:gap-1.5 max-sm:text-[9px] text-[10px] font-mono-tech uppercase max-sm:tracking-[0.12em] tracking-[0.22em] text-[#686E77]">
+          <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#7AD626]" />
           <span>
             {lang === 'en'
               ? 'U.S. NATIONWIDE POLYMER SUPPLY · THE WOODLANDS, TX'
@@ -82,7 +82,7 @@ export const HeroSection: React.FC = () => {
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.1, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full h-[46vh] sm:h-[52vh] min-h-[340px] max-h-[540px] my-1"
+        className="relative w-full max-sm:h-[31vh] h-[46vh] sm:h-[52vh] max-sm:min-h-[235px] min-h-[340px] max-h-[540px] my-1"
       >
         <HeroPolymerScene mode={mode} />
       </motion.div>
@@ -153,7 +153,7 @@ export const HeroSection: React.FC = () => {
         </div>
 
         {/* Minimalist Hairline Telemetry Strip */}
-        <div className="pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-center gap-x-10 gap-y-2 text-[11px] font-mono-tech text-[#686E77]">
+        <div className="pt-4 border-t border-black/[0.06] max-sm:grid max-sm:grid-cols-2 max-sm:text-center sm:flex sm:flex-wrap items-center justify-center gap-x-10 gap-y-2 text-[11px] font-mono-tech text-[#686E77]">
           <span>
             <strong className="text-[#0D0F12] font-semibold">{MAJA_COMPANY.stats.years}</strong>{' '}
             {lang === 'en' ? 'YEARS' : 'AÑOS'}

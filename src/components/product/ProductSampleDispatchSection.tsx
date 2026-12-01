@@ -88,7 +88,7 @@ export const ProductSampleDispatchSection: React.FC<ProductSampleDispatchSection
   return (
     <section
       id="product-dispatch"
-      className="bg-white text-[#0D0F12] pt-26 sm:pt-32 pb-20 border-t border-black/[0.06]"
+      className="bg-white text-[#0D0F12] max-sm:pt-20 pt-26 sm:pt-32 pb-20 border-t border-black/[0.06] scroll-mt-24"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* PART A: TACTILE SAMPLE & LOT DISPATCH CONSOLE */}

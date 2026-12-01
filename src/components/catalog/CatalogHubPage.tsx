@@ -102,7 +102,7 @@ export const CatalogHubPage: React.FC = () => {
       {/* =====================================================================
           SECTION 1: MINIMALIST CATALOG HERO + WHATSAPP & QUOTE ACTIONS
          ===================================================================== */}
-      <section className="relative pt-32 sm:pt-36 pb-18 border-b border-black/[0.06] overflow-hidden">
+      <section className="relative max-sm:pt-[108px] pt-32 sm:pt-36 max-sm:pb-12 pb-18 border-b border-black/[0.06] overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -129,8 +129,8 @@ export const CatalogHubPage: React.FC = () => {
           </div>
 
           <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#4C990E]">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 font-mono-tech max-sm:text-[9.5px] text-[11px] uppercase max-sm:tracking-[0.15em] tracking-[0.22em] text-[#4C990E]">
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>
                 {lang === 'en'
                   ? 'WHOLESALE U.S. POLYMER DISTRIBUTOR · IMMEDIATE AVAILABILITY'
@@ -152,12 +152,12 @@ export const CatalogHubPage: React.FC = () => {
           </div>
 
           {/* Primary Catalog Action Pills */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center max-sm:gap-2.5 gap-3 pt-1">
             <a
               href={buildWhatsAppQuoteUrl({ lang })}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#1DB954] hover:bg-[#19a34a] text-white text-xs sm:text-sm font-semibold shadow-[0_14px_32px_-8px_rgba(29,185,84,0.45)] transition-all"
+              className="max-sm:w-full max-sm:justify-center inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#1DB954] hover:bg-[#19a34a] text-white text-xs sm:text-sm font-semibold shadow-[0_14px_32px_-8px_rgba(29,185,84,0.45)] transition-all"
             >
               <WhatsAppIcon className="w-4 h-4" />
               <span>{lang === 'en' ? 'Quote via WhatsApp' : 'Cotizar por WhatsApp'}</span>
@@ -166,7 +166,7 @@ export const CatalogHubPage: React.FC = () => {
             <button
               type="button"
               onClick={() => scrollToForm()}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0D0F12] hover:bg-[#1E2229] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              className="max-sm:w-full max-sm:justify-center inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0D0F12] hover:bg-[#1E2229] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
             >
               <span>{lang === 'en' ? 'Request Catalog Quote' : 'Cotizar en Formulario'}</span>
               <ArrowUpRight className="w-4 h-4 text-[#7AD626]" />
@@ -175,7 +175,7 @@ export const CatalogHubPage: React.FC = () => {
             <button
               type="button"
               onClick={() => openPrintableDatasheet(CATALOG_PRODUCTS[0], lang)}
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#F4F5F7] hover:bg-[#EAECEF] text-[#0D0F12] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+              className="max-sm:w-full max-sm:justify-center inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#F4F5F7] hover:bg-[#EAECEF] text-[#0D0F12] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
             >
               <FileDown className="w-4 h-4 text-[#4C990E]" />
               <span>{lang === 'en' ? 'Sample Technical Sheet' : 'Descargar Ficha Muestra'}</span>
@@ -200,7 +200,7 @@ export const CatalogHubPage: React.FC = () => {
             </div>
 
             {/* Portfolio Group Filter */}
-            <div className="inline-flex flex-wrap p-1 rounded-full bg-white border border-black/[0.06] self-start">
+            <div className="max-sm:grid max-sm:grid-cols-2 max-sm:w-full max-sm:gap-1 max-sm:rounded-2xl max-sm:p-1.5 inline-flex flex-wrap p-1 rounded-full bg-white border border-black/[0.06] self-start">
               {(
                 [
                   { id: 'all', en: 'All Families (5)', es: 'Todas (5)' },
@@ -215,7 +215,7 @@ export const CatalogHubPage: React.FC = () => {
                     key={tab.id}
                     type="button"
                     onClick={() => setGroupFilter(tab.id)}
-                    className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                    className={`relative max-sm:px-2.5 px-4 py-1.5 max-sm:rounded-xl rounded-full max-sm:text-[11px] text-xs font-medium text-center transition-colors cursor-pointer ${
                       active ? 'text-white' : 'text-[#686E77] hover:text-[#0D0F12]'
                     }`}
                   >
@@ -223,7 +223,7 @@ export const CatalogHubPage: React.FC = () => {
                       <motion.span
                         layoutId="catalogGroupFilterPill"
                         transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-[#0D0F12]"
+                        className="absolute inset-0 max-sm:rounded-xl rounded-full bg-[#0D0F12]"
                       />
                     )}
                     <span className="relative z-10">{lang === 'en' ? tab.en : tab.es}</span>
@@ -467,7 +467,7 @@ export const CatalogHubPage: React.FC = () => {
          ===================================================================== */}
       <section
         id="catalog-quote-form"
-        className="py-24 sm:py-30 bg-[#07090E] text-white border-t border-white/10"
+        className="max-sm:py-20 py-24 sm:py-30 bg-[#07090E] text-white border-t border-white/10 scroll-mt-24"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-6">
@@ -563,7 +563,7 @@ export const CatalogHubPage: React.FC = () => {
                     <select
                       value={selectedPolymer}
                       onChange={(e) => setSelectedPolymer(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#F4F5F7] text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#7AD626]"
+                      className="w-full px-4 max-sm:pr-8 py-3 rounded-xl bg-[#F4F5F7] text-xs sm:text-sm font-medium truncate focus:outline-none focus:ring-2 focus:ring-[#7AD626]"
                     >
                       {CATALOG_PRODUCTS.map((p) => (
                         <option key={p.id} value={p.name[lang]}>
