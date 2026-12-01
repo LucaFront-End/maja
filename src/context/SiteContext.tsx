@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import type { BlogArticle, Lang } from '../data/majaData';
 import { getProductBySlugOrId } from '../data/productPagesData';
 import { getCatalogProductBySlug } from '../data/catalogProductsData';
+import { getIndustryBySlugOrId } from '../data/industriesPageData';
 
 export interface QuotePrefill {
   polymerCategory?: string;
@@ -23,6 +24,7 @@ export interface LiveFXMap {
 type ActiveRouteState =
   | { view: 'home' }
   | { view: 'catalog' }
+  | { view: 'industries'; slug: string | null }
   | { view: 'category'; slug: string }
   | { view: 'polymer'; slug: string };
 
@@ -32,6 +34,16 @@ function parseRouteFromLocation(): ActiveRouteState {
 
   if (path === '/catalog' || path === '/products') {
     return { view: 'catalog' };
+  }
+
+  if (path === '/industries') {
+    return { view: 'industries', slug: null };
+  }
+
+  const indMatch = path.match(/^\/industries\/([^/]+)$/i);
+  if (indMatch) {
+    const foundInd = getIndustryBySlugOrId(indMatch[1]);
+    return { view: 'industries', slug: foundInd ? foundInd.slug : null };
   }
 
   const catMatch = path.match(/^\/products\/([^/]+)$/i);
@@ -55,10 +67,13 @@ interface SiteContextValue {
   toggleLang: () => void;
   liveFX: LiveFXMap;
   isCatalogOpen: boolean;
+  isIndustriesOpen: boolean;
+  activeIndustrySlug: string | null;
   activeProductSlug: string | null;
   activeCatalogItemSlug: string | null;
   navigateHome: (targetSectionId?: string) => void;
   navigateToCatalog: () => void;
+  navigateToIndustry: (slug?: string, opts?: { preserveScroll?: boolean }) => void;
   navigateToProduct: (slugOrId: string) => void;
   navigateToCatalogItem: (itemSlug: string) => void;
   selectedMarketId: string;
@@ -143,6 +158,21 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
+  const navigateToIndustry = useCallback(
+    (slug?: string, opts?: { preserveScroll?: boolean }) => {
+      const matched = slug ? getIndustryBySlugOrId(slug) : null;
+      const nextUrl = matched ? `/industries/${matched.slug}` : '/industries';
+      if (window.location.pathname !== nextUrl) {
+        window.history.pushState({}, '', nextUrl);
+      }
+      setRoute({ view: 'industries', slug: matched ? matched.slug : null });
+      if (!opts?.preserveScroll) {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
+    },
+    []
+  );
+
   const navigateToProduct = useCallback((slugOrId: string) => {
     const found = getProductBySlugOrId(slugOrId);
     if (!found) return;
@@ -206,6 +236,8 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const isCatalogOpen = route.view === 'catalog';
+  const isIndustriesOpen = route.view === 'industries';
+  const activeIndustrySlug = route.view === 'industries' ? route.slug : null;
   const activeProductSlug = route.view === 'category' ? route.slug : null;
   const activeCatalogItemSlug = route.view === 'polymer' ? route.slug : null;
 
@@ -217,10 +249,13 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
         toggleLang,
         liveFX,
         isCatalogOpen,
+        isIndustriesOpen,
+        activeIndustrySlug,
         activeProductSlug,
         activeCatalogItemSlug,
         navigateHome,
         navigateToCatalog,
+        navigateToIndustry,
         navigateToProduct,
         navigateToCatalogItem,
         selectedMarketId,

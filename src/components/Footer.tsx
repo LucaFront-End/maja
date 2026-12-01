@@ -9,6 +9,7 @@ export const Footer: React.FC = () => {
     lang,
     navigateHome,
     navigateToCatalog,
+    navigateToIndustry,
     navigateToProduct,
     setActiveBlogArticle,
     setIsBlogDrawerOpen,
@@ -92,7 +93,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button
                   type="button"
-                  onClick={() => navigateHome('industries')}
+                  onClick={() => navigateToIndustry()}
                   className="hover:text-[#7AD626] transition-colors cursor-pointer"
                 >
                   {lang === 'en' ? 'Industries' : 'Industrias'}

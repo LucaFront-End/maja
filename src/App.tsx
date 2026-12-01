@@ -14,6 +14,7 @@ import { ContactAllocationSection } from './components/sections/ContactAllocatio
 import { ProductPageView } from './components/product/ProductPageView';
 import { CatalogHubPage } from './components/catalog/CatalogHubPage';
 import { CatalogProductDetailPage } from './components/catalog/CatalogProductDetailPage';
+import { IndustriesPage } from './components/industries/IndustriesPage';
 import { ChatWidget } from './components/ChatWidget';
 import { Overlays } from './components/Overlays';
 import { Footer } from './components/Footer';
@@ -21,6 +22,8 @@ import { Footer } from './components/Footer';
 const AppShell: React.FC = () => {
   const {
     isCatalogOpen,
+    isIndustriesOpen,
+    activeIndustrySlug,
     activeProductSlug,
     activeCatalogItemSlug,
     navigateToProduct,
@@ -46,6 +49,9 @@ const AppShell: React.FC = () => {
             onSelectProduct={navigateToProduct}
             onBackHome={() => navigateHome()}
           />
+        ) : isIndustriesOpen ? (
+          /* DEDICATED 5-SECTION MINIMALIST INDUSTRIES EXPERIENCE (/industries & /industries/:slug) */
+          <IndustriesPage initialIndustrySlug={activeIndustrySlug} />
         ) : isCatalogOpen ? (
           /* TIER 1: Master Polymer Categories & Sub-Products Catalog (/catalog) */
           <CatalogHubPage />
