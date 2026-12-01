@@ -8,7 +8,6 @@ import {
 import {
   buildWhatsAppQuoteUrl,
   getCatalogProductBySlug,
-  openPrintableDatasheet,
 } from '../../data/catalogProductsData';
 import { useSite } from '../../context/SiteContext';
 import { WhatsAppIcon } from '../catalog/WhatsAppIcon';
@@ -29,7 +28,7 @@ export const IndustryPartMatrixSection: React.FC<IndustryPartMatrixSectionProps>
   activeSectorId,
   onChangeSector,
 }) => {
-  const { lang, navigateToCatalogItem } = useSite();
+  const { lang, navigateToCatalogItem, requestDatasheet } = useSite();
   const sector =
     INDUSTRY_VERTICALS.find((v) => v.id === activeSectorId) ?? INDUSTRY_VERTICALS[0];
 
@@ -151,7 +150,7 @@ export const IndustryPartMatrixSection: React.FC<IndustryPartMatrixSectionProps>
                   {virginItem && (
                     <button
                       type="button"
-                      onClick={() => openPrintableDatasheet(virginItem, lang)}
+                      onClick={() => requestDatasheet(virginItem)}
                       className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F4F5F7] hover:bg-[#EAECEF] text-xs font-semibold text-[#0D0F12] transition-colors cursor-pointer"
                     >
                       <FileDown className="w-3.5 h-3.5 text-[#4C990E]" />

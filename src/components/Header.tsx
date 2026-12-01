@@ -270,8 +270,8 @@ export const Header: React.FC = () => {
     (isIndustriesOpen
       ? 'industries'
       : isCatalogOpen || activeProductSlug || activeCatalogItemSlug
-      ? 'products'
-      : null);
+        ? 'products'
+        : null);
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 pointer-events-none">
@@ -1001,11 +1001,10 @@ export const Header: React.FC = () => {
                       setMobileOpen(false);
                       navigateToIndustry();
                     }}
-                    className={`px-3.5 py-2 rounded-full text-xs font-medium ${
-                      isIndustriesOpen
+                    className={`px-3.5 py-2 rounded-full text-xs font-medium ${isIndustriesOpen
                         ? 'bg-[#0D0F12] text-white font-semibold'
                         : 'bg-[#F4F5F7] text-[#0D0F12]'
-                    }`}
+                      }`}
                   >
                     {UI_COPY.nav.industries[lang]}
                   </button>

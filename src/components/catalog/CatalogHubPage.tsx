@@ -15,7 +15,6 @@ import {
   buildWhatsAppQuoteUrl,
   CATALOG_PRODUCTS,
   getCatalogProductsByCategory,
-  openPrintableDatasheet,
 } from '../../data/catalogProductsData';
 import { useSite } from '../../context/SiteContext';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -46,7 +45,8 @@ type GroupFilter = 'all' | 'virgin' | 'engineering' | 'recycled';
  * with Apple-minimalist design, instant search, and direct Form + WhatsApp conversion.
  */
 export const CatalogHubPage: React.FC = () => {
-  const { lang, navigateHome, navigateToProduct, navigateToCatalogItem } = useSite();
+  const { lang, navigateHome, navigateToProduct, navigateToCatalogItem, requestDatasheet } =
+    useSite();
 
   const [groupFilter, setGroupFilter] = useState<GroupFilter>('all');
   const [categoryChip, setCategoryChip] = useState<string>('all');
@@ -174,7 +174,7 @@ export const CatalogHubPage: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => openPrintableDatasheet(CATALOG_PRODUCTS[0], lang)}
+              onClick={() => requestDatasheet(CATALOG_PRODUCTS[0])}
               className="max-sm:w-full max-sm:justify-center inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#F4F5F7] hover:bg-[#EAECEF] text-[#0D0F12] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
             >
               <FileDown className="w-4 h-4 text-[#4C990E]" />
@@ -440,6 +440,15 @@ export const CatalogHubPage: React.FC = () => {
                   >
                     <span>{lang === 'en' ? 'Details' : 'Detalles'}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#7AD626]" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => requestDatasheet(item)}
+                    title={lang === 'en' ? 'Technical Data Sheet PDF' : 'Ficha Técnica PDF'}
+                    className="inline-flex items-center justify-center w-8.5 h-8.5 rounded-full bg-[#F4F5F7] hover:bg-[#E3F4D0] text-[#0D0F12] hover:text-[#254D06] transition-colors shrink-0 cursor-pointer"
+                  >
+                    <FileDown className="w-3.5 h-3.5" />
                   </button>
 
                   <a

@@ -69,10 +69,22 @@ export function buildWhatsAppQuoteUrl(params: {
   return `https://wa.me/${MAJA_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 /**
  * Opens a clean, print/PDF-ready Technical Data Sheet (TDS) window for any catalog polymer.
  */
-export function openPrintableDatasheet(item: CatalogPolymerItem, lang: Lang): void {
+export function openPrintableDatasheet(
+  item: CatalogPolymerItem,
+  lang: Lang,
+  lead?: { name: string; phone: string; mail: string; city: string } | null
+): void {
   const win = window.open('', '_blank', 'width=900,height=980');
   if (!win) return;
 
@@ -90,6 +102,12 @@ export function openPrintableDatasheet(item: CatalogPolymerItem, lang: Lang): vo
 
   const appsHtml = item.applications.map((a) => `<li>${a[lang]}</li>`).join('');
   const procsHtml = item.processes.map((p) => `<span class="pill">${p[lang]}</span>`).join(' ');
+  const leadBannerHtml = lead
+    ? `<div style="margin:-14px 0 22px;padding:10px 14px;border-radius:12px;background:#F8F9FB;border:1px solid #E5E7EB;font-size:12px;color:#374151;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <span><strong>${lang === 'en' ? 'Prepared for:' : 'Emitida para:'}</strong> ${escapeHtml(lead.name)} (${escapeHtml(lead.mail)})</span>
+        <span class="mono">${escapeHtml(lead.city)} · ${escapeHtml(lead.phone)}</span>
+      </div>`
+    : '';
 
   win.document.write(`<!doctype html>
 <html lang="${lang}">
@@ -129,6 +147,7 @@ export function openPrintableDatasheet(item: CatalogPolymerItem, lang: Lang): vo
       ${lang === 'en' ? 'Print / Save PDF' : 'Imprimir / Guardar PDF'}
     </button>
   </div>
+  ${leadBannerHtml}
 
   <span class="tag">${item.acronym} · ${item.highlightBadge[lang]}</span>
   <h1>${item.name[lang]}</h1>

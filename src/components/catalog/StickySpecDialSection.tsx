@@ -1,10 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FileDown } from 'lucide-react';
-import {
-  openPrintableDatasheet,
-  type CatalogPolymerItem,
-} from '../../data/catalogProductsData';
+import type { CatalogPolymerItem } from '../../data/catalogProductsData';
 import { useSite } from '../../context/SiteContext';
 import { scrollToStickyStep, useScrollProgress } from '../../hooks/useScrollProgress';
 
@@ -23,7 +20,7 @@ export const StickySpecDialSection: React.FC<StickySpecDialSectionProps> = ({
   item,
   accentHex,
 }) => {
-  const { lang } = useSite();
+  const { lang, requestDatasheet } = useSite();
   const containerRef = useRef<HTMLDivElement>(null);
   const specs = item.technicalSheet;
   const count = specs.length;
@@ -71,7 +68,7 @@ export const StickySpecDialSection: React.FC<StickySpecDialSectionProps> = ({
 
           <button
             type="button"
-            onClick={() => openPrintableDatasheet(item, lang)}
+            onClick={() => requestDatasheet(item)}
             className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 max-sm:px-3.5 px-4 py-2 rounded-full bg-white hover:bg-[#0D0F12] text-[#0D0F12] hover:text-white border border-black/[0.08] max-sm:text-[11px] text-xs font-semibold transition-colors shadow-xs cursor-pointer"
           >
             <FileDown className="w-3.5 h-3.5 shrink-0 text-[#4C990E]" />

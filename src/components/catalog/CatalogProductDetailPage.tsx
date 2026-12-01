@@ -14,7 +14,6 @@ import {
   CATALOG_PRODUCTS,
   getCatalogProductBySlug,
   getCatalogProductsByCategory,
-  openPrintableDatasheet,
   type CatalogPolymerItem,
 } from '../../data/catalogProductsData';
 import { useSite } from '../../context/SiteContext';
@@ -62,8 +61,14 @@ const VOLUME_PILLS = [
  *  5. [Non-Sticky · Soft Mist] Apple-Concierge Dual Conversion Studio (WhatsApp + Form) & Sibling Bar
  */
 export const CatalogProductDetailPage: React.FC<CatalogProductDetailPageProps> = ({ item }) => {
-  const { lang, navigateHome, navigateToCatalog, navigateToProduct, navigateToCatalogItem } =
-    useSite();
+  const {
+    lang,
+    navigateHome,
+    navigateToCatalog,
+    navigateToProduct,
+    navigateToCatalogItem,
+    requestDatasheet,
+  } = useSite();
 
   const [activeAppIdx, setActiveAppIdx] = useState(0);
   const [volume, setVolume] = useState(VOLUME_PILLS[2].id);
@@ -236,7 +241,7 @@ export const CatalogProductDetailPage: React.FC<CatalogProductDetailPageProps> =
 
                 <button
                   type="button"
-                  onClick={() => openPrintableDatasheet(item, lang)}
+                  onClick={() => requestDatasheet(item)}
                   className="inline-flex items-center gap-1.5 px-4.5 py-3.5 rounded-full bg-[#F4F5F7] hover:bg-[#EAECEF] text-[#0D0F12] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
                 >
                   <FileDown className="w-4 h-4 text-[#4C990E]" />

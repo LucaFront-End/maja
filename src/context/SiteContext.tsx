@@ -1,7 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { BlogArticle, Lang } from '../data/majaData';
 import { getProductBySlugOrId } from '../data/productPagesData';
-import { getCatalogProductBySlug } from '../data/catalogProductsData';
+import {
+  getCatalogProductBySlug,
+  openPrintableDatasheet,
+  type CatalogPolymerItem,
+} from '../data/catalogProductsData';
 import { getIndustryBySlugOrId } from '../data/industriesPageData';
 
 export interface QuotePrefill {
@@ -19,6 +23,78 @@ export interface LiveFXMap {
   EURUSD: number;
   USDCAD: number;
   USDCNY: number;
+}
+
+export interface RegisteredLeadProfile {
+  name: string;
+  phone: string;
+  mail: string;
+  city: string;
+}
+
+export interface ViewedDatasheetRecord {
+  slug: string;
+  acronym: string;
+  nameEn: string;
+  nameEs: string;
+  mfi: string;
+  viewedAt: string;
+}
+
+export interface ChatMessageItem {
+  sender: 'maja' | 'user';
+  text: string;
+  time: string;
+  datasheetSlug?: string;
+}
+
+interface PersistedSessionData {
+  lead: RegisteredLeadProfile | null;
+  viewedDatasheets: ViewedDatasheetRecord[];
+  lastViewedPolymerSlug: string | null;
+  chatMessages: ChatMessageItem[];
+}
+
+const SESSION_STORAGE_KEY = 'maja_datasheet_lead_session_v1';
+
+function loadPersistedSession(): PersistedSessionData {
+  if (typeof window === 'undefined') {
+    return {
+      lead: null,
+      viewedDatasheets: [],
+      lastViewedPolymerSlug: null,
+      chatMessages: [],
+    };
+  }
+  try {
+    const raw = window.localStorage.getItem(SESSION_STORAGE_KEY);
+    if (!raw) {
+      return {
+        lead: null,
+        viewedDatasheets: [],
+        lastViewedPolymerSlug: null,
+        chatMessages: [],
+      };
+    }
+    const parsed = JSON.parse(raw) as Partial<PersistedSessionData>;
+    return {
+      lead: parsed.lead ?? null,
+      viewedDatasheets: Array.isArray(parsed.viewedDatasheets) ? parsed.viewedDatasheets : [],
+      lastViewedPolymerSlug: parsed.lastViewedPolymerSlug ?? null,
+      chatMessages: Array.isArray(parsed.chatMessages) ? parsed.chatMessages : [],
+    };
+  } catch {
+    return {
+      lead: null,
+      viewedDatasheets: [],
+      lastViewedPolymerSlug: null,
+      chatMessages: [],
+    };
+  }
+}
+
+function nowClock(): string {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
 type ActiveRouteState =
@@ -92,6 +168,19 @@ interface SiteContextValue {
   setIsSalesModalOpen: (open: boolean) => void;
   isChatOpen: boolean;
   setIsChatOpen: (open: boolean) => void;
+  /* Datasheet Registration Gate + Persistent Ficha Tracking + Chat Handoff */
+  registeredLead: RegisteredLeadProfile | null;
+  viewedDatasheets: ViewedDatasheetRecord[];
+  lastViewedPolymerSlug: string | null;
+  pendingDatasheetItem: CatalogPolymerItem | null;
+  requestDatasheet: (item: CatalogPolymerItem) => void;
+  closeDatasheetModal: () => void;
+  completeDatasheetRegistration: (lead: RegisteredLeadProfile, item: CatalogPolymerItem) => void;
+  reopenUnlockedDatasheet: (slug: string) => void;
+  chatUnlocked: boolean;
+  chatMessages: ChatMessageItem[];
+  unlockChatDirectly: (lead: RegisteredLeadProfile) => void;
+  sendChatUserMessage: (text: string) => void;
 }
 
 const DEFAULT_FX: LiveFXMap = {
@@ -119,6 +208,47 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isBlogDrawerOpen, setIsBlogDrawerOpen] = useState<boolean>(false);
   const [isSalesModalOpen, setIsSalesModalOpen] = useState<boolean>(false);
   const [isChatOpen, setIsChatOpen] = useState<boolean>(false);
+
+  // Unified Lead + Viewed Datasheets + Chat History State
+  const initialSession = loadPersistedSession();
+  const [registeredLead, setRegisteredLead] = useState<RegisteredLeadProfile | null>(
+    initialSession.lead
+  );
+  const [viewedDatasheets, setViewedDatasheets] = useState<ViewedDatasheetRecord[]>(
+    initialSession.viewedDatasheets
+  );
+  const [lastViewedPolymerSlug, setLastViewedPolymerSlug] = useState<string | null>(
+    initialSession.lastViewedPolymerSlug
+  );
+  const [pendingDatasheetItem, setPendingDatasheetItem] = useState<CatalogPolymerItem | null>(
+    null
+  );
+  const [chatMessages, setChatMessages] = useState<ChatMessageItem[]>(
+    initialSession.chatMessages
+  );
+  const chatUnlocked = Boolean(registeredLead);
+
+  // Persist lead, viewed datasheets, active polymer & chat messages
+  useEffect(() => {
+    try {
+      const payload: PersistedSessionData = {
+        lead: registeredLead,
+        viewedDatasheets,
+        lastViewedPolymerSlug,
+        chatMessages,
+      };
+      window.localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [registeredLead, viewedDatasheets, lastViewedPolymerSlug, chatMessages]);
+
+  // Automatically remember which polymer ficha page the user is viewing
+  useEffect(() => {
+    if (route.view === 'polymer') {
+      setLastViewedPolymerSlug(route.slug);
+    }
+  }, [route]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -192,6 +322,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
       window.history.pushState({}, '', nextUrl);
     }
     setRoute({ view: 'polymer', slug: item.slug });
+    setLastViewedPolymerSlug(item.slug);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
@@ -235,6 +366,186 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setQuotePrefill((prev) => ({ ...prev, sourceLabel: undefined }));
   };
 
+  // =========================================================================
+  // DATASHEET REGISTRATION GATE + PERSISTENT FICHA MEMORY + LIVE CHAT HANDOFF
+  // =========================================================================
+  const requestDatasheet = useCallback((item: CatalogPolymerItem) => {
+    setLastViewedPolymerSlug(item.slug);
+    setPendingDatasheetItem(item);
+  }, []);
+
+  const closeDatasheetModal = useCallback(() => {
+    setPendingDatasheetItem(null);
+  }, []);
+
+  const completeDatasheetRegistration = useCallback(
+    (lead: RegisteredLeadProfile, item: CatalogPolymerItem) => {
+      // 1. Synchronously open printable PDF datasheet inside the click/submit gesture
+      openPrintableDatasheet(item, lang, lead);
+
+      // 2. Save registered lead + viewed ficha record
+      const cleanLead: RegisteredLeadProfile = {
+        name: lead.name.trim(),
+        phone: lead.phone.trim(),
+        mail: lead.mail.trim(),
+        city: lead.city.trim(),
+      };
+      setRegisteredLead(cleanLead);
+      setLastViewedPolymerSlug(item.slug);
+
+      const newRecord: ViewedDatasheetRecord = {
+        slug: item.slug,
+        acronym: item.acronym,
+        nameEn: item.name.en,
+        nameEs: item.name.es,
+        mfi: item.mfi,
+        viewedAt: nowClock(),
+      };
+      setViewedDatasheets((prev) => [
+        newRecord,
+        ...prev.filter((r) => r.slug !== item.slug),
+      ]);
+
+      // 3. Close modal & automatically route user + ficha context into live ChatWidget
+      setPendingDatasheetItem(null);
+      const t = nowClock();
+      const userSheetMsg: ChatMessageItem = {
+        sender: 'user',
+        time: t,
+        datasheetSlug: item.slug,
+        text:
+          lang === 'en'
+            ? `Technical Data Sheet unlocked: ${item.name.en} (${item.acronym})`
+            : `Ficha Técnica abierta: ${item.name.es} (${item.acronym})`,
+      };
+      const conciergeReply: ChatMessageItem = {
+        sender: 'maja',
+        time: t,
+        datasheetSlug: item.slug,
+        text:
+          lang === 'en'
+            ? `Hi ${cleanLead.name}! We saved your Technical Data Sheet for ${item.name.en} (${item.acronym} · MFI ${item.mfi}) and connected our U.S. Polymer Desk for ${cleanLead.city}. Would you like delivered pricing or a 25 kg trial sample for this grade?`
+            : `¡Hola ${cleanLead.name}! Guardamos la ficha técnica que estabas viendo — ${item.name.es} (${item.acronym} · MFI ${item.mfi}) — y conectamos a un asesor para entrega en ${cleanLead.city}. ¿Deseas cotizar volumen o solicitar muestra de 25 kg?`,
+      };
+      setChatMessages((prev) => [...prev, userSheetMsg, conciergeReply]);
+      setIsChatOpen(true);
+    },
+    [lang]
+  );
+
+  const reopenUnlockedDatasheet = useCallback(
+    (slug: string) => {
+      const item = getCatalogProductBySlug(slug);
+      if (!item) return;
+      if (!registeredLead) {
+        setPendingDatasheetItem(item);
+        return;
+      }
+      openPrintableDatasheet(item, lang, registeredLead);
+    },
+    [lang, registeredLead]
+  );
+
+  const unlockChatDirectly = useCallback(
+    (lead: RegisteredLeadProfile) => {
+      const cleanLead: RegisteredLeadProfile = {
+        name: lead.name.trim(),
+        phone: lead.phone.trim(),
+        mail: lead.mail.trim(),
+        city: lead.city.trim(),
+      };
+      setRegisteredLead(cleanLead);
+      const activePoly = lastViewedPolymerSlug
+        ? getCatalogProductBySlug(lastViewedPolymerSlug)
+        : null;
+
+      const welcome: ChatMessageItem = {
+        sender: 'maja',
+        time: nowClock(),
+        datasheetSlug: activePoly?.slug,
+        text: activePoly
+          ? lang === 'en'
+            ? `Welcome ${cleanLead.name}! We see you are inspecting ${activePoly.name.en} (${activePoly.acronym}) for ${cleanLead.city}. How can our U.S. Polymer Desk assist your line today?`
+            : `¡Bienvenido ${cleanLead.name}! Vemos que estás revisando ${activePoly.name.es} (${activePoly.acronym}) para entrega en ${cleanLead.city}. ¿En qué podemos apoyar tu producción hoy?`
+          : lang === 'en'
+          ? `Welcome ${cleanLead.name}! Our U.S. Polymer Desk is connected for ${cleanLead.city}. How can we assist your production line today?`
+          : `¡Bienvenido ${cleanLead.name}! Nuestra mesa de polímeros está conectada para ${cleanLead.city}. ¿Cómo apoyamos tu línea hoy?`,
+      };
+      setChatMessages((prev) => (prev.length > 0 ? prev : [welcome]));
+    },
+    [lang, lastViewedPolymerSlug]
+  );
+
+  const sendChatUserMessage = useCallback(
+    (text: string) => {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      const lower = trimmed.toLowerCase();
+      const cityLabel = registeredLead?.city || (lang === 'en' ? 'your plant' : 'tu planta');
+      const nameLabel = registeredLead?.name || '';
+      const mailLabel = registeredLead?.mail || '';
+      const phoneLabel = registeredLead?.phone || '';
+      const latestSheet = viewedDatasheets[0]
+        ? lang === 'en'
+          ? viewedDatasheets[0].nameEn
+          : viewedDatasheets[0].nameEs
+        : lastViewedPolymerSlug
+        ? getCatalogProductBySlug(lastViewedPolymerSlug)?.name[lang]
+        : null;
+
+      let reply = '';
+      if (
+        lower.includes('price') ||
+        lower.includes('precio') ||
+        lower.includes('cotiz') ||
+        lower.includes('quote') ||
+        lower.includes('hdpe') ||
+        lower.includes('pp')
+      ) {
+        reply =
+          lang === 'en'
+            ? `We are preparing delivered FTL / Gaylord pricing${latestSheet ? ` on ${latestSheet}` : ''} to ${cityLabel} and will send the formal quote to ${mailLabel}.`
+            : `Estamos preparando cotización puesta en ${cityLabel}${latestSheet ? ` para ${latestSheet}` : ''} y enviaremos el desglose formal a ${mailLabel}.`;
+      } else if (
+        lower.includes('time') ||
+        lower.includes('lead') ||
+        lower.includes('entrega') ||
+        lower.includes('transit') ||
+        lower.includes('tiempo')
+      ) {
+        reply =
+          lang === 'en'
+            ? `Estimated dispatch to ${cityLabel} is 24–48h from our nearest regional hub (15+ branches nationwide).`
+            : `El despacho estimado hacia ${cityLabel} es de 24–48h desde nuestro hub regional más cercano.`;
+      } else if (
+        lower.includes('sample') ||
+        lower.includes('muestra') ||
+        lower.includes('25') ||
+        lower.includes('coa') ||
+        lower.includes('tds') ||
+        lower.includes('ficha')
+      ) {
+        reply =
+          lang === 'en'
+            ? `Every 25 kg trial sample & bulk lot${latestSheet ? ` of ${latestSheet}` : ''} ships with a signed ASTM CoA. We have ${mailLabel} on file.`
+            : `Cada saco muestra de 25 kg o lote${latestSheet ? ` de ${latestSheet}` : ''} incluye CoA ASTM firmado. Confirmaremos envío a ${mailLabel}.`;
+      } else {
+        reply =
+          lang === 'en'
+            ? `Got it${nameLabel ? `, ${nameLabel}` : ''}. A senior Maja advisor has your profile (${phoneLabel} · ${cityLabel})${latestSheet ? ` and your ${latestSheet} sheet` : ''} ready to lock allocation.`
+            : `Recibido${nameLabel ? `, ${nameLabel}` : ''}. Nuestro asesor ya tiene tus datos (${phoneLabel} · ${cityLabel})${latestSheet ? ` y tu ficha de ${latestSheet}` : ''} para dar seguimiento inmediato.`;
+      }
+
+      const t = nowClock();
+      setChatMessages((prev) => [
+        ...prev,
+        { sender: 'user', text: trimmed, time: t },
+        { sender: 'maja', text: reply, time: t },
+      ]);
+    },
+    [lang, registeredLead, viewedDatasheets, lastViewedPolymerSlug]
+  );
+
   const isCatalogOpen = route.view === 'catalog';
   const isIndustriesOpen = route.view === 'industries';
   const activeIndustrySlug = route.view === 'industries' ? route.slug : null;
@@ -274,6 +585,18 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setIsSalesModalOpen,
         isChatOpen,
         setIsChatOpen,
+        registeredLead,
+        viewedDatasheets,
+        lastViewedPolymerSlug,
+        pendingDatasheetItem,
+        requestDatasheet,
+        closeDatasheetModal,
+        completeDatasheetRegistration,
+        reopenUnlockedDatasheet,
+        chatUnlocked,
+        chatMessages,
+        unlockChatDirectly,
+        sendChatUserMessage,
       }}
     >
       {children}
