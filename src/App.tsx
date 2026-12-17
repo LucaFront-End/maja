@@ -20,6 +20,7 @@ import { DatasheetGateModal } from './components/DatasheetGateModal';
 import { DatasheetViewerModal } from './components/DatasheetViewerModal';
 import { Overlays } from './components/Overlays';
 import { Footer } from './components/Footer';
+import { SeoManager } from './components/SeoManager';
 
 const AppShell: React.FC = () => {
   const {
@@ -39,6 +40,7 @@ const AppShell: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#111315]">
+      <SeoManager />
       <Header />
       <main className="flex-1">
         {activeCatalogItem ? (
